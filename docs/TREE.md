@@ -76,9 +76,9 @@ Priorities, in order: 1 Visual, 2 No bugs (every button works), 3 Ease of use.
       Section: 찬양
     - **A-3b** Can non-tech people (no Claude) update? `open`
       Google Sheet edits show on the site; content.js is the fallback
-      From: https://docs.google.com/spreadsheets/d/1olXkC_OOzZz47mnubDxLfMil4LWHRnlKz5FVZ19NdTQ/edit
+      From: mokjang-site/content.js (sheets: main, column, songs)
       - **A-3b1** 칼럼 person: easy KO + EN update? `open`
-        Sheet 번역 tab: KO and EN side by side
+        칼럼 sheet: AI translation, volunteer fixes and marks 확인됨
         From: mokjang-site/content.js
         Section: 칼럼
       - **A-3b2** 설교요약 person: editable version / portal? `open`
@@ -86,7 +86,7 @@ Priorities, in order: 1 Visual, 2 No bugs (every button works), 3 Ease of use.
         From: No file (chat, 2026-12-06)
         Section: 설교요약
       - **A-3b3** 찬양 person: paste chords from UG easily? `open`
-        edit.html: paste, preview, copy a row into the sheet
+        찬양 sheet: paste into a song tab, site rebuilds chords
         From: mokjang-site/content.js
         Section: 찬양
       - **A-3b4** 본문 person: paste 새번역/NIV/Message easily? `open`
@@ -103,7 +103,7 @@ Priorities, in order: 1 Visual, 2 No bugs (every button works), 3 Ease of use.
         Section: 약속문
       - **A-3b7** Can a chosen few fix AI translations? `open`
         Invite them to the sheet; 확인됨 hides the draft note
-        From: https://docs.google.com/spreadsheets/d/1olXkC_OOzZz47mnubDxLfMil4LWHRnlKz5FVZ19NdTQ/edit
+        From: mokjang-site/content.js (sheets: main, column, songs)
         Section: 전체 공통
     - **A-3c** Can 목원 open it in one tap, no login? `closed`
       Yes: chdany12.github.io/wales-mokjang
