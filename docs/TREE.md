@@ -64,7 +64,7 @@ Priorities, in order: 1 Visual, 2 No bugs (every button works), 3 Ease of use.
       From: mokjang-site/index.html
       Section: 찬양
     - **A-2f** Do 화면 켜두기 and 복사 work on real phones? `open`
-      Need https; only tested on localhost
+      Live on https now; still to try on a real phone
       From: mokjang-site/index.html
       Section: 전체 공통
   - **A-3** Ease of use for everyone, not just me? `open`
@@ -75,33 +75,37 @@ Priorities, in order: 1 Visual, 2 No bugs (every button works), 3 Ease of use.
       From: mokjang-site/index.html
       Section: 찬양
     - **A-3b** Can non-tech people (no Claude) update? `open`
-      Workflow unknown; today only content.js edits
-      From: No file (chat, 2026-12-06)
+      Google Sheet edits show on the site; content.js is the fallback
+      From: https://docs.google.com/spreadsheets/d/1olXkC_OOzZz47mnubDxLfMil4LWHRnlKz5FVZ19NdTQ/edit
       - **A-3b1** 칼럼 person: easy KO + EN update? `open`
-        KO comes from the 주보; EN is a draft; no editor
+        Sheet 번역 tab: KO and EN side by side
         From: mokjang-site/content.js
         Section: 칼럼
       - **A-3b2** 설교요약 person: editable version / portal? `open`
-        No editable version or portal yet
+        Sheet 번역 tab, 설교 요약 row
         From: No file (chat, 2026-12-06)
         Section: 설교요약
       - **A-3b3** 찬양 person: paste chords from UG easily? `open`
-        edit.html: paste, phone preview, save to content.js
+        edit.html: paste, preview, copy a row into the sheet
         From: mokjang-site/content.js
         Section: 찬양
       - **A-3b4** 본문 person: paste 새번역/NIV/Message easily? `open`
-        One verse per line, inside content.js
+        Sheet 기본 tab, one verse per line
         From: mokjang-site/content.js
         Section: 본문
       - **A-3b5** 선교 person: news + PDF + translation monthly? `open`
-        PDF must go into the missions/ folder
+        Text in the sheet; the PDF still needs a git push
         From: mokjang-site/content.js
         Section: 선교
       - **A-3b6** 약속문: who updates it, and how often? `open`
         Rarely changes; owner unknown
         From: No file (chat, 2026-12-06)
         Section: 약속문
-    - **A-3c** Can 목원 open it in one tap, no login? `open`
-      Not hosted yet; localhost only
-      From: No file (chat, 2026-12-06)
+      - **A-3b7** Can a chosen few fix AI translations? `open`
+        Invite them to the sheet; 확인됨 hides the draft note
+        From: https://docs.google.com/spreadsheets/d/1olXkC_OOzZz47mnubDxLfMil4LWHRnlKz5FVZ19NdTQ/edit
+        Section: 전체 공통
+    - **A-3c** Can 목원 open it in one tap, no login? `closed`
+      Yes: chdany12.github.io/wales-mokjang
+      From: https://github.com/chdany12/wales-mokjang
       Section: 전체 공통
