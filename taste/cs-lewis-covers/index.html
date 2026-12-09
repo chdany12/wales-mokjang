@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · torn-paper book cover series</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=Josefin+Sans:wght@600;700&family=Parisienne&display=swap">
+<style>
+  :root { --canvas: #e9e9ec; --canvas-ink: #6e6e73; }
+  :root {
+    --taste-paper: #fcfbf4;
+    --taste-ink: #2b2e2f;
+    --taste-ink-warm: #521203;
+    --taste-red: #ee4f32;
+    --taste-yellow: #fcd55e;
+    --taste-gold: #edc541;
+    --taste-aqua: #b9e3e5;
+    --taste-teal: #0292af;
+    --taste-mint: #99d1ac;
+    --taste-serif: 'Cinzel', 'Trajan Pro', serif;
+    --taste-sans: 'Josefin Sans', 'Brandon Grotesque', sans-serif;
+    --taste-script: 'Parisienne', cursive;
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · torn-paper book cover series
+Source:   eight paperback covers from one series (images 364×549, 332×499, 183×276) · captured 2026-12-08
+          source.png is the reference: not committed, remove it before sharing
+Feels:    cut paper and poster ink; warm, bold and hand-made; flat colour with a rough edge
+Rules:    - Three bands: flat colour 47% / torn paper #fcfbf4 20% / second flat colour 33%; the picture crosses the paper band
+          - Each layout: 2 flat inks + paper + 1 dark (#2b2e2f or #521203); a third ink only as an accent under 6% of the area
+          - Name: roman capitals 400, size 26% of the width, line 0.98, tracking 0, centred; a 2% diamond between initials
+          - Title: geometric sans capitals 700, size 12% of the width, line 1.1, tracking 0.08em, centred in the lower band
+          - Kicker: sans capitals 700 at 2.7% then 3.8% of the width, tracking 0.08em, in the same ink as the title
+          - Edges torn by about 2% of the width, never straight; grain at 10% over every flat field; shapes have 0 outlines
+Scale:    Signature, Lettering and Application are drawn at 1.5× the 364-wide cover; every value is scaled with them
+Swaps:    Trajan-like roman capitals → Cinzel; Brandon Grotesque-like sans → Josefin Sans; hand-lettered script → Parisienne
+          (faces named from the letterforms, by eye; all three swaps are open-licence)
+Avoid:    gradients, drop shadows, outlines, rounded cards, grey text, more than 3 inks, straight band edges, lowercase sans
+-->
+
+<template id="source" data-name="Source · the eight covers, whole" data-w="720">
+  <style>
+    :host { display: block; background: #fff; font: 12px/18px var(--taste-sans); color: #57534e; }
+    img { display: block; width: 100%; height: auto; }
+    p { margin: 0; padding: 12px 16px 14px; }
+  </style>
+  <img src="source.png" alt="Eight book covers from one series, shown for reference">
+  <p>The reference, eight covers at 364×549 (two at 332×499, one at 183×276), pasted by the user. Someone else's work: comparison only.</p>
+</template>
+
+<template id="palette" data-name="Palette · paper, two darks and the poster inks" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-paper); color: var(--taste-ink); font: 600 12px/17px var(--taste-sans); }
+    .wrap { padding: 28px; }
+    .strip { display: flex; height: 132px; }
+    .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 14px; margin-top: 22px; }
+    .keys i { display: block; height: 34px; margin-bottom: 7px; }
+    .role { font-weight: 600; opacity: .62; }
+    h3 { margin: 26px 0 10px; font: 700 11px/1 var(--taste-sans); letter-spacing: .08em; text-transform: uppercase; }
+    .triads { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 14px; }
+    .triads div { display: flex; height: 26px; }
+    .triads b { flex: 1; box-shadow: inset 0 0 0 1px rgba(43,46,47,.1); }
+  </style>
+  <div class="wrap">
+    <div class="strip">
+      <div style="flex:24;background:#fcfbf4;box-shadow:inset 0 0 0 1px rgba(43,46,47,.12)"></div><div style="flex:9.4;background:#ee4f32"></div><div style="flex:8.5;background:#2b2e2f"></div><div style="flex:8;background:#0292af"></div><div style="flex:6.5;background:#b9e3e5"></div><div style="flex:5;background:#99d1ac"></div><div style="flex:3.8;background:#edc541"></div><div style="flex:3.6;background:#fcd55e"></div><div style="flex:3.4;background:#d1283a"></div><div style="flex:2.9;background:#521203"></div><div style="flex:2.6;background:#99c5dd"></div><div style="flex:2.6;background:#a6a7a6"></div><div style="flex:1.3;background:#f49c80"></div>
+    </div>
+    <div class="keys">
+      <div><i style="background:#fcfbf4;box-shadow:inset 0 0 0 1px rgba(43,46,47,.12)"></i>#fcfbf4<div class="role">paper · the torn band, 24%</div></div>
+      <div><i style="background:#ee4f32"></i>#ee4f32<div class="role">red-orange · top field</div></div>
+      <div><i style="background:#2b2e2f"></i>#2b2e2f<div class="role">charcoal · dark field, title ink</div></div>
+      <div><i style="background:#0292af"></i>#0292af<div class="role">teal · field</div></div>
+      <div><i style="background:#b9e3e5"></i>#b9e3e5<div class="role">aqua · field, name on dark</div></div>
+      <div><i style="background:#99d1ac"></i>#99d1ac<div class="role">mint · field</div></div>
+      <div><i style="background:#edc541"></i>#edc541<div class="role">gold · shapes, lower field</div></div>
+      <div><i style="background:#fcd55e"></i>#fcd55e<div class="role">yellow · lower field, name on red</div></div>
+      <div><i style="background:#d1283a"></i>#d1283a<div class="role">crimson · linework</div></div>
+      <div><i style="background:#521203"></i>#521203<div class="role">oxblood · warm dark, name ink</div></div>
+      <div><i style="background:#99c5dd"></i>#99c5dd<div class="role">sky · field</div></div>
+      <div><i style="background:#a6a7a6"></i>#a6a7a6<div class="role">stone grey · one field only</div></div>
+    </div>
+    <h3>How they pair: field, paper, field, dark</h3>
+    <div class="triads">
+      <div><b style="background:#ee4f32"></b><b style="background:#fcfbf4"></b><b style="background:#fcd55e"></b><b style="background:#1d2b32"></b></div>
+      <div><b style="background:#2b2e2f"></b><b style="background:#fcfbf4"></b><b style="background:#b9e3e5"></b><b style="background:#edc541"></b></div>
+      <div><b style="background:#99d1ac"></b><b style="background:#fcfbf4"></b><b style="background:#521203"></b><b style="background:#845842"></b></div>
+      <div><b style="background:#0292af"></b><b style="background:#fcfbf4"></b><b style="background:#f15c41"></b><b style="background:#6dbacd"></b></div>
+      <div><b style="background:#811b2f"></b><b style="background:#fbf5e9"></b><b style="background:#e8643f"></b><b style="background:#d1283a"></b></div>
+      <div><b style="background:#99c5dd"></b><b style="background:#f3f9f8"></b><b style="background:#e2a019"></b><b style="background:#5f4f3e"></b></div>
+      <div><b style="background:#039a8d"></b><b style="background:#fef6dd"></b><b style="background:#a6a7a6"></b><b style="background:#586969"></b></div>
+      <div><b style="background:#bde4e6"></b><b style="background:#fefffe"></b><b style="background:#2c3132"></b><b style="background:#edc240"></b></div>
+    </div>
+  </div>
+</template>
+
+<template id="fonts" data-name="Fonts · roman capitals, geometric sans, script" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-paper); color: var(--taste-ink); }
+    .fam { padding: 26px 28px; display: grid; grid-template-columns: 170px 1fr; gap: 6px 24px; align-items: end; border-top: 1px solid rgba(43,46,47,.14); }
+    .fam:first-child { border-top: 0; }
+    .aa { font-size: 104px; line-height: .86; }
+    .c .aa { line-height: 1.25; }
+    .set { font-size: 15px; line-height: 23px; word-break: break-all; opacity: .8; }
+    .use { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 14px; font-size: 24px; }
+    .use span, .name { font: 600 12px/17px var(--taste-sans); opacity: .62; }
+    .name { grid-column: 1 / -1; margin-top: 8px; }
+    .a { font-family: var(--taste-serif); } .b { font-family: var(--taste-sans); } .c { font-family: var(--taste-script); }
+  </style>
+  <div class="fam a">
+    <div class="aa">AR</div><div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789 · &amp;</div>
+    <div class="use"><b style="font-weight:400">E · M ARDEN</b><span>400 · the name, capitals only</span></div>
+    <div class="name">Cinzel, standing in for a Trajan-like inscriptional roman</div>
+  </div>
+  <div class="fam b">
+    <div class="aa" style="font-weight:700">AG</div><div class="set" style="font-weight:600">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div>
+    <div class="use"><b style="font-weight:700;letter-spacing:.08em">HOLD THE LINE</b><span>700 · titles and kickers, capitals, +0.08em</span></div>
+    <div class="use"><b style="font-weight:600">Doors open at seven</b><span>600 · small print (not on the covers)</span></div>
+    <div class="name">Josefin Sans, standing in for a Brandon Grotesque-like geometric sans</div>
+  </div>
+  <div class="fam c">
+    <div class="aa">Ag</div><div class="set" style="font-size:22px;line-height:30px">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz</div>
+    <div class="use"><b style="font-weight:400;font-size:34px">Evening Songs</b><span>400 · a title, on paper only</span></div>
+    <div class="name">Parisienne, standing in for the hand-lettered script on three covers</div>
+  </div>
+</template>
+
+<template id="type-scale" data-name="Type scale · name to subtitle, at cover size" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-paper); color: var(--taste-ink); }
+    .row { display: grid; grid-template-columns: 1fr 230px; align-items: baseline; gap: 24px; padding: 16px 28px; border-top: 1px solid rgba(43,46,47,.14); }
+    .row:first-child { border-top: 0; padding-top: 30px; } .row:last-child { padding-bottom: 28px; }
+    .label { font: 600 12px/17px var(--taste-sans); opacity: .62; }
+  </style>
+  <div class="row"><span style="font:400 97px/95px var(--taste-serif)">MOSS</span><span class="label">name · Cinzel 400 · 97/95 · 0 · 26% of width</span></div>
+  <div class="row"><span style="font:400 62px/64px var(--taste-script)">Field Notes</span><span class="label">script title · Parisienne 400 · ≈62/64 · 0</span></div>
+  <div class="row"><span style="font:700 43px/47px var(--taste-sans);letter-spacing:.08em">NORTH WIND</span><span class="label">title · Josefin Sans 700 · 43/47 · +0.08em · 12%</span></div>
+  <div class="row"><span style="font:400 40px/44px var(--taste-serif);letter-spacing:.12em">T. A. LOWE</span><span class="label">name, small · Cinzel 400 · 40/44 · +0.12em</span></div>
+  <div class="row"><span style="font:700 14px/20px var(--taste-sans);letter-spacing:.08em">THE WINTER ORCHARD</span><span class="label">kicker, line 2 · 700 · 14/20 · +0.08em</span></div>
+  <div class="row"><span style="font:700 10px/16px var(--taste-sans);letter-spacing:.08em">A NEW EDITION FROM THE WRITER OF</span><span class="label">kicker, line 1 · 700 · 10/16 · +0.08em</span></div>
+  <div class="row"><span style="font:400 8px/16px var(--taste-serif);letter-spacing:.2em">A BOOK OF SMALL HOURS</span><span class="label">subtitle · Cinzel 400 · 8/16 · +0.2em</span></div>
+</template>
+
+<template id="signature" data-name="Signature · picture crossing torn paper between two fields" data-w="546" data-h="824">
+  <style>
+    :host { display: block; position: relative; height: 100%; overflow: hidden; background: var(--taste-teal); --u: 1.5px; text-align: center; }
+    svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .t { position: absolute; left: 0; right: 0; margin: 0; }
+    .k1 { top: calc(17 * var(--u)); font: 700 calc(10 * var(--u))/1 var(--taste-sans); letter-spacing: .08em; color: var(--taste-ink); }
+    .k2 { top: calc(38 * var(--u)); font: 700 calc(14 * var(--u))/1 var(--taste-sans); letter-spacing: .08em; color: var(--taste-ink); }
+    .name { overflow: clip; overflow-clip-margin: 40px; top: calc(66 * var(--u)); font: 400 calc(97 * var(--u))/calc(95 * var(--u)) var(--taste-serif); color: var(--taste-paper); }
+    .name i { display: inline-block; width: calc(8 * var(--u)); height: calc(8 * var(--u)); background: var(--taste-ink); transform: rotate(45deg); margin: 0 calc(14 * var(--u)) calc(28 * var(--u)); }
+    .title { top: calc(386 * var(--u)); font: 700 calc(43 * var(--u))/calc(47 * var(--u)) var(--taste-sans); letter-spacing: .08em; color: var(--taste-ink); }
+  </style>
+  <svg viewBox="0 0 364 549" preserveAspectRatio="none" role="img" aria-label="A red and gold sailing boat crossing a band of torn white paper between a teal field and a yellow field">
+    <defs>
+      <filter id="sg-tear" x="-5%" y="-25%" width="110%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.05" numOctaves="5" seed="11"/><feDisplacementMap in="SourceGraphic" scale="15" xChannelSelector="R" yChannelSelector="G"/></filter>
+      <filter id="sg-rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+      <filter id="sg-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.5 0.62"/></filter>
+    </defs>
+    <rect width="364" height="549" fill="#0292af"/>
+    <rect y="366" width="364" height="183" fill="#fcd55e"/>
+    <rect x="-30" y="256" width="424" height="114" fill="#fcfbf4" filter="url(#sg-tear)"/>
+    <g filter="url(#sg-rough)">
+      <path d="M96 318 C120 310 136 326 160 318 S200 310 224 318 S264 326 288 318" fill="none" stroke="#0292af" stroke-width="5" stroke-linecap="round"/>
+      <path d="M112 336 L262 336 L240 364 L136 364 Z" fill="#2b2e2f"/>
+      <rect x="184" y="222" width="5" height="116" fill="#2b2e2f"/>
+      <path d="M194 228 L194 326 L262 326 Z" fill="#ee4f32"/>
+      <path d="M179 250 L179 326 L128 326 Z" fill="#edc541"/>
+      <path d="M186 222 l22 7 l-22 7 Z" fill="#ee4f32"/>
+      <path d="M40 300 q9 -9 16 0 q8 -9 16 0" fill="none" stroke="#2b2e2f" stroke-width="3" stroke-linecap="round"/>
+      <path d="M296 282 q7 -7 12 0 q6 -7 12 0" fill="none" stroke="#2b2e2f" stroke-width="2.5" stroke-linecap="round"/>
+      <g fill="#2b2e2f"><circle cx="30" cy="352" r="7"/><circle cx="44" cy="363" r="3"/><circle cx="20" cy="372" r="2"/><circle cx="56" cy="346" r="1.6"/><circle cx="330" cy="498" r="5"/><circle cx="342" cy="512" r="2.2"/><circle cx="318" cy="520" r="1.5"/><circle cx="24" cy="505" r="2"/><circle cx="34" cy="530" r="3.4"/></g>
+    </g>
+    <rect width="364" height="549" filter="url(#sg-grain)" opacity=".1"/>
+  </svg>
+  <p class="t k1">A NEW EDITION FROM THE WRITER OF</p>
+  <p class="t k2">THE LANTERN YEARS</p>
+  <p class="t name">E<i></i>M<br>ARDEN</p>
+  <p class="t title">THE QUIET<br>CROSSING</p>
+</template>
+
+<template id="edge" data-name="Edge · torn paper between flat fields" data-w="560" data-h="230">
+  <style>
+    :host { display: block; height: 100%; background: #d9d2bf; }
+    svg { display: block; width: 100%; height: 100%; }
+  </style>
+  <svg viewBox="0 0 560 230" role="img" aria-label="Three samples of a ragged, torn white paper band between two flat colour fields">
+    <defs>
+      <filter id="eg-a" x="-5%" y="-30%" width="110%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.05" numOctaves="5" seed="2"/><feDisplacementMap in="SourceGraphic" scale="16" xChannelSelector="R" yChannelSelector="G"/></filter>
+      <filter id="eg-b" x="-5%" y="-30%" width="110%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.03 0.06" numOctaves="5" seed="23"/><feDisplacementMap in="SourceGraphic" scale="18" xChannelSelector="R" yChannelSelector="G"/></filter>
+      <filter id="eg-c" x="-5%" y="-30%" width="110%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.04 0.05" numOctaves="5" seed="41"/><feDisplacementMap in="SourceGraphic" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter>
+      <clipPath id="eg-1"><rect x="20" y="20" width="160" height="190"/></clipPath>
+      <clipPath id="eg-2"><rect x="200" y="20" width="160" height="190"/></clipPath>
+      <clipPath id="eg-3"><rect x="380" y="20" width="160" height="190"/></clipPath>
+    </defs>
+    <g clip-path="url(#eg-1)"><rect x="20" y="20" width="160" height="190" fill="#ee4f32"/><rect x="20" y="130" width="160" height="80" fill="#fcd55e"/><rect x="0" y="92" width="200" height="46" fill="#fcfbf4" filter="url(#eg-a)"/></g>
+    <g clip-path="url(#eg-2)"><rect x="200" y="20" width="160" height="190" fill="#2b2e2f"/><rect x="200" y="130" width="160" height="80" fill="#b9e3e5"/><rect x="180" y="92" width="200" height="46" fill="#fcfbf4" filter="url(#eg-b)"/></g>
+    <g clip-path="url(#eg-3)"><rect x="380" y="20" width="160" height="190" fill="#99d1ac"/><rect x="380" y="130" width="160" height="80" fill="#521203"/><rect x="360" y="92" width="200" height="46" fill="#fcfbf4" filter="url(#eg-c)"/></g>
+  </svg>
+</template>
+
+<template id="grain" data-name="Texture · dry-brush grain on flat ink" data-w="560" data-h="190">
+  <style>
+    :host { display: block; height: 100%; background: var(--taste-paper); }
+    svg { display: block; width: 100%; height: 100%; }
+  </style>
+  <svg viewBox="0 0 560 190" role="img" aria-label="Four flat colour swatches, each with a speckled, dry-brushed print texture">
+    <defs>
+      <filter id="gr-speck" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.5 0.62"/></filter>
+      <filter id="gr-brush" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.5" numOctaves="3" seed="19"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -2.2 0.95"/></filter>
+      <filter id="gr-dark" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="31"/><feColorMatrix values="0 0 0 0 0.1  0 0 0 0 0.05  0 0 0 0 0.03  0 0 0 -1.5 0.62"/></filter>
+    </defs>
+    <rect x="20" y="20" width="118" height="150" fill="#ee4f32"/><rect x="20" y="20" width="118" height="150" filter="url(#gr-speck)" opacity=".16"/><rect x="20" y="20" width="118" height="150" filter="url(#gr-brush)" opacity=".12"/>
+    <rect x="154" y="20" width="118" height="150" fill="#2b2e2f"/><rect x="154" y="20" width="118" height="150" filter="url(#gr-speck)" opacity=".12"/><rect x="154" y="20" width="118" height="150" filter="url(#gr-brush)" opacity=".08"/>
+    <rect x="288" y="20" width="118" height="150" fill="#99d1ac"/><rect x="288" y="20" width="118" height="150" filter="url(#gr-speck)" opacity=".22"/><rect x="288" y="20" width="118" height="150" filter="url(#gr-brush)" opacity=".14"/>
+    <rect x="422" y="20" width="118" height="150" fill="#edc541"/><rect x="422" y="20" width="118" height="150" filter="url(#gr-dark)" opacity=".12"/><rect x="422" y="20" width="118" height="150" filter="url(#gr-brush)" opacity=".16"/>
+  </svg>
+</template>
+
+<template id="shapes" data-name="Shapes · flat silhouettes, two inks and splatter" data-w="480" data-h="300">
+  <style>
+    :host { display: block; height: 100%; background: var(--taste-paper); }
+    svg { display: block; width: 100%; height: 100%; }
+  </style>
+  <svg viewBox="0 0 480 300" role="img" aria-label="A gold kite overlapping an aqua kite, an oxblood sprig of leaves and scattered ink blots, all flat with no outlines">
+    <defs><filter id="sh-rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="3" seed="9"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter></defs>
+    <g filter="url(#sh-rough)">
+      <path d="M318 34 L372 96 L318 176 L264 96 Z" fill="#5cb6c3"/>
+      <path d="M318 176 q-10 26 6 44 q14 18 -2 40" fill="none" stroke="#5cb6c3" stroke-width="3" stroke-linecap="round"/>
+      <path d="M246 70 L318 132 L262 224 L190 150 Z" fill="#edc541"/>
+      <path d="M246 70 L262 224 M190 150 L318 132" stroke="#2b2e2f" stroke-width="2.5" fill="none"/>
+      <path d="M262 224 q-18 18 -6 36 q10 14 -8 30" fill="none" stroke="#edc541" stroke-width="3" stroke-linecap="round"/>
+      <g fill="#521203">
+        <path d="M84 270 C88 210 92 150 112 70 l5 1 C98 152 94 212 90 270 Z"/>
+        <ellipse cx="74" cy="214" rx="22" ry="9" transform="rotate(28 74 214)"/><ellipse cx="116" cy="196" rx="22" ry="9" transform="rotate(-30 116 196)"/>
+        <ellipse cx="80" cy="164" rx="20" ry="8" transform="rotate(30 80 164)"/><ellipse cx="124" cy="144" rx="20" ry="8" transform="rotate(-32 124 144)"/>
+        <ellipse cx="90" cy="116" rx="17" ry="7" transform="rotate(32 90 116)"/><ellipse cx="130" cy="96" rx="17" ry="7" transform="rotate(-34 130 96)"/>
+        <ellipse cx="116" cy="60" rx="14" ry="6" transform="rotate(-70 116 60)"/>
+      </g>
+      <g fill="#2b2e2f"><circle cx="404" cy="232" r="13"/><path d="M404 232 l34 -22 l-28 30 Z"/><circle cx="430" cy="258" r="5"/><circle cx="446" cy="204" r="3"/><circle cx="392" cy="266" r="2.4"/><circle cx="452" cy="244" r="1.8"/><circle cx="420" cy="190" r="1.6"/><circle cx="38" cy="46" r="6"/><circle cx="54" cy="34" r="2.4"/><circle cx="28" cy="66" r="1.8"/></g>
+    </g>
+  </svg>
+</template>
+
+<template id="lettering" data-name="Lettering · script title on paper over spaced capitals" data-w="498" data-h="498">
+  <style>
+    :host { display: block; position: relative; height: 100%; overflow: hidden; background: var(--taste-aqua); text-align: center; --u: 1.5px; }
+    svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    p { position: absolute; left: 0; right: 0; margin: 0; }
+    .script { overflow: clip; overflow-clip-margin: 60px; top: calc(52 * var(--u)); font: 400 calc(62 * var(--u))/calc(64 * var(--u)) var(--taste-script); color: var(--taste-ink); }
+    .sub { top: calc(198 * var(--u)); font: 400 calc(8 * var(--u))/calc(16 * var(--u)) var(--taste-serif); letter-spacing: .2em; color: var(--taste-ink); }
+    .by { top: calc(264 * var(--u)); font: 400 calc(40 * var(--u))/calc(44 * var(--u)) var(--taste-serif); letter-spacing: .12em; color: var(--taste-aqua); }
+  </style>
+  <svg viewBox="0 0 332 332" preserveAspectRatio="none" aria-hidden="true">
+    <defs><filter id="lt-tear" x="-5%" y="-25%" width="110%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.05" numOctaves="5" seed="29"/><feDisplacementMap in="SourceGraphic" scale="15" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="lt-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="5"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.5 0.62"/></filter></defs>
+    <rect width="332" height="332" fill="#b9e3e5"/>
+    <rect y="240" width="332" height="92" fill="#2b2e2f"/>
+    <rect x="-30" y="34" width="392" height="208" fill="#fcfbf4" filter="url(#lt-tear)"/>
+    <rect width="332" height="332" filter="url(#lt-grain)" opacity=".1"/>
+  </svg>
+  <p class="script">Small<br>Hours</p>
+  <p class="sub">A CYCLE OF EVENINGS</p>
+  <p class="by">R. H. WREN</p>
+</template>
+
+<template id="application" data-name="Application · a supper invitation card" data-w="546" data-h="760">
+  <style>
+    :host { display: block; position: relative; height: 100%; overflow: hidden; background: var(--taste-ink-warm); text-align: center; --u: 1.5px; }
+    svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    p { position: absolute; left: 0; right: 0; margin: 0; }
+    .k1 { top: calc(18 * var(--u)); font: 700 calc(10 * var(--u))/1 var(--taste-sans); letter-spacing: .08em; color: var(--taste-mint); }
+    .k2 { top: calc(38 * var(--u)); font: 700 calc(14 * var(--u))/1 var(--taste-sans); letter-spacing: .08em; color: var(--taste-mint); }
+    .big { overflow: clip; overflow-clip-margin: 40px; top: calc(70 * var(--u)); font: 400 calc(86 * var(--u))/calc(84 * var(--u)) var(--taste-serif); color: var(--taste-paper); }
+    .big i { display: inline-block; width: calc(8 * var(--u)); height: calc(8 * var(--u)); background: var(--taste-mint); transform: rotate(45deg); margin: 0 calc(12 * var(--u)) calc(25 * var(--u)); }
+    .det { top: calc(292 * var(--u)); left: calc(196 * var(--u)); right: calc(22 * var(--u)); text-align: left; font: 400 calc(8 * var(--u))/calc(16 * var(--u)) var(--taste-serif); letter-spacing: .2em; color: var(--taste-ink-warm); }
+    .title { top: calc(374 * var(--u)); font: 700 calc(43 * var(--u))/calc(47 * var(--u)) var(--taste-sans); letter-spacing: .08em; color: var(--taste-ink-warm); }
+  </style>
+  <svg viewBox="0 0 364 507" preserveAspectRatio="none" role="img" aria-label="A lit candle in a holder standing across a band of torn paper between an oxblood field and a mint field">
+    <defs>
+      <filter id="ap-tear" x="-5%" y="-25%" width="110%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.05" numOctaves="5" seed="52"/><feDisplacementMap in="SourceGraphic" scale="15" xChannelSelector="R" yChannelSelector="G"/></filter>
+      <filter id="ap-rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="14"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+      <filter id="ap-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.5 0.62"/></filter>
+    </defs>
+    <rect width="364" height="507" fill="#521203"/>
+    <rect y="350" width="364" height="157" fill="#99d1ac"/>
+    <rect x="-30" y="252" width="424" height="104" fill="#fcfbf4" filter="url(#ap-tear)"/>
+    <g filter="url(#ap-rough)">
+      <path d="M112 214 C96 236 100 252 112 262 C124 252 128 236 112 214 Z" fill="#edc541"/>
+      <rect x="110.5" y="258" width="3" height="12" fill="#521203"/>
+      <rect x="98" y="268" width="28" height="68" fill="#edc541"/>
+      <path d="M76 336 L148 336 L140 352 L84 352 Z" fill="#521203"/>
+      <path d="M148 340 q22 -4 18 14 q-3 10 -20 6" fill="none" stroke="#521203" stroke-width="5"/>
+      <g fill="#521203"><circle cx="40" cy="300" r="5"/><circle cx="52" cy="312" r="2"/><circle cx="30" cy="318" r="1.6"/><circle cx="326" cy="470" r="6"/><circle cx="340" cy="486" r="2.4"/><circle cx="312" cy="490" r="1.6"/></g>
+      <g fill="#fcfbf4" opacity=".9"><ellipse cx="60" cy="190" rx="7" ry="3" transform="rotate(-30 60 190)"/><ellipse cx="300" cy="206" rx="7" ry="3" transform="rotate(28 300 206)"/><ellipse cx="318" cy="60" rx="6" ry="2.6" transform="rotate(-24 318 60)"/></g>
+    </g>
+    <rect width="364" height="507" filter="url(#ap-grain)" opacity=".1"/>
+  </svg>
+  <p class="k1">YOU ARE WARMLY INVITED TO</p>
+  <p class="k2">THE THURSDAY TABLE</p>
+  <p class="big">COME<br>&amp; EAT</p>
+  <p class="det">SEVEN O'CLOCK<br>BRING A FRIEND<br>STAY FOR TEA</p>
+  <p class="title">SUPPER<br>AT OURS</p>
+</template>
+</body>
+</html>

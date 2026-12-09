@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0292af">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>목장</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=Josefin+Sans:wght@600;700&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@500;700&display=swap">
+<style>
+/* Taste: taste/cs-lewis-covers. Flat fields, torn paper, roman capitals over bold spaced sans. */
+:root{
+  --paper:#fcfbf4;
+  /* set from content.js sermon.colors on load; these are only the fallback */
+  --c1:#5c1530; --c2:#b08050; --dk:#2a1712;
+  --ink:var(--dk); --c2-soft:color-mix(in srgb,var(--c2) 30%,var(--paper)); --c2-light:color-mix(in srgb,var(--c2) 55%,var(--paper));
+  --sub:color-mix(in srgb,var(--ink) 70%,var(--paper)); --line:color-mix(in srgb,var(--ink) 16%,transparent);
+  --acc:var(--c1); --chord:var(--c1);
+  --serif:"Cinzel","Trajan Pro",serif;
+  --sans:"Josefin Sans","Noto Sans KR",sans-serif;
+  --ko-sans:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --read:"Gowun Batang","Noto Serif KR",serif;
+  --pi:var(--ink); --pb:var(--paper);
+  --rip:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 28%22 preserveAspectRatio=%22none%22%3E%3Cpath fill=%22%23fcfbf4%22 d=%22M0,5.2 L3,7.8 L6,5.8 L9,5.2 L12,7.0 L15,4.9 L18,5.8 L21,4.9 L24,5.9 L27,4.8 L30,6.7 L33,7.5 L36,6.2 L39,6.6 L42,6.2 L45,4.5 L48,7.1 L51,7.2 L54,6.7 L57,6.0 L60,8.4 L63,6.7 L66,7.0 L69,7.2 L72,6.7 L75,7.6 L78,6.2 L81,7.5 L84,6.1 L87,7.0 L90,6.1 L93,3.1 L96,3.0 L99,3.3 L102,6.0 L105,4.6 L108,5.3 L111,4.1 L114,4.4 L117,3.7 L120,3.6 L123,4.6 L126,5.2 L129,7.0 L132,6.9 L135,8.0 L138,7.8 L141,8.1 L144,7.0 L147,5.6 L150,8.2 L153,9.2 L156,9.6 L159,8.9 L162,9.3 L165,7.4 L168,8.9 L171,7.7 L174,6.8 L177,6.3 L180,9.1 L183,9.8 L186,6.9 L189,8.7 L192,6.9 L195,5.6 L198,5.9 L201,7.5 L204,8.3 L207,6.2 L210,8.3 L213,6.6 L216,8.6 L219,7.2 L222,8.9 L225,9.5 L228,8.6 L231,11.0 L234,9.5 L237,9.2 L240,11.0 L243,9.1 L246,9.4 L249,10.1 L252,11.0 L255,10.1 L258,10.2 L261,13.2 L264,11.4 L267,13.0 L270,12.2 L273,10.1 L276,10.0 L279,10.3 L282,10.9 L285,10.9 L288,10.8 L291,10.6 L294,11.1 L297,9.1 L300,8.5 L303,9.4 L306,8.2 L309,8.9 L312,11.5 L315,10.2 L318,10.1 L321,8.2 L324,9.2 L327,9.8 L330,8.4 L333,10.9 L336,11.6 L339,10.2 L342,12.0 L345,11.2 L348,11.4 L351,10.1 L354,11.1 L357,11.4 L360,9.4 L363,9.7 L366,11.5 L369,11.9 L372,8.9 L375,8.8 L378,8.7 L381,7.6 L384,7.8 L387,7.7 L390,7.9 L393,8.3 L396,6.8 L399,6.4 L402,7.2 L402,18.9 L399,20.6 L396,21.7 L393,23.0 L390,20.4 L387,21.7 L384,23.9 L381,23.5 L378,22.8 L375,22.0 L372,22.2 L369,21.3 L366,22.8 L363,21.5 L360,24.7 L357,24.6 L354,23.6 L351,23.8 L348,24.0 L345,22.9 L342,20.1 L339,20.1 L336,20.6 L333,18.5 L330,19.0 L327,18.3 L324,18.7 L321,17.8 L318,18.0 L315,19.3 L312,19.0 L309,17.3 L306,18.9 L303,16.9 L300,17.3 L297,16.6 L294,18.5 L291,19.7 L288,17.5 L285,17.9 L282,19.8 L279,18.8 L276,18.5 L273,19.1 L270,19.4 L267,18.7 L264,17.6 L261,15.7 L258,18.3 L255,17.0 L252,16.6 L249,19.1 L246,17.2 L243,19.2 L240,17.6 L237,18.5 L234,18.0 L231,17.2 L228,18.7 L225,19.1 L222,19.2 L219,20.5 L216,21.0 L213,22.4 L210,22.6 L207,22.1 L204,21.6 L201,22.8 L198,22.5 L195,22.5 L192,23.6 L189,23.1 L186,21.4 L183,22.8 L180,21.6 L177,23.5 L174,22.2 L171,22.8 L168,21.0 L165,21.2 L162,20.8 L159,19.9 L156,21.5 L153,22.0 L150,21.8 L147,23.5 L144,23.8 L141,22.3 L138,20.9 L135,22.6 L132,22.7 L129,20.2 L126,22.7 L123,20.1 L120,20.6 L117,21.2 L114,20.3 L111,21.2 L108,20.1 L105,20.8 L102,19.4 L99,19.7 L96,18.9 L93,18.6 L90,15.8 L87,15.9 L84,15.9 L81,16.7 L78,17.4 L75,18.5 L72,17.4 L69,16.6 L66,16.1 L63,17.9 L60,17.2 L57,18.1 L54,17.4 L51,18.9 L48,19.6 L45,19.1 L42,18.8 L39,20.0 L36,18.6 L33,18.3 L30,18.3 L27,17.3 L24,19.6 L21,17.6 L18,17.3 L15,17.7 L12,20.4 L9,20.7 L6,19.3 L3,18.5 L0,20.0 Z%22/%3E%3C/svg%3E"); --rip2:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 28%22 preserveAspectRatio=%22none%22%3E%3Cpath fill=%22%23fcfbf4%22 d=%22M0,6.7 L3,5.0 L6,5.0 L9,6.4 L12,7.6 L15,5.7 L18,5.9 L21,4.6 L24,5.9 L27,6.2 L30,4.9 L33,7.4 L36,4.9 L39,7.4 L42,7.5 L45,5.2 L48,7.2 L51,7.3 L54,9.5 L57,8.1 L60,9.8 L63,11.1 L66,10.1 L69,8.8 L72,7.9 L75,10.8 L78,9.7 L81,11.7 L84,9.0 L87,10.7 L90,10.1 L93,9.8 L96,6.6 L99,7.9 L102,7.3 L105,10.1 L108,9.2 L111,11.1 L114,9.1 L117,10.3 L120,10.8 L123,9.4 L126,11.3 L129,13.3 L132,12.3 L135,11.7 L138,11.0 L141,12.2 L144,10.1 L147,11.5 L150,11.5 L153,11.6 L156,9.9 L159,10.9 L162,10.8 L165,8.2 L168,7.8 L171,9.7 L174,9.0 L177,8.3 L180,7.5 L183,9.6 L186,7.9 L189,8.1 L192,7.7 L195,9.3 L198,10.3 L201,9.5 L204,8.8 L207,11.3 L210,10.5 L213,7.1 L216,8.6 L219,8.9 L222,8.1 L225,9.0 L228,9.2 L231,7.2 L234,5.6 L237,4.3 L240,4.2 L243,4.0 L246,4.2 L249,4.7 L252,6.7 L255,5.4 L258,6.0 L261,6.3 L264,6.2 L267,4.5 L270,8.0 L273,5.9 L276,8.1 L279,7.9 L282,6.9 L285,5.7 L288,4.6 L291,4.9 L294,6.8 L297,5.5 L300,6.0 L303,4.4 L306,3.4 L309,3.4 L312,4.7 L315,4.4 L318,4.7 L321,5.3 L324,5.7 L327,5.4 L330,5.1 L333,7.0 L336,7.0 L339,6.3 L342,7.4 L345,7.6 L348,8.3 L351,7.0 L354,8.9 L357,8.3 L360,8.0 L363,9.9 L366,8.4 L369,9.2 L372,9.9 L375,8.0 L378,7.6 L381,6.7 L384,8.9 L387,8.7 L390,7.8 L393,8.4 L396,9.2 L399,8.8 L402,8.8 L402,23.2 L399,22.3 L396,23.2 L393,22.7 L390,21.8 L387,23.2 L384,21.0 L381,21.8 L378,21.9 L375,21.2 L372,20.7 L369,21.5 L366,21.2 L363,20.1 L360,20.0 L357,20.0 L354,20.4 L351,18.7 L348,18.1 L345,18.5 L342,16.7 L339,18.9 L336,17.6 L333,19.4 L330,20.2 L327,18.3 L324,19.3 L321,17.7 L318,17.0 L315,17.3 L312,19.5 L309,18.0 L306,19.8 L303,18.5 L300,19.6 L297,18.3 L294,19.3 L291,18.6 L288,19.9 L285,18.8 L282,18.7 L279,16.9 L276,18.8 L273,18.5 L270,18.1 L267,18.1 L264,16.4 L261,14.9 L258,16.6 L255,14.4 L252,14.7 L249,15.4 L246,18.2 L243,16.9 L240,16.3 L237,17.8 L234,16.4 L231,15.7 L228,15.9 L225,16.4 L222,18.9 L219,18.7 L216,19.0 L213,19.8 L210,19.2 L207,19.9 L204,20.3 L201,19.8 L198,18.6 L195,20.4 L192,18.4 L189,19.9 L186,19.3 L183,20.8 L180,20.0 L177,19.0 L174,17.4 L171,17.7 L168,19.3 L165,17.2 L162,16.8 L159,18.1 L156,18.8 L153,18.3 L150,20.2 L147,20.1 L144,19.1 L141,19.5 L138,18.5 L135,19.9 L132,20.6 L129,21.4 L126,21.7 L123,23.3 L120,23.1 L117,21.2 L114,21.3 L111,22.1 L108,23.1 L105,21.5 L102,21.0 L99,24.4 L96,23.9 L93,24.6 L90,23.3 L87,22.0 L84,21.3 L81,21.3 L78,20.8 L75,20.3 L72,19.9 L69,22.1 L66,23.1 L63,20.6 L60,20.6 L57,22.5 L54,22.3 L51,20.9 L48,20.7 L45,22.4 L42,22.1 L39,22.6 L36,23.3 L33,23.8 L30,21.7 L27,22.9 L24,22.6 L21,21.8 L18,22.7 L15,24.7 L12,22.1 L9,24.9 L6,23.7 L3,24.3 L0,23.8 Z%22/%3E%3C/svg%3E"); --grain:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22220%22 height=%22220%22%3E%3Cfilter id=%22n%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.85%22 numOctaves=%222%22 seed=%227%22/%3E%3CfeColorMatrix values=%220 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.5 0.62%22/%3E%3C/filter%3E%3Crect width=%22220%22 height=%22220%22 filter=%22url(%23n)%22 opacity=%220.1%22/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--ko-sans);
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+a{color:var(--acc)}
+.wrap{max-width:640px;margin:0 auto;padding:16px 18px 96px}
+.wrap.wide{max-width:1200px}
+.kick{font:700 11px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+
+/* top bar: the section's own field, torn at the bottom */
+.bar{position:sticky;top:0;z-index:10;background:var(--grain),var(--sb,var(--ink));color:var(--si,var(--paper));--pi:var(--si,var(--paper));--pb:var(--sb,var(--ink))}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:14px;background:var(--rip) center/100% 100% no-repeat;pointer-events:none}
+.bar-in{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:8px 12px 10px;min-height:54px}
+.back{font:700 13px/1 var(--sans);letter-spacing:.08em;padding:8px 6px;white-space:nowrap}
+.bar-title{flex:1;font:700 16px/1.2 var(--ko-sans);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seg{display:inline-flex;border:1.5px solid currentColor;padding:2px;gap:2px}
+.seg button{font:700 12px/1 var(--sans);letter-spacing:.06em;padding:6px 9px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--pi);color:var(--pb)}
+.wake{font:700 12px/1 var(--sans);letter-spacing:.06em;padding:7px 10px;border:1.5px solid currentColor;white-space:nowrap}
+.wake[aria-pressed=true]{background:var(--pi);color:var(--pb)}
+@media (max-width:480px){.bar .wake .wl{display:none}.bar .wake{padding:7px 9px}.back{padding:8px 2px}}
+
+/* home: a cover */
+.cover{text-align:center}
+.cv-top{position:relative;overflow:hidden;background:var(--grain),var(--c1);color:var(--c2-light);padding:26px 16px 30px}
+.cv-top > div:not(.whales){position:relative;z-index:1}
+.whales{position:absolute;inset:0;pointer-events:none}
+.wh{position:absolute;left:0;animation:swim linear infinite}
+.wh svg{display:block;width:100%;height:auto;animation:bob 7s ease-in-out infinite}
+.wh svg path,.wh svg circle.e{fill:color-mix(in srgb,var(--paper) 16%,var(--c1))}
+.wh.b svg path{fill:color-mix(in srgb,var(--c2) 38%,var(--c1))}
+.wh svg .s{fill:none;stroke:color-mix(in srgb,var(--paper) 16%,var(--c1));stroke-width:2.6;stroke-linecap:round}
+.wh.b svg .g{fill:none}
+.wh.b svg .s{fill:none;stroke:color-mix(in srgb,var(--c2) 38%,var(--c1))}
+.wh svg .g{fill:none;stroke:var(--c1);stroke-width:1.6;stroke-linecap:round;opacity:.55}
+.wh svg circle.e{fill:var(--c1)}
+@keyframes swim{from{transform:translateX(calc(100vw + 40px))}to{transform:translateX(-110%)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(-2.5deg)}}
+@media (prefers-reduced-motion:reduce){.wh,.wh svg{animation:none}.wh{transform:translateX(var(--rx,10vw))}}
+.cv-k1{font:700 10px/1.2 var(--sans);letter-spacing:.08em}
+.cv-k2{font:700 14px/1.3 var(--ko-sans);letter-spacing:.08em;margin-top:6px}
+.cv-name{font:400 clamp(64px,24vw,150px)/.98 var(--serif);color:var(--paper);margin:16px 0 4px}
+.cv-ko{font:700 clamp(22px,7vw,36px)/1.2 var(--read);color:var(--paper);display:flex;align-items:center;justify-content:center;gap:14px}
+.cv-ko i{width:8px;height:8px;background:var(--c2);transform:rotate(45deg);flex:none}
+.cv-paper{position:relative;height:150px;margin:-14px 0 -12px;z-index:1}
+.cv-paper svg{position:absolute}
+.cv-paper .rag{inset:0;width:100%;height:100%}
+.cv-paper .pic{left:0;right:0;bottom:12px;width:100%;height:96px}
+.cv-date{position:absolute;left:6%;top:26px;text-align:left;color:var(--ink)}
+.cv-date .en{font:400 11px/1.6 var(--serif);letter-spacing:.2em}
+.cv-date .ko{font:700 15px/1.4 var(--read)}
+.links{display:block}
+.band{position:relative;display:flex;align-items:center;gap:14px;padding:22px 20px 24px;text-decoration:none;
+  background:var(--grain),var(--b);color:var(--i)}
+.band + .band::before{content:"";position:absolute;left:0;right:0;top:-8px;height:14px;background:var(--rip2) center/100% 100% no-repeat;z-index:1}
+.band:nth-child(odd) + .band::before{background-image:var(--rip)}
+.band .n{font:400 22px/1 var(--serif);width:34px;flex:none;text-align:center}
+.band .tx{flex:1;min-width:0;text-align:left}
+.band .t{font:700 20px/1.3 var(--ko-sans);margin-top:2px}
+.band .s{font-size:14px;opacity:.82;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.band .ar{font:400 26px/1 var(--serif)}
+.band:active{filter:brightness(.95)}
+.badge{display:inline-block;font:700 10px/1 var(--sans);letter-spacing:.08em;color:var(--b);background:var(--i);padding:4px 6px 3px;margin-left:8px;vertical-align:3px}
+.badge.old{opacity:.7}
+.foot{text-align:center;padding:28px 16px 40px;background:var(--grain),var(--dk);color:var(--c2-light);--pi:var(--c2-light);--pb:var(--dk);position:relative}
+.foot::before{content:"";position:absolute;left:0;right:0;top:-8px;height:14px;background:var(--rip) center/100% 100% no-repeat}
+.foot .lk{font:700 12px/1 var(--sans);letter-spacing:.08em;text-decoration:underline;text-underline-offset:3px;padding:8px}
+
+/* reading pages */
+.pg .kick{margin-top:22px;color:var(--sub)}
+.pg h2{font:700 26px/1.3 var(--read);margin:4px 0 4px}
+.pg .meta{color:var(--sub);font-size:14px;margin-bottom:14px}
+.card{margin:14px 0}
+.card.pdf,.card.empty{padding:14px 16px;background:var(--grain),var(--sb,var(--c2));color:var(--si,var(--ink))}
+.prose{font:400 var(--fs,18px)/1.8 var(--read)}
+.prose p{margin:0 0 .9em}
+.prose p:last-child{margin-bottom:0}
+.prose b{font-weight:700}
+.prose h3{font:700 .62em/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--sub);margin:1.4em 0 .5em}
+.prose h3:first-child{margin-top:0}
+.prose ul{margin:0 0 .9em;padding-left:1.2em}
+.prose li{margin:.25em 0}
+.lang-tag{display:inline-block;font:700 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;border:1.5px solid currentColor;padding:4px 6px 3px;margin-bottom:10px}
+.pair{border-left:4px solid var(--sb,var(--c1));padding-left:14px;margin:0 0 1.1em}
+.pair .en{color:var(--sub);font-size:.92em;margin-top:.3em}
+.verse{margin:0 0 .7em}
+.verse sup{color:var(--acc);font:700 .62em/1 var(--sans);margin-right:5px}
+.note{color:var(--sub);font-size:12px;margin-top:10px}
+.tools{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:12px}
+.btn{font:700 13px/1 var(--sans);letter-spacing:.04em;border:1.5px solid currentColor;padding:8px 12px;min-width:44px}
+.btn[aria-pressed=true],.btn.primary{background:var(--pi);color:var(--pb);border-color:var(--pi)}
+
+/* offering */
+.give{background:var(--grain),var(--c1);color:var(--paper);--pi:var(--paper);--pb:var(--c1);padding:18px;margin:16px 0}
+.give b:first-child{font:700 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.give .em{display:flex;align-items:center;gap:8px;margin-top:12px;background:var(--paper);color:var(--ink);padding:8px 8px 8px 12px;--pi:var(--ink);--pb:var(--paper)}
+.give .em code{flex:1;font-size:15px;word-break:break-all}
+.pdf{display:flex;align-items:center;gap:12px;text-decoration:none}
+.card.pdf [style*="--sub"]{color:inherit!important;opacity:.85}
+.pdf .ic{font:700 12px/1 var(--sans);letter-spacing:.06em;border:1.5px solid currentColor;padding:8px 6px;min-width:40px;text-align:center}
+
+/* song */
+.song-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px}
+.song-tabs button{flex:none;border:1.5px solid currentColor;padding:7px 12px;font:700 13px/1 var(--sans)}
+.song-tabs button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.song-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:14px 0 2px}
+.song-head h2{margin:0;font:700 24px/1.15 var(--sans);letter-spacing:.04em;text-transform:uppercase}
+.song-head .by{color:var(--sub);font-size:14px}
+.song-meta{color:var(--sub);font-size:13px;margin-bottom:8px}
+.order{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.order button{font:700 12px/1 var(--sans);letter-spacing:.04em;padding:6px 9px 5px;background:var(--c2-soft);color:var(--dk)}
+.sheet{font:500 var(--fs,17px)/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;padding-bottom:80px}
+.sheet.cols{column-width:20em;column-gap:2.2em;column-rule:1px solid var(--line)}
+.sec{break-inside:avoid;margin:0 0 1.1em;scroll-margin-top:120px}
+.sec-h{font:700 .7em/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--sub);margin:0 0 .4em}
+.sec-h .rep{text-transform:none;letter-spacing:0;color:var(--acc);margin-left:6px}
+.ln{display:flex;flex-wrap:wrap;align-items:flex-end;margin:0 0 .35em}
+.ln.lyr{display:block;white-space:pre-wrap;margin:0 0 .35em}
+.sg{display:inline-flex;flex-direction:column}
+.sg .c{font:700 .88em/1.25 var(--sans);color:var(--chord);padding-right:.45em;white-space:pre;min-height:1.25em}
+.sg .t{white-space:pre}
+.ln.only .sg .t{display:none}
+.ln.only .sg .c{padding-right:1.1em}
+.sheet.nochords .ln{display:block}
+.sec.ghost .sec-h{margin:0}
+
+/* floating song controls: a charcoal field torn at the top */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 10px calc(8px + env(safe-area-inset-bottom));
+  background:var(--grain),var(--dk);color:var(--c2-light);--pi:var(--c2-light);--pb:var(--dk)}
+.dock::before{content:"";position:absolute;left:0;right:0;top:-8px;height:14px;background:var(--rip) center/100% 100% no-repeat;transform:scaleY(-1)}
+.dock-in{max-width:1200px;margin:0 auto;display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
+.grp{display:flex;align-items:center;gap:1px;border:1.5px solid currentColor;padding:2px;flex:none}
+.grp button{padding:7px 9px;font:700 13px/1 var(--sans);min-width:34px}
+.grp button[aria-pressed=true]{background:var(--pi);color:var(--pb)}
+.grp .v{font:700 13px/1 var(--sans);min-width:30px;text-align:center}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--dk);color:var(--paper);padding:9px 14px;font:700 13px/1.2 var(--ko-sans);opacity:0;transition:opacity .2s;pointer-events:none;z-index:30}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script src="content.js"></script>
+<script>
+(() => {
+const D = window.MOKJANG;
+/* ---------- the Google Sheet: people edit it, the site reads it; content.js is the fallback ---------- */
+function parseCSV(t){ const rows=[]; let row=[], f="", q=false;
+  for(let i=0;i<t.length;i++){ const c=t[i];
+    if(q){ if(c==='"'){ if(t[i+1]==='"'){ f+='"'; i++; } else q=false; } else f+=c; }
+    else if(c==='"') q=true; else if(c===","){ row.push(f); f=""; }
+    else if(c==="\n"){ row.push(f); rows.push(row); row=[]; f=""; } else if(c!=="\r") f+=c; }
+  if(f!==""||row.length){ row.push(f); rows.push(row); } return rows; }
+function setPath(o,path,v){ if(v==null || !String(v).trim()) return; const ks=path.split("."); let x=o;
+  for(const k of ks.slice(0,-1)){ if(typeof x[k]!=="object"||x[k]===null) x[k]={}; x=x[k]; } x[ks.at(-1)]=String(v).replace(/\r/g,""); }
+const DRAFT_NOTE="English: draft translation, not yet reviewed.";
+function applySheet(S){ if(!S) return;
+  for(const [k,,ko,en,st] of (S["번역"]||[]).slice(1)){ if(!k||!k.trim()) continue; const key=k.trim(); setPath(D,key+".ko",ko); setPath(D,key+".en",en);
+    if(key==="column"||key==="mission"){ if(/초안|필요/.test(st||"")) D[key].note=D[key].note||DRAFT_NOTE; else if(/확인됨|완료|ok/i.test(st||"")) D[key].note=""; } }
+  for(const [k,,v] of (S["기본"]||[]).slice(1)) if(k&&k.trim()) setPath(D,k.trim(),v);
+  const songs=(S["찬양"]||[]).slice(1).filter(r=>(r[0]||"").trim()||(r[6]||"").trim()).map(([title="",artist="",key="",bpm="",ref="",order="",chart=""])=>({title:title.trim(),artist:artist.trim(),key:key.trim(),bpm:/^\d+$/.test(bpm.trim())?+bpm:bpm.trim(),ref:ref.trim(),order:order.trim(),chart:chart.replace(/\r/g,"").replace(/\u00a0/g," ")}));
+  if(songs.length) D.songs=songs; }
+const BASE=JSON.parse(JSON.stringify(D));
+function rebuild(S){ for(const k of Object.keys(D)) delete D[k]; Object.assign(D, JSON.parse(JSON.stringify(BASE))); applySheet(S); applyDraft(); }
+// edit.html shows its unsaved songs here through ?draft=1 (only on the editor's own computer)
+function applyDraft(){ if(!/[?&]draft=1/.test(location.search)) return; try{ const x=JSON.parse(localStorage.getItem("mokjang-draft")||"null"); if(x && Array.isArray(x.songs)) D.songs=x.songs; }catch(e){} }
+let SHEET=null; try{ SHEET=JSON.parse(localStorage.getItem("mokjang-sheet")||"null"); if(SHEET && SHEET.id!==D.sheet) SHEET=null; }catch(e){}
+rebuild(SHEET&&SHEET.tabs);
+async function loadSheet(){
+  if(!D.sheet && !BASE.sheet) return null;
+  const id=BASE.sheet, ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),8000);
+  try{
+    const tabs={};
+    await Promise.all(["번역","기본","찬양"].map(async t=>{
+      const r=await fetch(`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(t)}`,{signal:ctl.signal,cache:"no-store"});
+      if(!r.ok) throw new Error(t+" "+r.status); tabs[t]=parseCSV(await r.text()); }));
+    try{ localStorage.setItem("mokjang-sheet",JSON.stringify({id,tabs,at:Date.now()})); }catch(e){}
+    return tabs;
+  }catch(e){ console.warn("시트를 못 읽어서 저장된 내용으로 보여줘요:",e.message); return null; }
+  finally{ clearTimeout(timer); }
+}
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- persisted prefs ---------- */
+const P = Object.assign({ enVer: "NIV", lang: "both", fs: 18, sfs: 17, chords: true, cols: false, compact: true, speed: 3 },
+  JSON.parse(localStorage.getItem("mokjang-prefs") || "{}"));
+const save = () => localStorage.setItem("mokjang-prefs", JSON.stringify(P));
+
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("on"),1600); }
+
+/* ---------- screen wake lock ---------- */
+let wakeLock = null, wantWake = false;
+async function setWake(on){
+  wantWake = on;
+  try{
+    if(on && "wakeLock" in navigator){ wakeLock = await navigator.wakeLock.request("screen"); wakeLock.addEventListener("release",()=>{wakeLock=null; paintWake();}); }
+    else if(!on && wakeLock){ await wakeLock.release(); wakeLock=null; }
+    else if(on) toast("이 브라우저는 화면 켜두기를 지원하지 않아요");
+  }catch(e){ toast("화면 켜두기 실패 — 한 번 더 눌러주세요"); wantWake=false; }
+  paintWake();
+}
+function paintWake(){ document.querySelectorAll(".wake").forEach(b=>{ const on=!!wakeLock; b.setAttribute("aria-pressed",on); b.innerHTML = on ? '☀<span class="wl"> 화면 켜짐</span>' : '☾<span class="wl"> 화면 켜두기</span>'; }); }
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible" && wantWake && !wakeLock) setWake(true); });
+
+/* ---------- tiny markdown ---------- */
+function inline(s){ return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>"); }
+function blocks(text){ return String(text||"").trim().split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean); }
+function mdBlock(b){
+  const lines=b.split("\n");
+  let html="", list=[];
+  const flush=()=>{ if(list.length){ html+="<ul>"+list.map(l=>`<li>${inline(l)}</li>`).join("")+"</ul>"; list=[]; } };
+  let para=[];
+  const flushP=()=>{ if(para.length){ html+=`<p>${para.map(inline).join("<br>")}</p>`; para=[]; } };
+  for(const l of lines){
+    if(/^##\s+/.test(l)){ flush(); flushP(); html+=`<h3>${inline(l.replace(/^##\s+/,""))}</h3>`; }
+    else if(/^[-•]\s+/.test(l)){ flushP(); list.push(l.replace(/^[-•]\s+/,"")); }
+    else { flush(); para.push(l); }
+  }
+  flush(); flushP(); return html;
+}
+/* bilingual body: ko / en / both (paragraph-paired when counts match) */
+function bilingual(obj){
+  const ko=blocks(obj.ko), en=blocks(obj.en);
+  if(!ko.length||!en.length) return (ko.length?ko:en).map(mdBlock).join("");   // only one language written: show it in every mode
+  if(P.lang==="ko") return ko.map(mdBlock).join("");
+  if(P.lang==="en") return en.map(mdBlock).join("");
+  if(ko.length===en.length) return ko.map((k,i)=>`<div class="pair"><div>${mdBlock(k)}</div><div class="en">${mdBlock(en[i])}</div></div>`).join("");
+  return `<span class="lang-tag">한국어</span>${ko.map(mdBlock).join("")}<hr style="border:0;border-top:1px solid var(--line);margin:1.2em 0"><span class="lang-tag">English</span>${en.map(mdBlock).join("")}`;
+}
+const pick = o => (o && typeof o==="object") ? (P.lang==="en" ? o.en : P.lang==="ko" ? o.ko : `${o.ko} · ${o.en}`) : (o||"");
+
+/* ---------- chords ---------- */
+const NOTES_S=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+const NOTES_F=["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"];
+const IDX={C:0,"C#":1,Db:1,D:2,"D#":3,Eb:3,E:4,F:5,"E#":5,"F#":6,Gb:6,G:7,"G#":8,Ab:8,A:9,"A#":10,Bb:10,B:11,Cb:11,Fb:4};
+const FLAT_KEYS=new Set(["F","Bb","Eb","Ab","Db","Gb","Dm","Gm","Cm","Fm","Bbm","Ebm"]);
+const CHORD_RE=/^\(?[A-G][#b]?(?:maj|min|m|M|dim|aug|sus|add|°|ø|\+)?[0-9]*(?:(?:sus|add|maj|M|b|#|\+|-)?[0-9]+)*(?:\((?:sus|add|maj|no|b|#)?[0-9]+\))?(?:\/[A-G][#b]?)?\)?$/;   // also Dm7(4), C(add9)
+const isChord = t => CHORD_RE.test(t);
+const isChordish = t => isChord(t) || /^(N\.?C\.?|x\d+|\|+|-+|\/|%|\(|\))$/i.test(t);
+function transposeKey(k,n){ if(!k) return ""; const m=k.match(/^([A-G][#b]?)(.*)$/); if(!m) return k;
+  const i=(IDX[m[1]]+n+120)%12; const minor=/^m(?!aj)/.test(m[2]); const s=NOTES_S[i]+(minor?"m":""), f=NOTES_F[i]+(minor?"m":"");
+  return (FLAT_KEYS.has(f) ? f : s)+m[2].replace(/^m(?!aj)/,""); }
+function transposeChord(ch,n,flats){ if(!n) return ch; return ch.replace(/([A-G])([#b]?)/g,(_,a,b)=>{ const i=IDX[a+b]; if(i==null) return a+b; return (flats?NOTES_F:NOTES_S)[(i+n+120)%12]; }); }
+
+/* turn chords-over-lyrics into inline [C]lyric */
+function toInline(lines){
+  const out=[];
+  for(let i=0;i<lines.length;i++){
+    const l=lines[i]; const toks=l.trim().split(/\s+/).filter(Boolean);
+    const chordLine = toks.length && toks.every(isChordish) && toks.some(isChord) && !/^\[.*\]$/.test(l.trim());
+    if(!chordLine){ out.push(l); continue; }
+    const pos=[]; l.replace(/\S+/g,(m,idx)=>{ pos.push([idx,m]); return m; });
+    const next=lines[i+1];
+    const nextIsLyric = next!=null && next.trim()!=="" && !isHeader(next) && !(next.trim().split(/\s+/).every(isChordish));
+    let lyr = nextIsLyric ? next : "";
+    const need=pos[pos.length-1][0]; if(lyr.length<need) lyr=lyr.padEnd(need," ");
+    for(let k=pos.length-1;k>=0;k--){ const [p,c]=pos[k]; lyr=lyr.slice(0,p)+"["+c+"]"+lyr.slice(p); }
+    out.push(nextIsLyric ? lyr.replace(/\s+$/,"") : "\u0000"+lyr.replace(/\s+$/,"")); // \0 = chord-only line
+    if(nextIsLyric) i++;
+  }
+  return out;
+}
+function isHeader(l){ const m=l.trim().match(/^\[([^\]]+)\]$/) || l.trim().match(/^\{([^}]+)\}$/); return m && !isChord(m[1]) ? m[1].trim() : null; }
+
+const ABBR={I:"Intro",V:"Verse",PC:"Pre-Chorus",P:"Pre-Chorus",C:"Chorus",B:"Bridge",T:"Tag",O:"Outro",E:"Ending",INST:"Instrumental",INT:"Interlude"};
+const norm = s => s.toLowerCase().replace(/[\s\-_.]/g,"");
+function expandTok(t){ const m=t.match(/^([A-Za-z]+?)(\d*)$/); if(!m) return t; const full=ABBR[m[1].toUpperCase()]; return full ? (full+(m[2]?" "+m[2]:"")) : t; }
+
+function parseChart(text){
+  const secs=[]; let cur={name:"",lines:[]};
+  for(const raw of String(text||"").replace(/\r/g,"").split("\n")){
+    const h=isHeader(raw);
+    if(h){ if(cur.name||cur.lines.some(x=>x.trim())) secs.push(cur); cur={name:h,lines:[]}; }
+    else cur.lines.push(raw);
+  }
+  if(cur.name||cur.lines.some(x=>x.trim())) secs.push(cur);
+  secs.forEach(s=>{ while(s.lines.length && !s.lines[0].trim()) s.lines.shift(); while(s.lines.length && !s.lines.at(-1).trim()) s.lines.pop(); s.lines=toInline(s.lines); });
+  return secs;
+}
+
+function renderLine(line,n,flats,showChords){
+  if(line==="" || !line.trim()) return `<div style="height:.6em"></div>`;
+  const only=line.startsWith("\u0000"); if(only) line=line.slice(1);
+  const parts=line.split(/(\[[^\]]+\])/);
+  const segs=[]; let cur=null;
+  for(const p of parts){
+    const m=p.match(/^\[([^\]]+)\]$/);
+    if(m && isChordish(m[1])){ cur={c:m[1],t:""}; segs.push(cur); }
+    else { if(!cur){ cur={c:"",t:""}; segs.push(cur); } cur.t+=p; }
+  }
+  const has=segs.some(s=>s.c);
+  if(!showChords){ if(only) return ""; const t=segs.map(s=>s.t).join("").replace(/\s{2,}/g," ").trim(); return `<div class="ln lyr">${esc(t)}</div>`; }
+  if(!has) return `<div class="ln lyr">${esc(line)}</div>`;
+  if(only) return `<div class="ln only">${segs.filter(s=>s.c).map(s=>`<span class="sg"><b class="c">${esc(transposeChord(s.c,n,flats))}</b></span>`).join("")}</div>`;
+  return `<div class="ln">${segs.map(s=>`<span class="sg"><b class="c">${esc(s.c?transposeChord(s.c,n,flats):"")}</b><span class="t">${esc(s.t||" ")}</span></span>`).join("")}</div>`;
+}
+
+/* ---------- views ---------- */
+const app=$("#app");
+function applyTheme(){ const T=Object.assign({main:"#5c1530",second:"#b08050",dark:"#2a1712"}, D.sermon?.colors||{}); const ok=c=>/^#[0-9a-f]{3,8}$/i.test(String(c).trim());
+  const r=document.documentElement.style; r.setProperty("--c1",ok(T.main)?T.main:"#5c1530"); r.setProperty("--c2",ok(T.second)?T.second:"#b08050"); r.setProperty("--dk",ok(T.dark)?T.dark:"#2a1712");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content",ok(T.main)?T.main:"#5c1530"); }
+applyTheme();
+const ONE={b:"var(--c1)",i:"var(--paper)"}, TWO={b:"var(--c2)",i:"var(--dk)"};
+const SEC={
+  pledge:{...ONE,n:"I",en:"Mokjang Covenant"},
+  column:{...TWO,n:"II",en:"Pastor's Column"},
+  word:{...ONE,n:"III",en:"This Week's Word"},
+  song:{...TWO,n:"IV",en:"Worship"},
+  sermon:{...ONE,n:"V",en:"Sermon Notes"},
+  mission:{...TWO,n:"VI",en:"Mission News"},
+};
+const curSec=()=>SEC[(location.hash.match(/^#\/(\w+)/)||[])[1]]||null;
+const secVars=c=>c?`--sb:${c.b};--si:${c.i}`:"";
+
+function bar(title, extra=""){
+  return `<div class="bar" style="${secVars(curSec())}"><div class="bar-in">
+    ${title!==null?`<button class="back" onclick="location.hash=''">‹ 홈</button>`:""}
+    <div class="bar-title">${esc(title||"")}</div>
+    ${extra}
+    <button class="wake" aria-pressed="false" onclick="window.__wake()">☾ 화면 켜두기</button>
+  </div></div>`;
+}
+function langSeg(){
+  return `<div class="seg" role="group" aria-label="언어">${[["ko","한"],["both","둘다"],["en","EN"]].map(([v,l])=>`<button aria-pressed="${P.lang===v}" data-lang="${v}">${l}</button>`).join("")}</div>`;
+}
+function fsTools(key){ return `<div class="tools"><button class="btn" data-fs="${key}" data-d="-1" aria-label="글자 작게">가−</button><button class="btn" data-fs="${key}" data-d="1" aria-label="글자 크게">가+</button></div>`; }
+
+function fmtDate(s){ if(!s) return ""; const d=new Date(s+"T00:00:00"); return d.toLocaleDateString("ko-KR",{year:"numeric",month:"long",day:"numeric",weekday:"short"}); }
+function monthLabel(m){ if(!m) return ""; const [y,mo]=m.split("-"); return `${y}년 ${+mo}월`; }
+function missionIsCurrent(){ const m=D.mission?.month; if(!m) return false; const now=new Date(); return m===`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}`; }
+
+function home(){
+  const songs=(D.songs||[]).map(s=>s.title).join(" · ");
+  const cur=missionIsCurrent();
+  const items=[
+    ["pledge","목장 약속문",`${(D.pledge?.ko||"").split("\n").filter(x=>/^\s*\d+\./.test(x)).length||""}가지 약속 · 한국어 / English`],
+    ["column","이번주 칼럼",D.column?.title?.ko||"—"],
+    ["word","이번주 본문 말씀",`${refInfo().ko} · ${refInfo().en}`],
+    ["song","이번주 찬양",songs||"—"],
+    ["sermon","이번주 설교 요약",D.sermon?.title?.ko||"—"],
+    ["mission",`이번달 선교지 소식${cur?'<span class="badge">이번 달</span>':'<span class="badge old">지난 소식</span>'}`,`${monthLabel(D.mission?.month)} · ${D.mission?.field?.ko||""}`],
+  ];
+  const enDate = D.week ? new Date(D.week+"T00:00:00").toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"}).toUpperCase() : "";
+  app.innerHTML = `<div class="cover">
+      <div class="cv-top">
+        <div class="whales" aria-hidden="true">
+          <div class="wh" style="top:8%;width:46%;animation-duration:46s;animation-delay:-14s;--rx:42vw"><svg viewBox="0 0 264 122" aria-hidden="true"><path d="M10 68 C10 48 36 36 74 36 C116 36 150 44 182 54 C200 59 212 56 222 46 C230 36 240 24 254 16 C250 28 244 36 238 42 C246 46 252 52 258 58 C246 58 234 56 226 56 C212 66 198 72 178 76 C140 86 100 90 66 88 C34 86 10 82 10 68 Z"/><path d="M72 78 C82 98 102 112 132 116 C118 104 106 92 100 82 Z"/><path class="s" d="M58 32 C54 22 48 18 40 16 M61 31 C61 20 63 14 67 8 M64 32 C70 22 76 18 84 17"/><path class="g" d="M16 74 Q50 84 92 86"/><path class="g" d="M22 79 Q54 88 86 89"/><path class="g" d="M30 83 Q56 90 78 91"/><circle class="e" cx="34" cy="60" r="2.4"/></svg></div>
+          <div class="wh b" style="top:52%;width:30%;animation-duration:64s;animation-delay:-40s;--rx:4vw"><svg viewBox="0 0 264 122" aria-hidden="true"><path d="M10 68 C10 48 36 36 74 36 C116 36 150 44 182 54 C200 59 212 56 222 46 C230 36 240 24 254 16 C250 28 244 36 238 42 C246 46 252 52 258 58 C246 58 234 56 226 56 C212 66 198 72 178 76 C140 86 100 90 66 88 C34 86 10 82 10 68 Z"/><path d="M72 78 C82 98 102 112 132 116 C118 104 106 92 100 82 Z"/><path class="s" d="M58 32 C54 22 48 18 40 16 M61 31 C61 20 63 14 67 8 M64 32 C70 22 76 18 84 17"/><path class="g" d="M16 74 Q50 84 92 86"/><path class="g" d="M22 79 Q54 88 86 89"/><path class="g" d="M30 83 Q56 90 78 91"/><circle class="e" cx="34" cy="60" r="2.4"/></svg></div>
+          <div class="wh" style="top:70%;width:20%;animation-duration:38s;animation-delay:-5s;--rx:70vw"><svg viewBox="0 0 264 122" aria-hidden="true"><path d="M10 68 C10 48 36 36 74 36 C116 36 150 44 182 54 C200 59 212 56 222 46 C230 36 240 24 254 16 C250 28 244 36 238 42 C246 46 252 52 258 58 C246 58 234 56 226 56 C212 66 198 72 178 76 C140 86 100 90 66 88 C34 86 10 82 10 68 Z"/><path d="M72 78 C82 98 102 112 132 116 C118 104 106 92 100 82 Z"/><path class="s" d="M58 32 C54 22 48 18 40 16 M61 31 C61 20 63 14 67 8 M64 32 C70 22 76 18 84 17"/><path class="g" d="M16 74 Q50 84 92 86"/><path class="g" d="M22 79 Q54 88 86 89"/><path class="g" d="M30 83 Q56 90 78 91"/><circle class="e" cx="34" cy="60" r="2.4"/></svg></div>
+        </div>
+        <div class="cv-k1">${esc((D.churchEn||"").toUpperCase())}</div>
+        <div class="cv-k2">${esc(D.church||"")}</div>
+        <div class="cv-name">${esc((D.nameEn||"").toUpperCase())}</div>
+        <div class="cv-ko"><i></i>${esc(D.name||"목장")}<i></i></div>
+      </div>
+      <div class="cv-paper" style="background:var(--c1)">
+        <svg class="rag" viewBox="0 0 400 162" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--paper)" d="M0,4.6 L3,7.9 L6,11.4 L9,10.5 L12,11.7 L15,7.5 L18,9.0 L21,8.1 L24,10.2 L27,11.2 L30,9.0 L33,9.9 L36,9.6 L39,11.7 L42,10.1 L45,6.7 L48,10.1 L51,7.4 L54,10.3 L57,8.0 L60,7.0 L63,10.8 L66,7.3 L69,7.7 L72,12.5 L75,13.4 L78,11.9 L81,16.1 L84,14.3 L87,14.9 L90,12.6 L93,16.7 L96,16.4 L99,18.8 L102,19.3 L105,16.6 L108,16.4 L111,14.5 L114,13.5 L117,12.7 L120,13.9 L123,15.8 L126,13.1 L129,16.3 L132,13.9 L135,12.9 L138,14.7 L141,13.0 L144,12.7 L147,14.5 L150,16.6 L153,13.9 L156,18.4 L159,13.4 L162,16.7 L165,17.3 L168,13.9 L171,18.5 L174,17.1 L177,18.2 L180,14.7 L183,13.8 L186,13.3 L189,16.3 L192,12.3 L195,15.1 L198,15.8 L201,15.3 L204,11.3 L207,10.0 L210,9.7 L213,10.3 L216,7.1 L219,10.8 L222,11.6 L225,12.1 L228,7.9 L231,11.8 L234,7.2 L237,8.4 L240,10.4 L243,12.8 L246,10.8 L249,13.9 L252,11.7 L255,9.7 L258,8.8 L261,7.5 L264,7.0 L267,7.5 L270,10.3 L273,11.5 L276,6.5 L279,4.8 L282,8.3 L285,5.5 L288,5.1 L291,4.9 L294,7.4 L297,9.0 L300,7.2 L303,6.7 L306,4.8 L309,9.4 L312,6.0 L315,9.7 L318,12.7 L321,10.1 L324,13.2 L327,14.0 L330,12.0 L333,12.8 L336,9.8 L339,12.2 L342,11.4 L345,14.9 L348,11.7 L351,11.5 L354,13.3 L357,12.1 L360,12.9 L363,11.1 L366,12.0 L369,13.7 L372,12.4 L375,11.2 L378,11.6 L381,10.6 L384,12.7 L387,17.1 L390,18.3 L393,17.6 L396,17.3 L399,16.3 L402,14.7 L402,154.9 L399,153.9 L396,155.7 L393,150.7 L390,151.6 L387,150.2 L384,149.1 L381,148.2 L378,149.7 L375,147.1 L372,149.0 L369,150.3 L366,147.2 L363,147.9 L360,148.0 L357,144.3 L354,148.3 L351,147.9 L348,148.0 L345,146.2 L342,146.0 L339,147.6 L336,147.9 L333,150.7 L330,148.0 L327,148.8 L324,145.7 L321,145.9 L318,145.3 L315,146.6 L312,147.1 L309,147.8 L306,147.9 L303,147.3 L300,143.6 L297,145.7 L294,146.1 L291,145.4 L288,142.9 L285,142.6 L282,145.8 L279,147.4 L276,150.2 L273,150.6 L270,150.5 L267,152.9 L264,150.3 L261,152.0 L258,150.1 L255,154.2 L252,153.2 L249,152.2 L246,151.6 L243,152.7 L240,156.0 L237,151.7 L234,152.1 L231,151.7 L228,153.5 L225,149.5 L222,150.9 L219,153.1 L216,153.0 L213,150.2 L210,152.5 L207,155.5 L204,152.4 L201,152.4 L198,155.8 L195,152.6 L192,154.1 L189,151.7 L186,155.1 L183,156.7 L180,156.0 L177,155.5 L174,156.6 L171,154.0 L168,155.6 L165,150.4 L162,149.9 L159,148.0 L156,150.2 L153,151.7 L150,151.0 L147,150.5 L144,148.6 L141,146.3 L138,145.6 L135,145.5 L132,144.9 L129,145.2 L126,143.8 L123,147.1 L120,149.0 L117,149.1 L114,150.7 L111,149.2 L108,148.9 L105,150.1 L102,148.5 L99,148.6 L96,147.0 L93,147.0 L90,146.3 L87,148.2 L84,149.6 L81,149.5 L78,148.7 L75,147.5 L72,147.0 L69,142.8 L66,144.8 L63,146.6 L60,146.7 L57,144.2 L54,146.6 L51,149.2 L48,150.8 L45,149.8 L42,152.1 L39,148.6 L36,152.2 L33,152.4 L30,151.0 L27,151.4 L24,152.6 L21,152.2 L18,153.7 L15,155.4 L12,152.6 L9,155.0 L6,152.2 L3,150.5 L0,150.9 Z"/></svg>
+        <div class="cv-date"><div class="en">${esc(enDate)}</div><div class="ko">${esc(fmtDate(D.week))}</div></div>
+        <svg class="pic" viewBox="0 0 400 96" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <circle cx="352" cy="22" r="12" style="fill:var(--c2)"/>
+  <path d="M0 96 C60 70 130 66 200 74 C270 82 330 68 400 74 L400 96 Z" style="fill:var(--c2-soft)"/>
+  <g style="fill:var(--dk)"><rect x="18" y="58" width="4" height="30"/><rect x="50" y="56" width="4" height="30"/><rect x="82" y="56" width="4" height="30"/><rect x="114" y="58" width="4" height="28"/>
+    <path d="M14 64 L122 62 L122 66 L14 68 Z"/><path d="M14 76 L122 74 L122 78 L14 80 Z"/></g>
+  <path d="M168 90 L168 26 q0 -16 14 -16 q14 0 14 14" fill="none" style="stroke:var(--c1)" stroke-width="5" stroke-linecap="round"/>
+  ${[[230,62,1],[284,70,.86],[332,64,.74]].map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k})" style="fill:var(--dk)">
+    <circle r="15"/><circle cx="-13" cy="4" r="12"/><circle cx="13" cy="4" r="12"/><circle cx="-6" cy="-9" r="11"/><circle cx="8" cy="-9" r="11"/>
+    <ellipse cx="23" cy="-5" rx="7" ry="10" transform="rotate(-22 23 -5)"/><ellipse cx="18" cy="-13" rx="4" ry="2.4" transform="rotate(-30 18 -13)"/>
+    <rect x="-12" y="12" width="3.5" height="14"/><rect x="-4" y="13" width="3.5" height="13"/><rect x="5" y="13" width="3.5" height="13"/><rect x="12" y="12" width="3.5" height="14"/>
+    <circle cx="25" cy="-8" r="1.3" style="fill:var(--paper)"/></g>`).join("")}
+</svg>
+      </div>
+    </div>
+    <nav class="links">${items.map(([id,t,sub])=>{ const c=SEC[id]; return `<a class="band" href="#/${id}" style="--b:${c.b};--i:${c.i}">
+      <span class="n">${c.n}</span><span class="tx"><div class="kick">${esc(c.en)}</div><div class="t">${t}</div><div class="s">${esc(sub)}</div></span><span class="ar">›</span></a>`; }).join("")}</nav>
+    <div class="foot"><button class="wake" aria-pressed="false" onclick="window.__wake()">☾ 화면 켜두기</button><br><br>
+      <a class="lk" href="edit.html" style="color:inherit">찬양 올리기</a> · <button class="lk" onclick="navigator.clipboard?.writeText(location.href.split('#')[0]).then(()=>window.__toast('링크 복사됨'))">링크 복사</button></div>`;
+}
+
+function readPage(title, inner, fsKey="fs"){
+  const c=curSec();
+  app.innerHTML = bar(title, langSeg()) + `<div class="wrap pg" style="--fs:${P.fs}px;${secVars(c)}">${c?`<div class="kick">${esc(c.en)}</div>`:""}${inner}${fsTools(fsKey)}</div>`;
+}
+
+function pledge(){
+  const p=D.pledge||{}, hasKo=blocks(p.ko).length>0, hasEn=blocks(p.en).length>0;
+  const one = o => (o && (P.lang==="en" ? (o.en||o.ko) : (o.ko&&hasKo ? o.ko : o.en))) || "";   // titles follow the language that has text
+  const miss = !hasKo && P.lang!=="en" ? "한국어 원문은 아직 올라오지 않았어요. 영어로 보여드려요." : !hasEn && P.lang!=="ko" ? "English version not added yet." : "";
+  readPage("목장 약속문", `<h2>${esc(one(p.title)||"목장 약속문")}</h2><div class="meta">${esc(one(p.subtitle)||D.name)}</div>${miss?`<div class="note" style="margin-bottom:8px">${miss}</div>`:""}<div class="card prose">${bilingual(p)}</div>`);
+}
+
+/* ---------- scripture: pasted text, or a link button when nothing is pasted ---------- */
+const BOOKS="GEN 창세기 Genesis|EXO 출애굽기 Exodus|LEV 레위기 Leviticus|NUM 민수기 Numbers|DEU 신명기 Deuteronomy|JOS 여호수아 Joshua|JDG 사사기 Judges|RUT 룻기 Ruth|1SA 사무엘상 1 Samuel|2SA 사무엘하 2 Samuel|1KI 열왕기상 1 Kings|2KI 열왕기하 2 Kings|1CH 역대상 1 Chronicles|2CH 역대하 2 Chronicles|EZR 에스라 Ezra|NEH 느헤미야 Nehemiah|EST 에스더 Esther|JOB 욥기 Job|PSA 시편 Psalm|PRO 잠언 Proverbs|ECC 전도서 Ecclesiastes|SNG 아가 Song of Songs|ISA 이사야 Isaiah|JER 예레미야 Jeremiah|LAM 예레미야애가 Lamentations|EZK 에스겔 Ezekiel|DAN 다니엘 Daniel|HOS 호세아 Hosea|JOL 요엘 Joel|AMO 아모스 Amos|OBA 오바댜 Obadiah|JON 요나 Jonah|MIC 미가 Micah|NAM 나훔 Nahum|HAB 하박국 Habakkuk|ZEP 스바냐 Zephaniah|HAG 학개 Haggai|ZEC 스가랴 Zechariah|MAL 말라기 Malachi|MAT 마태복음 Matthew|MRK 마가복음 Mark|LUK 누가복음 Luke|JHN 요한복음 John|ACT 사도행전 Acts|ROM 로마서 Romans|1CO 고린도전서 1 Corinthians|2CO 고린도후서 2 Corinthians|GAL 갈라디아서 Galatians|EPH 에베소서 Ephesians|PHP 빌립보서 Philippians|COL 골로새서 Colossians|1TH 데살로니가전서 1 Thessalonians|2TH 데살로니가후서 2 Thessalonians|1TI 디모데전서 1 Timothy|2TI 디모데후서 2 Timothy|TIT 디도서 Titus|PHM 빌레몬서 Philemon|HEB 히브리서 Hebrews|JAS 야고보서 James|1PE 베드로전서 1 Peter|2PE 베드로후서 2 Peter|1JN 요한일서 1 John|2JN 요한이서 2 John|3JN 요한삼서 3 John|JUD 유다서 Jude|REV 요한계시록 Revelation"
+  .split("|").map(x=>{ const [code,ko,...en]=x.split(" "); return {code,ko,en:en.join(" ")}; });
+const VERS=[
+  {key:"새번역",lang:"ko",label:"새번역",id:142,abbr:"RNKSV",credit:"성경전서 새번역 © 대한성서공회"},
+  {key:"NIV",lang:"en",label:"NIV",id:111,abbr:"NIV",credit:"Holy Bible, New International Version® NIV® © 1973, 1978, 1984, 2011 Biblica, Inc.®"},
+  {key:"MSG",lang:"en",label:"Message",id:97,abbr:"MSG",chapterOnly:true,credit:"The Message © 1993, 2002, 2018 Eugene H. Peterson"},
+];
+/* "누가복음 5:33-39" (or 5:33~39, 5장 33-39절) -> names in both languages + link code */
+function refInfo(){
+  const r=D.scripture?.ref; const raw=(typeof r==="string"?r:(r?.ko||"")).replace(/\s+/g," ").trim();
+  const m=raw.match(/^(.+?)\s*(\d+)\s*(?:[:장]\s*(\d+)\s*(?:[-~–]\s*(\d+))?)?\s*절?$/);
+  const bk=m && BOOKS.find(b=>b.ko===m[1].replace(/\s|서$/g,"")||b.ko===m[1].replace(/\s/g,""));
+  if(!bk) return {ko:raw, en:(r&&r.en)||raw, book:null};
+  const ch=m[2], v1=m[3], v2=m[4], vs=v1?(v2?`${v1}-${v2}`:v1):"";
+  return {ko:`${bk.ko} ${ch}${vs?":"+vs:""}`, en:`${bk.en} ${ch}${vs?":"+vs:""}`, book:bk.code, ch, vs, v1:+v1||0, v2:+(v2||v1)||0};
+}
+const refLabel = () => { const i=refInfo(); return P.lang==="en"?i.en:P.lang==="ko"?i.ko:`${i.ko} · ${i.en}`; };
+function verUrl(v){ const i=refInfo(); if(!i.book) return ""; return `https://www.bible.com/bible/${v.id}/${i.book}.${i.ch}${i.vs&&!v.chapterOnly?"."+i.vs:""}.${v.abbr}`; }
+/* pasted text -> verses. One verse per line, or one pasted blob with verse numbers inside. */
+function parseVerses(text){
+  const t=String(text||"").trim(); if(!t) return [];
+  const lines=t.split("\n").map(x=>x.trim()).filter(Boolean);
+  const ms=lines.map(l=>l.match(/^(\d+)(?:\s*[-–~]\s*(\d+))?[.\s]\s*(.+)$/));
+  if(ms.every(Boolean) && lines.length>1) return ms.map(m=>({n:m[1],to:m[2]||"",t:m[3]}));   // "34-35 text": one passage covering two verses
+  const i=refInfo(); const flat=" "+lines.join(" ")+" ";
+  if(i.v1){ const cuts=[]; let from=0;
+    for(let n=i.v1;n<=i.v2;n++){ const re=new RegExp("\\s"+n+"(?:\\s*[-–~]\\s*\\d+)?[.\\s]","g"); re.lastIndex=from; const m=re.exec(flat); if(m){ cuts.push({n:String(n),at:m.index,end:re.lastIndex}); from=re.lastIndex; } }
+    if(cuts.length>1 || (cuts.length===1 && cuts[0].at<3)) return cuts.map((c,k)=>({n:c.n,t:flat.slice(c.end,k+1<cuts.length?cuts[k+1].at:undefined).trim()}));
+  }
+  return lines.map(l=>({n:"",t:l}));
+}
+function word(){
+  const s=D.scripture||{}, info=refInfo();
+  const ko=VERS[0], ens=VERS.filter(v=>v.lang==="en"), en=ens.find(v=>v.key===P.enVer)||ens[0];
+  const vs = v => parseVerses(s[v.key]);
+  const vlabel = v => v.to ? `${v.n}–${v.to}` : v.n;
+  const verses = list => list.map(v=>`<p class="verse"><sup>${esc(vlabel(v))}</sup>${esc(v.t)}</p>`).join("");
+  const linkBtn = v => { const u=verUrl(v); return u?`<a class="card pdf" href="${esc(u)}" target="_blank" rel="noopener"><span class="ic">↗</span><span style="flex:1"><b>${esc(v.label)}${v.lang==="ko"?"으로 보기":" — open passage"}</b><br><span style="color:var(--sub);font-size:14px">${v.lang==="ko"?"본문이 아직 안 올라왔어요 · 성경 앱에서 열기":"Text not added yet · opens in the Bible app"}</span></span><span>›</span></a>`
+    : `<div class="card empty">${esc(v.label)}: 본문이 아직 없어요</div>`; };
+  const block = (v,tag) => { const list=vs(v); return list.length?`<div class="card prose">${tag?`<span class="lang-tag">${esc(v.label)}</span>`:""}${verses(list)}</div>`:linkBtn(v); };
+  const K=vs(ko), E=vs(en); let body, shown=[];
+  if(P.lang==="ko"){ body=block(ko,true); shown=[ko]; }
+  else if(P.lang==="en"){ body=block(en,true); shown=[en]; }
+  else if(K.length && E.length && K.every(v=>v.n)){
+    const byN=Object.fromEntries(E.map(v=>[v.to||v.n, v.to?`(${v.n}–${v.to}) ${v.t}`:v.t]));   // a grouped English passage sits under its last Korean verse
+    body=`<div class="card prose"><span class="lang-tag">${esc(ko.label)} · ${esc(en.label)}</span>${K.map(v=>`<div class="pair verse"><div><sup>${esc(v.n)}</sup>${esc(v.t)}</div>${byN[v.n]?`<div class="en">${esc(byN[v.n])}</div>`:""}</div>`).join("")}</div>`; shown=[ko,en];
+  } else { body=block(ko,true)+block(en,true); shown=[ko,en]; }
+  const picker = P.lang!=="ko" ? `<div class="seg" role="group" aria-label="English translation" style="margin-bottom:12px">${ens.map(v=>`<button aria-pressed="${v===en}" data-enver="${v.key}">${esc(v.label)}</button>`).join("")}</div>` : "";
+  const credits = shown.filter(v=>vs(v).length).map(v=>esc(v.credit)).join("<br>");
+  const links = info.book ? `<div class="note">성경 앱에서 열기 / Open in the Bible app: ${VERS.map(v=>`<a href="${esc(verUrl(v))}" target="_blank" rel="noopener">${esc(v.label)} ↗</a>`).join(" · ")}</div>` : "";
+  readPage("이번주 본문", `<h2>${esc(refLabel())}</h2><div class="meta">${esc(fmtDate(D.week))}</div>${picker}${body}${credits?`<div class="note">${credits}</div>`:""}${links}`);
+}
+
+function column(){
+  const c=D.column||{};
+  readPage("이번주 칼럼", `<h2>${esc(pick(c.title))}</h2><div class="meta">${[c.author,fmtDate(D.week)].filter(Boolean).map(esc).join(" · ")}</div><div class="card prose">${bilingual(c)}</div>${c.note&&P.lang!=="ko"?`<div class="note">${esc(c.note)}</div>`:""}`);
+}
+
+function sermon(){
+  const s=D.sermon||{};
+  readPage("설교 요약", `<h2>${esc(pick(s.title))}</h2><div class="meta">${[s.preacher,fmtDate(D.week)].filter(Boolean).map(esc).join(" · ")}</div><div class="card prose">${bilingual(s)}</div>`);
+}
+
+function mission(){
+  const m=D.mission||{}, o=m.offering||{};
+  const giveTxt = P.lang==="en" ? esc(o.en) : P.lang==="ko" ? esc(o.ko) : `${esc(o.ko)}<div class="en" style="color:var(--sub);font-size:.92em;margin-top:4px">${esc(o.en)}</div>`;
+  readPage("선교 소식", `<h2>${esc(pick(m.field))}</h2><div class="meta">${esc(monthLabel(m.month))}${missionIsCurrent()?"":" · 지난 소식"}</div>
+    ${m.pdf?`<a class="card pdf" href="${esc(m.pdf)}" target="_blank" rel="noopener"><span class="ic">PDF</span><span style="flex:1"><b>선교 소식지 PDF</b><br><span style="color:var(--sub);font-size:14px">원본 열기 / Open original</span></span><span>›</span></a>`:""}
+    <div class="card prose">${bilingual(m)}</div>${m.note&&P.lang!=="ko"?`<div class="note">${esc(m.note)}</div>`:""}
+    ${o.email?`<div class="give"><b>${P.lang==="en"?"Mission Offering":"선교헌금"}</b><div style="margin-top:6px">${giveTxt}</div>
+      <div class="em"><code>${esc(o.email)}</code><button class="btn primary" data-copy="${esc(o.email)}">복사</button></div></div>`:""}`);
+}
+
+/* song view */
+let songIdx=0, transpose={}, scrollRAF=null, scrolling=false;
+function song(i){
+  songIdx = Math.min(+i||0, (D.songs?.length||1)-1);
+  const s=(D.songs||[])[songIdx]; if(!s){ app.innerHTML=bar("찬양")+`<div class="wrap">이번주 찬양이 아직 없어요. <a href="edit.html">찬양 올리기 ↗</a></div>`; return; }
+  if(!String(s.chart||"").trim()){ app.innerHTML=bar("이번주 찬양")+`<div class="wrap">${(D.songs.length>1)?`<div class="song-tabs">${D.songs.map((x,j)=>`<button aria-pressed="${j===songIdx}" data-song="${j}">${j+1}. ${esc(x.title)}</button>`).join("")}</div>`:""}<div class="song-head"><h2>${esc(s.title)}</h2><span class="by">${esc(s.artist||"")}</span></div>
+    <div class="song-meta">Key ${esc(s.key||"?")}${s.bpm?` · ${s.bpm} BPM`:""}${s.ref?` · <a href="${esc(s.ref)}" target="_blank" rel="noopener">원본</a>`:""}</div>
+    <div class="card empty">가사와 코드가 아직 안 올라왔어요.<br><a href="edit.html" style="color:inherit;font-weight:700">찬양 올리기에서 붙여넣기 ↗</a></div></div>`; return; }
+  const n=transpose[songIdx]||0;
+  const key=transposeKey(s.key,n); const flats=FLAT_KEYS.has(key.replace(/[^A-Gb#m]/g,"")) || /b/.test(key.slice(1,2));
+  const secs=parseChart(s.chart);
+  const byName={}; secs.forEach(x=>{ if(x.name && !byName[norm(x.name)]) byName[norm(x.name)]=x; });
+  const order=(s.order||"").split(/[\s,|]+/).filter(Boolean).map(expandTok);
+  const resolve = nm => byName[norm(nm)] || byName[norm(nm.replace(/\s*1$/,""))] || byName[norm(nm+" 1")];
+  const useOrder = order.length && order.every(resolve);
+
+  let seq;
+  if(useOrder && !P.compact) seq = order.map(nm=>({sec:resolve(nm),label:nm,ghost:false}));
+  else if(useOrder){ const seen=new Set(); seq=[]; order.forEach(nm=>{ const sc=resolve(nm); if(seen.has(sc)) return; seen.add(sc); const reps=order.filter(o=>resolve(o)===sc).length; seq.push({sec:sc,label:nm,reps}); }); }
+  else seq = secs.map(sc=>({sec:sc,label:sc.name,ghost:!sc.lines.some(l=>l.trim())}));
+
+  const secId = sc => "s-"+secs.indexOf(sc);
+  const sheet = seq.map(({sec,label,reps,ghost})=>`<div class="sec${ghost?" ghost":""}" id="${secId(sec)}">
+      ${label?`<div class="sec-h">${esc(label)}${reps>1?`<span class="rep">×${reps}</span>`:""}${ghost?`<span class="rep">반복</span>`:""}</div>`:""}
+      ${sec.lines.map(l=>renderLine(l,n,flats,P.chords)).join("")}</div>`).join("");
+
+  const chips = useOrder ? `<div class="order">${order.map(nm=>`<button data-jump="${secId(resolve(nm))}">${esc(shortName(nm))}</button>`).join("")}</div>`
+    : (secs.filter(x=>x.name).length>1 ? `<div class="order">${secs.filter(x=>x.name).map(sc=>`<button data-jump="${secId(sc)}">${esc(shortName(sc.name))}</button>`).join("")}</div>` : "");
+
+  app.innerHTML = bar("이번주 찬양") + `<div class="wrap ${P.cols?"wide":""}">
+    ${(D.songs.length>1)?`<div class="song-tabs">${D.songs.map((x,j)=>`<button aria-pressed="${j===songIdx}" data-song="${j}">${j+1}. ${esc(x.title)}</button>`).join("")}</div>`:""}
+    <div class="song-head"><h2>${esc(s.title)}</h2><span class="by">${esc(s.artist||"")}</span></div>
+    <div class="song-meta">Key <b style="color:var(--acc)">${esc(key||"?")}</b>${n?` (원래 ${esc(s.key)})`:""}${s.bpm?` · ${s.bpm} BPM`:""}${s.ref?` · <a href="${esc(s.ref)}" target="_blank" rel="noopener">원본</a>`:""}</div>
+    ${chips}
+    <div class="sheet ${P.cols?"cols":""} ${P.chords?"":"nochords"}" style="--fs:${P.sfs}px">${sheet}</div>
+  </div>
+  <div class="dock"><div class="dock-in">
+    <div class="grp"><button data-tr="-1" aria-label="반음 내리기">♭</button><span class="v">${n>0?"+"+n:n}</span><button data-tr="1" aria-label="반음 올리기">♯</button></div>
+    <div class="grp"><button data-sfs="-1" aria-label="글자 작게">가−</button><button data-sfs="1" aria-label="글자 크게">가+</button></div>
+    <div class="grp"><button data-toggle="chords" aria-pressed="${P.chords}">코드</button><button data-toggle="cols" aria-pressed="${P.cols}">2단</button>${useOrder?`<button data-toggle="compact" aria-pressed="${!P.compact}">펼치기</button>`:""}</div>
+    <div class="grp"><button data-scroll aria-pressed="${scrolling}" aria-label="자동 스크롤">${scrolling?"❚❚":"▶"}</button><button data-spd="-1">−</button><span class="v">${P.speed}</span><button data-spd="1">+</button></div>
+  </div></div>`;
+}
+function shortName(nm){ const m=nm.match(/^(Intro|Verse|Pre-Chorus|Chorus|Bridge|Tag|Outro|Instrumental|Interlude|Ending)\s*(\d*)$/i);
+  if(!m) return nm; const a={intro:"I",verse:"V","pre-chorus":"PC",chorus:"C",bridge:"B",tag:"T",outro:"O",instrumental:"Inst",interlude:"Int",ending:"E"}[m[1].toLowerCase()]; return a+(m[2]||""); }
+
+/* auto-scroll */
+function startScroll(){ scrolling=true; let last=performance.now(), acc=0;
+  const step=t=>{ if(!scrolling) return; const dt=(t-last)/1000; last=t; acc+=dt*(6+P.speed*6); const px=Math.floor(acc); if(px){ window.scrollBy(0,px); acc-=px; }
+    if(window.innerHeight+window.scrollY >= document.body.scrollHeight-2){ stopScroll(); return; } scrollRAF=requestAnimationFrame(step); };
+  scrollRAF=requestAnimationFrame(step); paintScroll(); }
+function stopScroll(){ scrolling=false; cancelAnimationFrame(scrollRAF); paintScroll(); }
+function paintScroll(){ const b=$("[data-scroll]"); if(b){ b.setAttribute("aria-pressed",scrolling); b.textContent=scrolling?"❚❚":"▶"; } }
+
+/* ---------- events ---------- */
+app.addEventListener("click", e=>{
+  const t=e.target.closest("button"); if(!t) return;
+  const d=t.dataset;
+  if(d.lang){ P.lang=d.lang; save(); route(); }
+  else if(d.enver){ P.enVer=d.enver; save(); route(); }
+  else if(d.fs){ P.fs=Math.max(14,Math.min(30,P.fs+ +d.d*2)); save(); $(".pg").style.setProperty("--fs",P.fs+"px"); }
+  else if(d.sfs){ P.sfs=Math.max(12,Math.min(30,P.sfs+ +d.sfs)); save(); $(".sheet").style.setProperty("--fs",P.sfs+"px"); }
+  else if(d.tr){ transpose[songIdx]=((transpose[songIdx]||0)+ +d.tr+18)%12-6 || 0; keepScroll(()=>song(songIdx)); }
+  else if(d.toggle){ if(d.toggle==="compact") P.compact=!P.compact; else P[d.toggle]=!P[d.toggle]; save(); keepScroll(()=>song(songIdx)); }
+  else if(d.song!=null){ stopScroll(); location.hash="#/song/"+d.song; }
+  else if(d.jump){ const el=document.getElementById(d.jump); el && el.scrollIntoView({behavior:"smooth",block:"start"}); }
+  else if(d.scroll!=null){ scrolling?stopScroll():startScroll(); }
+  else if(d.spd){ P.speed=Math.max(1,Math.min(10,P.speed+ +d.spd)); save(); const v=t.parentElement.querySelector(".v"); v&&(v.textContent=P.speed); }
+  else if(d.copy){ navigator.clipboard?.writeText(d.copy).then(()=>toast("이메일 복사됨"),()=>toast(d.copy)); }
+});
+function keepScroll(fn){ const y=window.scrollY; fn(); window.scrollTo(0,y); paintWake(); }
+window.__wake=()=>setWake(!wakeLock);
+window.__toast=toast;
+
+function route(){
+  stopScroll();
+  const [, page, arg] = (location.hash||"").split("/");
+  ({ song:()=>song(arg), word, sermon, pledge, mission, column }[page] || home)();
+  document.title = D.name || "목장";
+  paintWake();
+}
+window.addEventListener("hashchange", ()=>{ route(); window.scrollTo(0,0); });
+route();
+loadSheet().then(tabs=>{ if(!tabs) return; const before=JSON.stringify(D); rebuild(tabs); if(JSON.stringify(D)===before) return; applyTheme(); keepScroll(route); });
+})();
+</script>
+</body>
+</html>

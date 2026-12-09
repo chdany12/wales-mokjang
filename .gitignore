@@ -1,0 +1,5 @@
+taste/**/source.*
+*.bak
+__pycache__/
+Thumbs.db
+desktop.ini
