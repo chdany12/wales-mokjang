@@ -216,7 +216,7 @@ function applySheet(S){ if(!S) return;
   if(col){ const [ko,ai="",fin="",ok=""]=col; D.column=D.column||{}; D.column.ko=ko.replace(/\r/g,""); D.column.en=(fin.trim()?fin:ai).replace(/\r/g,"");
     D.column.note=/확인/.test(ok)?"":(fin.trim()?DRAFT_NOTE:"English: machine translation, not yet reviewed."); }
   const songs=[];
-  for(const rows of Object.values(S.songs||{})){ if(!rows||!rows.length) continue;
+  for(const rows of ["곡1","곡2","곡3"].map(t=>(S.songs||{})[t])){ if(!rows||!rows.length) continue;
     const title=((rows[0]||[])[1]||"").trim(); const text=rows.slice(2).map(r=>r.filter(x=>x!=="").join("\n")).join("\n");
     if(!text.trim()) continue; const chart=convertPasted(text);
     songs.push({title:title||"찬양 "+(songs.length+1),artist:"",key:guessKey(chart),bpm:"",ref:"",order:"",chart}); }
