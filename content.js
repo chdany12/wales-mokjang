@@ -4,9 +4,11 @@
    - 빈 줄 = 문단 나눔.   "- " 로 시작 = 글머리표.   **굵게**
    ========================================================================= */
 window.MOKJANG = {
-  // 사이트 내용은 이제 구글 시트 "웨일즈 목장 사이트 내용"에서 고쳐요. 시트 칸이 비어 있거나 시트를 못 읽으면 아래 내용이 보여요.
-  // https://docs.google.com/spreadsheets/d/1olXkC_OOzZz47mnubDxLfMil4LWHRnlKz5FVZ19NdTQ/edit
-  sheet: "1olXkC_OOzZz47mnubDxLfMil4LWHRnlKz5FVZ19NdTQ",
+  // 사이트 내용은 구글 시트 세 개에서 고쳐요. 시트를 못 읽거나 칸이 비어 있으면 아래 내용이 보여요.
+  //   칼럼 번역: https://docs.google.com/spreadsheets/d/1jOIYT0sSxpRwFHrdu5jGGWZQ_OA3mr5NIdcDYhoLWl8/edit
+  //   찬양:      https://docs.google.com/spreadsheets/d/1WjElDgLVB0pjyTJYW4avKj69Kj2tuxU9P7DHqojX5dY/edit
+  //   목자용:    https://docs.google.com/spreadsheets/d/1NRfxkgr7r-qTY9JmCsVMd7cRt4g_5sMOV8aZ9lgM1_w/edit
+  sheets: { main: "1NRfxkgr7r-qTY9JmCsVMd7cRt4g_5sMOV8aZ9lgM1_w", column: "1jOIYT0sSxpRwFHrdu5jGGWZQ_OA3mr5NIdcDYhoLWl8", songs: "1WjElDgLVB0pjyTJYW4avKj69Kj2tuxU9P7DHqojX5dY" },
   name: "웨일즈 목장",
   nameEn: "Wales",                            // 첫 화면의 큰 영어 이름
   church: "오예교회",
