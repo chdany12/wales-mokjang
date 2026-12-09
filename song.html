@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>찬양 올리기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Noto+Sans+KR:wght@500;700&display=swap">
+<style>
+:root{ --paper:#fcfbf4; --c1:#5c1530; --c2:#b08050; --dk:#2a1712;
+  --soft:color-mix(in srgb,var(--c2) 22%,var(--paper)); --line:color-mix(in srgb,var(--dk) 18%,transparent);
+  --sans:"Josefin Sans","Noto Sans KR",sans-serif; --ko:"Noto Sans KR","Malgun Gothic",sans-serif; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--dk);font:15px/1.5 var(--ko)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1.5px solid currentColor;background:none;padding:8px 12px;font:700 13px/1 var(--sans);letter-spacing:.04em}
+button.primary{background:var(--c1);border-color:var(--c1);color:var(--paper)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+.top{background:var(--c1);color:var(--paper);padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top h1{margin:0;font:700 20px/1.2 var(--ko);flex:1}
+.top a{color:inherit;font:700 13px/1 var(--sans);letter-spacing:.06em}
+.steps{display:flex;gap:10px;flex-wrap:wrap;padding:14px 20px;background:var(--soft);font-size:14px}
+.steps b{display:inline-grid;place-items:center;width:22px;height:22px;background:var(--dk);color:var(--paper);font:700 12px/1 var(--sans);margin-right:6px}
+.steps span{display:flex;align-items:center}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:24px;padding:20px;max-width:1400px;margin:0 auto}
+@media (max-width:980px){.main{grid-template-columns:1fr}.pv{order:2}}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.tabs button[aria-pressed=true]{background:var(--dk);color:var(--paper);border-color:var(--dk)}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px 12px}
+label{display:block;font:700 11px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+label small{font:500 11px/1.3 var(--ko);letter-spacing:0;text-transform:none;opacity:.7;margin-left:4px}
+input{width:100%;padding:8px 10px;border:1.5px solid var(--line);background:#fff}
+.w2{grid-column:span 2}.w3{grid-column:span 3}.w1{grid-column:span 1}.w6{grid-column:span 6}
+@media (max-width:640px){.w1,.w2,.w3{grid-column:span 3}}
+.drop{position:relative}
+textarea{width:100%;min-height:420px;padding:12px;border:1.5px dashed var(--c2);background:#fff;font:14px/1.45 ui-monospace,Consolas,"D2Coding",monospace;white-space:pre;overflow:auto;resize:vertical}
+.drop.over textarea{border-color:var(--c1);background:var(--soft)}
+.hint{font-size:13px;opacity:.78;margin:6px 0 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chips button{padding:5px 8px;font-size:12px;background:var(--soft);border-color:transparent}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.pv{position:sticky;top:12px;align-self:start}
+.phone{width:390px;max-width:100%;height:760px;border:10px solid var(--dk);border-radius:28px;overflow:hidden;background:#fff}
+.phone iframe{width:100%;height:100%;border:0;display:block}
+.save{margin-top:14px;padding:14px;background:var(--soft)}
+.save p{margin:0 0 10px;font-size:13px}
+#status{font-size:13px;margin-top:8px;min-height:1.4em}
+#status.ok{color:#1d6b35}#status.err{color:#a3171f}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="top"><h1>찬양 올리기</h1><a href="index.html#/song">사이트에서 보기 ↗</a></div>
+<div class="steps">
+  <span><b>1</b>Worship Together나 Ultimate Guitar에서 코드+가사 부분을 드래그해서 복사</span>
+  <span><b>2</b>아래 큰 칸에 붙여넣기 (오른쪽에 폰 화면이 바로 보여요)</span>
+  <span><b>3</b>"복사"를 누르고, 찬양 문서를 열어 전부 선택(Ctrl+A)한 뒤 붙여넣기(Ctrl+V)</span>
+</div>
+
+<div class="main">
+  <section>
+    <div class="tabs" id="tabs"></div>
+    <div class="grid">
+      <div class="w3"><label for="f-title">제목</label><input id="f-title" data-k="title"></div>
+      <div class="w3"><label for="f-artist">아티스트</label><input id="f-artist" data-k="artist"></div>
+      <div class="w1"><label for="f-key">키</label><input id="f-key" data-k="key" placeholder="C"></div>
+      <div class="w1"><label for="f-bpm">BPM</label><input id="f-bpm" data-k="bpm" inputmode="numeric"></div>
+      <div class="w2"><label for="f-order">부르는 순서 <small>예: I V1 C V2 C B C</small></label><input id="f-order" data-k="order"></div>
+      <div class="w2"><label for="f-ref">원본 링크</label><input id="f-ref" data-k="ref" placeholder="https://"></div>
+      <div class="w6"><div class="chips" id="chips"></div></div>
+      <div class="w6 drop" id="drop">
+        <label for="f-chart">코드 + 가사 <small>여기에 붙여넣기 · .pro/.cho/.txt 파일을 끌어다 놓아도 돼요</small></label>
+        <textarea id="f-chart" data-k="chart" spellcheck="false" placeholder="[Verse 1]&#10;C          G&#10;가사 줄...&#10;&#10;또는 [C]가사 처럼 대괄호 안에 코드"></textarea>
+        <p class="hint" id="parsed"></p>
+      </div>
+    </div>
+    <div class="row">
+      <button type="button" id="b-clean">빈 줄 정리</button>
+      <label class="sr" for="f-file">파일 불러오기</label><input class="sr" type="file" id="f-file" accept=".pro,.cho,.chopro,.chordpro,.txt">
+      <button type="button" id="b-file">파일 불러오기</button>
+      <button type="button" id="b-reset">저장된 내용으로 되돌리기</button>
+    </div>
+  </section>
+
+  <aside class="pv">
+    <div class="phone"><iframe id="pv" title="폰 미리보기"></iframe></div>
+    <div class="save">
+      <p>다 됐으면 "복사"를 누르고 <b>찬양 문서</b>에 붙여넣어요. 곡이 여러 개면 한꺼번에 복사돼요. 몇 분 안에 사이트에 보여요.</p>
+      <div class="row" style="margin-top:0">
+        <button type="button" class="primary" id="b-copy">복사</button>
+        <a id="doc-link" target="_blank" rel="noopener" style="color:inherit;font:700 13px/1 var(--sans)">찬양 문서 열기 ↗</a>
+      </div>
+      <div id="status" role="status"></div>
+    </div>
+  </aside>
+</div>
+
+<script src="content.js"></script>
+<script>
+(() => {
+const $ = s => document.querySelector(s);
+const C = window.MOKJANG || {};
+const col = C.sermon?.colors || {};
+[["--c1",col.main],["--c2",col.second],["--dk",col.dark]].forEach(([k,v])=>v&&document.documentElement.style.setProperty(k,v));
+
+const blank = () => ({ title:"", artist:"", key:"", bpm:"", ref:"", order:"", chart:"" });
+const pick = s => ({ ...blank(), ...Object.fromEntries(Object.keys(blank()).map(k=>[k, s[k]==null ? "" : String(s[k])])) });
+let saved = (C.songs||[]).map(pick);
+const DOC_ID = C.sheets?.songDoc || "";
+function parseSongDoc(text){   // 곡: / 아티스트: / 키: / BPM: / 순서: lines, then ---, then the chart; lines before the first 곡: are instructions
+  const lines=String(text||"").replace(/^\uFEFF/,"").replace(/\r/g,"").split("\n"); const songs=[]; let s=null, inChart=false;
+  const meta={"곡":"title","제목":"title","아티스트":"artist","키":"key","bpm":"bpm","순서":"order","링크":"ref"};
+  for(const l of lines){
+    const m=l.match(/^\s*(곡|제목|아티스트|키|BPM|bpm|순서|링크)\s*[:：]\s*(.*)$/);
+    if(m && (m[1]==="곡"||m[1]==="제목")){ s={title:m[2].trim(),artist:"",key:"",bpm:"",ref:"",order:"",chart:""}; songs.push(s); inChart=false; continue; }
+    if(!s) continue;
+    if(!inChart && m){ s[meta[m[1].toLowerCase()]||meta[m[1]]]=m[2].trim(); continue; }
+    if(!inChart && /^\s*-{3,}\s*$/.test(l)){ inChart=true; continue; }
+    if(inChart || l.trim()){ inChart=true; s.chart+=l+"\n"; }
+  }
+  for(const x of songs) x.chart=x.chart.replace(/\n{3,}/g,"\n\n").replace(/^\n+|\s+$/g,"");
+  return songs;
+}
+try { const c = JSON.parse(localStorage.getItem("mokjang-sheet")||"null"); if(c && c.tabs?.songDoc){ const x=parseSongDoc(c.tabs.songDoc).map(pick); if(x.length) saved=x; } } catch(e) {}
+let draft = null;
+try { draft = JSON.parse(localStorage.getItem("mokjang-draft")||"null"); } catch(e) {}
+let songs = draft && Array.isArray(draft.songs) && draft.songs.length ? draft.songs.map(pick) : saved.map(s=>({...s}));
+if(!songs.length) songs=[blank()];
+let cur = 0;
+
+/* ---------- paste: turn a Worship Together page selection into [C]lyric lines ---------- */
+const SECTION = /^(intro|verse|chorus|pre-?chorus|bridge|tag|outro|interlude|instrumental|turnaround|ending|vamp|refrain|coda)\b[^\n]{0,20}$/i;
+function fromWorshipTogether(html){
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  const lines = [...doc.querySelectorAll(".chord-pro-line")];
+  if(!lines.length) return null;
+  const out = [];
+  for(const ln of lines){
+    const segs = [...ln.querySelectorAll(".chord-pro-segment")];
+    const notes = segs.map(s => (s.querySelector(".chord-pro-note")?.textContent || "").trim());
+    const lyrics = segs.map(s => (s.querySelector(".chord-pro-lyric")?.textContent || "").replace(/\u00a0/g," "));
+    const lyric = lyrics.join("");
+    if(!notes.some(Boolean)){
+      const t = lyric.trim().replace(/:$/,"");
+      if(!t) out.push("");
+      else if(SECTION.test(t)) { if(out.length && out[out.length-1]!=="") out.push(""); out.push("["+t+"]"); }
+      else out.push(lyric.replace(/\s+$/,""));
+      continue;
+    }
+    if(notes.some(n=>n.includes("|")) && !lyric.trim()){ out.push(notes.join(" ").replace(/\s+/g," ").trim()); continue; }   // bar line: | C / / / |
+    out.push(segs.map((s,i)=> (notes[i] ? "["+notes[i].replace(/\s+/g,"")+"]" : "") + lyrics[i]).join("").replace(/\s+$/,""));
+  }
+  return out.join("\n").replace(/\n{3,}/g,"\n\n").trim();
+}
+/* ChordPro files (.pro/.cho): directives become fields and [Section] headers */
+function fromChordPro(text){
+  const meta = {}; const out = [];
+  for(const raw of text.replace(/\r/g,"").split("\n")){
+    const m = raw.trim().match(/^\{\s*([a-z_]+)\s*(?::\s*(.*?))?\s*\}$/i);
+    if(!m){ out.push(raw.replace(/\s+$/,"")); continue; }
+    const k = m[1].toLowerCase(), v = (m[2]||"").trim();
+    if(k==="title"||k==="t") meta.title=v;
+    else if(k==="artist"||k==="subtitle"||k==="st") meta.artist = meta.artist || v;
+    else if(k==="key") meta.key=v;
+    else if(k==="tempo") meta.bpm=v.replace(/\D+/g,"");
+    else if(["comment","c","ci","comment_italic","cb","comment_box"].includes(k) && v){ if(out.length && out.at(-1)!=="") out.push(""); out.push("["+v.replace(/:$/,"")+"]"); }
+    else if(k==="start_of_chorus"||k==="soc"){ if(out.length && out.at(-1)!=="") out.push(""); out.push("["+(v||"Chorus")+"]"); }
+    else if(k==="start_of_verse"||k==="sov"){ if(out.length && out.at(-1)!=="") out.push(""); out.push("["+(v||"Verse")+"]"); }
+    else if(k==="start_of_bridge"||k==="sob"){ if(out.length && out.at(-1)!=="") out.push(""); out.push("["+(v||"Bridge")+"]"); }
+    // everything else (end_of_*, copyright, ccli, ...) is dropped
+  }
+  return { meta, chart: out.join("\n").replace(/\n{3,}/g,"\n\n").trim() };
+}
+
+/* ---------- form ---------- */
+const fields = [...document.querySelectorAll("[data-k]")];
+function fill(){ const s=songs[cur]; fields.forEach(f=>f.value=s[f.dataset.k]||""); tabs(); chips(); parsedInfo(); }
+function tabs(){
+  $("#tabs").innerHTML = songs.map((s,i)=>`<button type="button" aria-pressed="${i===cur}" data-i="${i}">${i+1}. ${esc(s.title||"새 곡")}</button>`).join("")
+    + `<button type="button" id="b-add">+ 곡 추가</button>`
+    + (songs.length>1 ? `<button type="button" id="b-up" aria-label="이 곡을 앞으로">↑</button><button type="button" id="b-del">이 곡 빼기</button>` : "");
+}
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const CHORD_RE=/^\(?[A-G][#b]?(?:maj|min|m|M|dim|aug|sus|add|°|ø|\+)?[0-9]*(?:(?:sus|add|maj|M|b|#|\+|-)?[0-9]+)*(?:\((?:sus|add|maj|no|b|#)?[0-9]+\))?(?:\/[A-G][#b]?)?\)?$/;
+const headers = t => [...String(t).matchAll(/^\s*\[([^\]]+)\]\s*$/gm)].map(m=>m[1].trim()).filter(h=>!CHORD_RE.test(h));
+const ABBR = { intro:"I", verse:"V", "pre-chorus":"PC", prechorus:"PC", chorus:"C", bridge:"B", tag:"T", outro:"O", interlude:"Int", instrumental:"Inst", ending:"E" };
+const shortName = h => { const m=h.match(/^([A-Za-z-]+)\s*(\d*)$/); const a=m && ABBR[m[1].toLowerCase()]; return a ? a+(m[2]||"") : h.replace(/\s+/g,""); };
+function chips(){
+  const hs = [...new Set(headers(songs[cur].chart))];
+  $("#chips").innerHTML = hs.length ? `<span class="hint" style="margin:0 4px 0 0">순서에 넣기:</span>` + hs.map(h=>`<button type="button" data-chip="${esc(shortName(h))}">${esc(h)}</button>`).join("") + `<button type="button" data-chip="">순서 지우기</button>` : "";
+}
+function parsedInfo(){
+  const t = songs[cur].chart; if(!t.trim()){ $("#parsed").textContent = "아직 비어 있어요."; return; }
+  const hs = headers(t), lines = t.split("\n").filter(l=>l.trim()).length;
+  $("#parsed").textContent = `구간 ${hs.length}개 (${hs.join(", ")||"구간 표시 없음: [Verse 1] 같은 줄이 있으면 버튼이 생겨요"}) · ${lines}줄`;
+}
+
+let timer;
+function changed(){
+  localStorage.setItem("mokjang-draft", JSON.stringify({ songs, at: Date.now() }));
+  clearTimeout(timer); timer = setTimeout(preview, 400);
+}
+function preview(){ $("#pv").src = `index.html?draft=1&t=${Date.now()}#/song/${cur}`; }
+
+fields.forEach(f=>f.addEventListener("input",()=>{ songs[cur][f.dataset.k]=f.value; if(f.dataset.k==="title") tabs(); if(f.dataset.k==="chart"){ chips(); parsedInfo(); } changed(); }));
+
+$("#f-chart").addEventListener("paste", e=>{
+  const html = e.clipboardData?.getData("text/html");
+  const conv = html && fromWorshipTogether(html);
+  let text = conv;
+  if(!text){ const plain = e.clipboardData?.getData("text/plain")||""; if(/^\s*\{\s*(title|t|soc|start_of_chorus|c|comment)\s*[:}]/im.test(plain)){ const r=fromChordPro(plain); applyMeta(r.meta); text=r.chart; } }
+  if(!text) return;   // ordinary text (Ultimate Guitar etc.): let the browser paste it as is
+  e.preventDefault();
+  const ta=e.target, a=ta.selectionStart, b=ta.selectionEnd;
+  ta.value = ta.value.slice(0,a) + text + ta.value.slice(b);
+  ta.dispatchEvent(new Event("input"));
+  status(conv ? "Worship Together 형식을 알아서 바꿔 넣었어요." : "ChordPro 형식을 바꿔 넣었어요.", "ok");
+});
+function applyMeta(m){ const s=songs[cur]; for(const k of ["title","artist","key","bpm"]) if(m[k] && !s[k]) s[k]=m[k]; fill(); }
+async function loadFile(file){
+  const text = await file.text(); const r = fromChordPro(text);
+  applyMeta(r.meta); songs[cur].chart = r.chart; fill(); changed(); status(`${file.name} 불러옴`, "ok");
+}
+const drop=$("#drop");
+["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{ if([...e.dataTransfer.types].includes("Files")){ e.preventDefault(); drop.classList.add("over"); } }));
+["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,()=>drop.classList.remove("over")));
+drop.addEventListener("drop",e=>{ const f=e.dataTransfer.files?.[0]; if(f){ e.preventDefault(); loadFile(f); } });
+$("#b-file").onclick=()=>$("#f-file").click();
+$("#f-file").onchange=e=>{ const f=e.target.files[0]; if(f) loadFile(f); e.target.value=""; };
+$("#b-clean").onclick=()=>{ const s=songs[cur]; s.chart=s.chart.replace(/\r/g,"").replace(/[ \t]+$/gm,"").replace(/\n{3,}/g,"\n\n").trim(); fill(); changed(); };
+$("#b-reset").onclick=()=>{ if(!confirm("저장 안 한 변경을 버리고 content.js에 저장된 내용으로 되돌릴까요?")) return; songs=saved.length?saved.map(s=>({...s})):[blank()]; cur=0; localStorage.removeItem("mokjang-draft"); fill(); preview(); status("저장된 내용으로 되돌렸어요.","ok"); };
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button"); if(!t) return;
+  if(t.dataset.i!=null){ cur=+t.dataset.i; fill(); preview(); }
+  else if(t.id==="b-add"){ songs.push(blank()); cur=songs.length-1; fill(); changed(); $("#f-title").focus(); }
+  else if(t.id==="b-del"){ if(!confirm(`"${songs[cur].title||"새 곡"}"을(를) 뺄까요?`)) return; songs.splice(cur,1); cur=Math.max(0,cur-1); fill(); changed(); }
+  else if(t.id==="b-up" && cur>0){ [songs[cur-1],songs[cur]]=[songs[cur],songs[cur-1]]; cur--; fill(); changed(); }
+  else if(t.dataset.chip!=null){ const s=songs[cur]; s.order = t.dataset.chip ? (s.order.trim()+" "+t.dataset.chip).trim() : ""; $("#f-order").value=s.order; changed(); }
+});
+
+function status(msg, kind){ const s=$("#status"); s.textContent=msg; s.className=kind||""; }
+
+/* ---------- copy every song in the 찬양 문서 format ---------- */
+if(DOC_ID) $("#doc-link").href = `https://docs.google.com/document/d/${DOC_ID}/edit`; else $("#doc-link").remove();
+const docText = () => "웨일즈 목장 · 이번주 찬양\n\n찬양 페이지에서 \"복사\"를 누른 뒤, 이 문서를 전부 선택(Ctrl+A)하고 붙여넣어요(Ctrl+V): " + location.href.split(/[?#]/)[0] + "\n\n"
+  + songs.filter(s=>s.title.trim()||s.chart.trim()).map(s=>`곡: ${s.title}\n아티스트: ${s.artist}\n키: ${s.key}\nBPM: ${s.bpm}\n순서: ${s.order}\n---\n${s.chart.replace(/\r/g,"").trim()}\n`).join("\n");
+$("#b-copy").onclick = async () => {
+  if(!songs.some(s=>s.title.trim())){ status("제목을 먼저 넣어 주세요.", "err"); return; }
+  try{ await navigator.clipboard.writeText(docText()); status("복사됨. 찬양 문서를 열고 Ctrl+A, Ctrl+V 하세요.", "ok"); }
+  catch(e){ status("복사가 안 됐어요. 이 브라우저에서는 복사 권한이 막혀 있어요.", "err"); }
+};
+
+window.__test = { fromWorshipTogether, fromChordPro, parseSongDoc, docText, get songs(){ return songs; } };
+fill(); preview();
+/* no unsaved work: show what the 찬양 문서 has now */
+if(DOC_ID && !draft) fetch(`https://docs.google.com/document/d/${DOC_ID}/export?format=txt`,{cache:"no-store"})
+  .then(r=>r.ok?r.text():null).then(t=>{ if(!t || localStorage.getItem("mokjang-draft")) return; const x=parseSongDoc(t).map(pick); if(!x.length) return; saved=x; songs=x.map(s=>({...s})); cur=Math.min(cur,songs.length-1); fill(); preview(); }).catch(()=>{});
+function parseCSV(t){ const rows=[]; let row=[], f="", q=false;
+  for(let i=0;i<t.length;i++){ const c=t[i];
+    if(q){ if(c==='"'){ if(t[i+1]==='"'){ f+='"'; i++; } else q=false; } else f+=c; }
+    else if(c==='"') q=true; else if(c===","){ row.push(f); f=""; }
+    else if(c==="\n"){ row.push(f); rows.push(row); row=[]; f=""; } else if(c!=="\r") f+=c; }
+  if(f!==""||row.length){ row.push(f); rows.push(row); } return rows; }
+if(draft) status("저장 안 한 작업을 이어서 보여드려요.", "");
+})();
+</script>
+</body>
+</html>

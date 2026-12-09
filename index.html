@@ -186,6 +186,16 @@ function parseCSV(t){ const rows=[]; let row=[], f="", q=false;
 function setPath(o,path,v){ if(v==null || !String(v).trim()) return; const ks=path.split("."); let x=o;
   for(const k of ks.slice(0,-1)){ if(typeof x[k]!=="object"||x[k]===null) x[k]={}; x=x[k]; } x[ks.at(-1)]=String(v).replace(/\r/g,""); }
 const DRAFT_NOTE="English: draft translation, not yet reviewed.";
+const MT_NOTE="English: machine translation, not yet reviewed.";
+let TR={ko:"",en:""}; try{ TR=JSON.parse(localStorage.getItem("mokjang-tr")||"null")||TR; }catch(e){}
+async function translateKo(ko){   // free Google Translate endpoint; long text goes in paragraph chunks
+  const parts=[], paras=ko.split(/\n\s*\n/); let cur="";
+  for(const p of paras){ if((cur+"\n\n"+p).length>3500 && cur){ parts.push(cur); cur=p; } else cur=cur?cur+"\n\n"+p:p; } if(cur) parts.push(cur);
+  const out=[];
+  for(const q of parts){ const r=await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=ko&tl=en&dt=t",{method:"POST",body:new URLSearchParams({q})});
+    if(!r.ok) throw new Error("translate "+r.status); const j=await r.json(); out.push(j[0].map(x=>x[0]).join("")); }
+  return out.join("\n\n").replace(/\n{3,}/g,"\n\n").trim();
+}
 /* a Worship Together copy comes out as one line per chord and one per lyric piece; rebuild [C]lyric lines */
 const SECTION_RE=/^(intro|verse|chorus|pre-?chorus|bridge|tag|outro|interlude|instrumental|turnaround|ending|vamp|refrain|coda)\b.{0,20}$/i;
 const CH_RE=/^\(?[A-G][#b]?(?:maj|min|m|M|dim|aug|sus|add|°|ø|\+)?[0-9]*(?:(?:sus|add|maj|M|b|#|\+|-)?[0-9]+)*(?:\((?:sus|add|maj|no|b|#)?[0-9]+\))?(?:\/[A-G][#b]?)?\)?$/;
@@ -212,15 +222,28 @@ function applySheet(S){ if(!S) return;
   for(const [k,,ko,en,st] of (M["번역"]||[]).slice(1)){ if(!k||!k.trim()) continue; const key=k.trim(); setPath(D,key+".ko",ko); setPath(D,key+".en",en);
     if(key==="mission"){ if(/초안|필요/.test(st||"")) D.mission.note=D.mission.note||DRAFT_NOTE; else if(/확인됨/.test(st||"")) D.mission.note=""; } }
   for(const [k,,v] of (M["기본"]||[]).slice(1)) if(k&&k.trim()) setPath(D,k.trim(),v);
-  const col=(S.column||[]).slice(1).filter(r=>(r[0]||"").trim()).at(-1);
-  if(col){ const [ko,ai="",fin="",ok=""]=col; D.column=D.column||{}; D.column.ko=ko.replace(/\r/g,""); D.column.en=(fin.trim()?fin:ai).replace(/\r/g,"");
-    D.column.note=/확인/.test(ok)?"":(fin.trim()?DRAFT_NOTE:"English: machine translation, not yet reviewed."); }
-  const songs=[];
-  for(const rows of ["곡1","곡2","곡3"].map(t=>(S.songs||{})[t])){ if(!rows||!rows.length) continue;
-    const title=((rows[0]||[])[1]||"").trim(); const text=rows.slice(2).map(r=>r.filter(x=>x!=="").join("\n")).join("\n");
-    if(!text.trim()) continue; const chart=convertPasted(text);
-    songs.push({title:title||"찬양 "+(songs.length+1),artist:"",key:guessKey(chart),bpm:"",ref:"",order:"",chart}); }
-  if(songs.length) D.songs=songs; }
+  if(S.columnDoc!=null){ const t=String(S.columnDoc).replace(/^\uFEFF/,"").replace(/\r/g,""); const ls=t.split("\n");
+    const i=ls.findIndex(l=>/^\s*한국어\s*$/.test(l)), j=ls.findIndex(l=>/^\s*English\s*$/i.test(l));
+    if(i>=0){ const tidy=x=>x.join("\n").replace(/\n{3,}/g,"\n\n").trim(); const ko=tidy(ls.slice(i+1, j>i?j:undefined)), en=j>i?tidy(ls.slice(j+1)):"";
+      if(ko){ D.column=D.column||{}; D.column.ko=ko; D.column.en=en; D.column.note=""; if(!en) D.column.machine=true; } } }
+  if(S.songDoc!=null){ const songs=parseSongDoc(S.songDoc).filter(x=>x.title||x.chart).map(x=>{ const chart=convertPasted(x.chart); return {...x, chart, key:x.key||guessKey(chart), bpm:/^\d+$/.test(x.bpm)?+x.bpm:x.bpm}; });
+    if(songs.length) D.songs=songs; }
+  if(D.column?.machine){ D.column.note=MT_NOTE; if(TR.ko===D.column.ko) D.column.en=TR.en; } }
+function parseSongDoc(text){   // 곡: / 아티스트: / 키: / BPM: / 순서: lines, then ---, then the chart; lines before the first 곡: are instructions
+  const lines=String(text||"").replace(/^\uFEFF/,"").replace(/\r/g,"").split("\n"); const songs=[]; let s=null, inChart=false;
+  const meta={"곡":"title","제목":"title","아티스트":"artist","키":"key","bpm":"bpm","순서":"order","링크":"ref"};
+  for(const l of lines){
+    const m=l.match(/^\s*(곡|제목|아티스트|키|BPM|bpm|순서|링크)\s*[:：]\s*(.*)$/);
+    if(m && (m[1]==="곡"||m[1]==="제목")){ s={title:m[2].trim(),artist:"",key:"",bpm:"",ref:"",order:"",chart:""}; songs.push(s); inChart=false; continue; }
+    if(!s) continue;
+    if(!inChart && m){ s[meta[m[1].toLowerCase()]||meta[m[1]]]=m[2].trim(); continue; }
+    if(!inChart && /^\s*-{3,}\s*$/.test(l)){ inChart=true; continue; }
+    if(inChart || l.trim()){ inChart=true; s.chart+=l+"\n"; }
+  }
+  for(const x of songs) x.chart=x.chart.replace(/\n{3,}/g,"\n\n").replace(/^\n+|\s+$/g,"");
+  return songs;
+}
+
 const BASE=JSON.parse(JSON.stringify(D));
 function rebuild(S){ for(const k of Object.keys(D)) delete D[k]; Object.assign(D, JSON.parse(JSON.stringify(BASE))); applySheet(S); applyDraft(); }
 // edit.html shows its unsaved songs here through ?draft=1 (only on the editor's own computer)
@@ -228,19 +251,25 @@ function applyDraft(){ if(!/[?&]draft=1/.test(location.search)) return; try{ con
 let SHEET=null; try{ SHEET=JSON.parse(localStorage.getItem("mokjang-sheet")||"null"); if(SHEET && SHEET.id!==JSON.stringify(D.sheets||{})) SHEET=null; }catch(e){}
 rebuild(SHEET&&SHEET.tabs);
 async function loadSheet(){
-  const ids=BASE.sheets||{}; if(!ids.main&&!ids.column&&!ids.songs) return null;
+  const ids=BASE.sheets||{}; if(!ids.main&&!ids.columnDoc&&!ids.songDoc) return null;
   const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),8000);
   const get=async(id,tab)=>{ const r=await fetch(`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&headers=0&sheet=${encodeURIComponent(tab)}`,{signal:ctl.signal,cache:"no-store"}); if(!r.ok) throw new Error(tab+" "+r.status); return parseCSV(await r.text()); };
+  const doc=async id=>{ const r=await fetch(`https://docs.google.com/document/d/${id}/export?format=txt`,{signal:ctl.signal,cache:"no-store"}); if(!r.ok) throw new Error("doc "+r.status); return r.text(); };
   try{
-    const S={main:{},songs:{}}; const jobs=[];
-    if(ids.main) for(const t of ["번역","기본"]) jobs.push(get(ids.main,t).then(x=>S.main[t]=x));
-    if(ids.column) jobs.push(get(ids.column,"칼럼").then(x=>S.column=x));
-    if(ids.songs) for(const t of ["곡1","곡2","곡3"]) jobs.push(get(ids.songs,t).then(x=>S.songs[t]=x).catch(()=>{}));
+    const S={main:{}}; const jobs=[];
+    if(ids.main) for(const t of ["번역","기본"]) jobs.push(get(ids.main,t).then(x=>S.main[t]=x).catch(e=>console.warn(e.message)));
+    if(ids.columnDoc) jobs.push(doc(ids.columnDoc).then(x=>S.columnDoc=x).catch(e=>console.warn(e.message)));
+    if(ids.songDoc) jobs.push(doc(ids.songDoc).then(x=>S.songDoc=x).catch(e=>console.warn(e.message)));
     await Promise.all(jobs);
     try{ localStorage.setItem("mokjang-sheet",JSON.stringify({id:JSON.stringify(ids),tabs:S,at:Date.now()})); }catch(e){}
     return S;
   }catch(e){ console.warn("시트를 못 읽어서 저장된 내용으로 보여줘요:",e.message); return null; }
   finally{ clearTimeout(timer); }
+}
+async function ensureTranslation(){   // the 칼럼 Doc has Korean but no English yet: show a machine translation
+  const c=D.column; if(!c?.machine || !c.ko || TR.ko===c.ko) return false;
+  try{ const en=await translateKo(c.ko); TR={ko:c.ko,en}; try{ localStorage.setItem("mokjang-tr",JSON.stringify(TR)); }catch(e){} c.en=en; return true; }
+  catch(e){ console.warn("번역을 못 했어요:",e.message); return false; }
 }
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -512,6 +541,17 @@ function column(){
   readPage("이번주 칼럼", `<h2>${esc(pick(c.title))}</h2><div class="meta">${[c.author,fmtDate(D.week)].filter(Boolean).map(esc).join(" · ")}</div><div class="card prose">${bilingual(c)}</div>${c.note&&P.lang!=="ko"?`<div class="note">${esc(c.note)}</div>`:""}`);
 }
 
+function columnAI(){
+  const c=D.column||{};
+  app.innerHTML=bar("AI 번역")+`<div class="wrap"><p class="note" style="margin-top:0">이번주 한국어 칼럼을 기계 번역한 거예요. 복사해서 칼럼 문서의 English 아래에 붙여넣고, 어색한 곳을 고쳐 주세요.</p>
+    <div class="row" style="display:flex;gap:10px;align-items:center;margin:12px 0"><button class="lk" id="ai-copy" style="border:1.5px solid currentColor;padding:9px 14px;font-weight:700">AI 번역 복사</button><span id="ai-msg"></span></div>
+    <div class="card prose" id="ai-text" style="white-space:pre-wrap">번역하는 중…</div></div>`;
+  const show=en=>{ const el=$("#ai-text"); if(el) el.textContent=en; };
+  (TR.ko===c.ko && TR.en ? Promise.resolve(TR.en) : translateKo(c.ko||"").then(en=>{ TR={ko:c.ko,en}; try{ localStorage.setItem("mokjang-tr",JSON.stringify(TR)); }catch(e){} return en; }))
+    .then(show).catch(()=>show("번역을 못 했어요. 잠시 뒤 새로고침해 주세요."));
+  $("#ai-copy").onclick=()=>navigator.clipboard?.writeText($("#ai-text").textContent).then(()=>{ $("#ai-msg").textContent="복사됨"; },()=>{ $("#ai-msg").textContent="복사가 막혀 있어요. 길게 눌러 직접 복사해 주세요."; });
+}
+
 function sermon(){
   const s=D.sermon||{};
   readPage("설교 요약", `<h2>${esc(pick(s.title))}</h2><div class="meta">${[s.preacher,fmtDate(D.week)].filter(Boolean).map(esc).join(" · ")}</div><div class="card prose">${bilingual(s)}</div>`);
@@ -604,13 +644,13 @@ window.__toast=toast;
 function route(){
   stopScroll();
   const [, page, arg] = (location.hash||"").split("/");
-  ({ song:()=>song(arg), word, sermon, pledge, mission, column }[page] || home)();
+  ({ song:()=>song(arg), word, sermon, pledge, mission, column, "column-ai":columnAI }[page] || home)();
   document.title = D.name || "목장";
   paintWake();
 }
 window.addEventListener("hashchange", ()=>{ route(); window.scrollTo(0,0); });
 route();
-loadSheet().then(tabs=>{ if(!tabs) return; const before=JSON.stringify(D); rebuild(tabs); if(JSON.stringify(D)===before) return; applyTheme(); keepScroll(route); });
+loadSheet().then(async tabs=>{ const before=JSON.stringify(D); if(tabs) rebuild(tabs); await ensureTranslation(); if(JSON.stringify(D)===before) return; applyTheme(); keepScroll(route); });
 })();
 </script>
 </body>
