@@ -86,7 +86,7 @@ Priorities, in order: 1 Visual, 2 No bugs (every button works), 3 Ease of use.
         From: No file (chat, 2026-12-06)
         Section: 설교요약
       - **A-3b3** 찬양 person: paste chords from UG easily? `open`
-        song.html: paste, preview, copy into the 찬양 Google Doc
+        찬양 Google Doc only: paste chords+lyrics or a 악보 photo; the site converts it
         From: mokjang-site/content.js
         Section: 찬양
       - **A-3b4** 본문 person: paste 새번역/NIV/Message easily? `open`

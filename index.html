@@ -262,9 +262,7 @@ function songPhotos(html){   // the 찬양 Doc as HTML: images (inline data) gro
   walk(dom.body); return out;
 }
 const BASE=JSON.parse(JSON.stringify(D));
-function rebuild(S){ for(const k of Object.keys(D)) delete D[k]; Object.assign(D, JSON.parse(JSON.stringify(BASE))); applySheet(S); applyDraft(); }
-// edit.html shows its unsaved songs here through ?draft=1 (only on the editor's own computer)
-function applyDraft(){ if(!/[?&]draft=1/.test(location.search)) return; try{ const x=JSON.parse(localStorage.getItem("mokjang-draft")||"null"); if(x && Array.isArray(x.songs)) D.songs=x.songs; }catch(e){} }
+function rebuild(S){ for(const k of Object.keys(D)) delete D[k]; Object.assign(D, JSON.parse(JSON.stringify(BASE))); applySheet(S); }
 let SHEET=null; try{ SHEET=JSON.parse(localStorage.getItem("mokjang-sheet")||"null"); if(SHEET && SHEET.id!==JSON.stringify(D.sheets||{})) SHEET=null; }catch(e){}
 if(SHEET&&SHEET.tabs){ try{ SHEET.tabs.songPhotos=JSON.parse(localStorage.getItem("mokjang-photos")||"[]"); }catch(e){} }
 rebuild(SHEET&&SHEET.tabs);
