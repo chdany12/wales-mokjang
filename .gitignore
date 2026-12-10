@@ -3,3 +3,4 @@ taste/**/source.*
 __pycache__/
 Thumbs.db
 desktop.ini
+.claude/

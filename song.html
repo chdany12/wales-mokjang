@@ -57,6 +57,7 @@ textarea{width:100%;min-height:420px;padding:12px;border:1.5px dashed var(--c2);
   <span><b>1</b>Worship Together나 Ultimate Guitar에서 코드+가사 부분을 드래그해서 복사</span>
   <span><b>2</b>아래 큰 칸에 붙여넣기 (오른쪽에 폰 화면이 바로 보여요)</span>
   <span><b>3</b>"복사"를 누르고, 찬양 문서를 열어 전부 선택(Ctrl+A)한 뒤 붙여넣기(Ctrl+V)</span>
+  <span><b>4</b>악보 사진이 있으면: 붙여넣은 다음에 찬양 문서에서 그 곡의 --- 아래에 사진 넣기 (삽입 → 이미지)</span>
 </div>
 
 <div class="main">
@@ -87,7 +88,7 @@ textarea{width:100%;min-height:420px;padding:12px;border:1.5px dashed var(--c2);
   <aside class="pv">
     <div class="phone"><iframe id="pv" title="폰 미리보기"></iframe></div>
     <div class="save">
-      <p>다 됐으면 "복사"를 누르고 <b>찬양 문서</b>에 붙여넣어요. 곡이 여러 개면 한꺼번에 복사돼요. 몇 분 안에 사이트에 보여요.</p>
+      <p>다 됐으면 "복사"를 누르고 <b>찬양 문서</b>에 붙여넣어요. 곡이 여러 개면 한꺼번에 복사돼요. 몇 분 안에 사이트에 보여요.<br>붙여넣으면 문서 전체가 바뀌어서 <b>이미 넣은 사진도 지워져요.</b> 사진은 항상 마지막에 넣어요.</p>
       <div class="row" style="margin-top:0">
         <button type="button" class="primary" id="b-copy">복사</button>
         <a id="doc-link" target="_blank" rel="noopener" style="color:inherit;font:700 13px/1 var(--sans)">찬양 문서 열기 ↗</a>
@@ -244,7 +245,7 @@ function status(msg, kind){ const s=$("#status"); s.textContent=msg; s.className
 
 /* ---------- copy every song in the 찬양 문서 format ---------- */
 if(DOC_ID) $("#doc-link").href = `https://docs.google.com/document/d/${DOC_ID}/edit`; else $("#doc-link").remove();
-const docText = () => "웨일즈 목장 · 이번주 찬양\n\n찬양 페이지에서 \"복사\"를 누른 뒤, 이 문서를 전부 선택(Ctrl+A)하고 붙여넣어요(Ctrl+V): " + location.href.split(/[?#]/)[0] + "\n\n"
+const docText = () => "웨일즈 목장 · 이번주 찬양\n\n찬양 페이지에서 \"복사\"를 누른 뒤, 이 문서를 전부 선택(Ctrl+A)하고 붙여넣어요(Ctrl+V): " + location.href.split(/[?#]/)[0] + "\n악보 사진: 곡의 --- 바로 아래에 넣어요 (삽입 → 이미지). 사진만 올릴 때는 \"곡: 제목\" 한 줄과 ---를 쓰고 그 아래에 사진.\n\n"
   + songs.filter(s=>s.title.trim()||s.chart.trim()).map(s=>`곡: ${s.title}\n아티스트: ${s.artist}\n키: ${s.key}\nBPM: ${s.bpm}\n순서: ${s.order}\n---\n${s.chart.replace(/\r/g,"").trim()}\n`).join("\n");
 $("#b-copy").onclick = async () => {
   if(!songs.some(s=>s.title.trim())){ status("제목을 먼저 넣어 주세요.", "err"); return; }
