@@ -115,6 +115,12 @@ a{color:var(--acc)}
 @media(min-width:700px){ .pop{align-items:center} .pop-card{border-radius:14px} }
 .pop-card h3{font:700 20px/1.3 var(--ko-sans);margin:0 36px 10px 0}
 .pop-card .prose{--fs:16px}
+.home-lang{position:relative;z-index:3;display:flex;justify-content:flex-end;margin:-16px -6px 12px;color:var(--paper);--pi:var(--paper);--pb:var(--c1)}
+.stw{display:grid;gap:10px}.stw label{font:700 13px/1.2 var(--sans);color:var(--sub)}
+.stw input{font:400 17px/1.3 var(--ko-sans);padding:11px 12px;border:1.5px solid var(--ink);background:#fff;color:#111;border-radius:6px}
+.stw-err{color:#b3261e;font-size:14px;margin:0;min-height:1.2em}
+.stw-links{display:grid;gap:8px}.stw-a{display:flex;align-items:center;gap:6px;padding:14px 14px;border:1.5px solid var(--ink);border-radius:8px;color:inherit;text-decoration:none;font:400 17px/1.3 var(--ko-sans)}
+.stw-a span{margin-left:auto;font-size:20px}.stw-note{color:var(--sub);font-size:13px;line-height:1.5;margin:12px 0 0}
 .pop-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:1.5px solid currentColor;background:none;color:inherit;font-size:15px;cursor:pointer}
 .prose h3{font:700 .62em/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--sub);margin:1.4em 0 .5em}
 .prose h3:first-child{margin-top:0}
@@ -362,6 +368,23 @@ function splitNotes(text){   // the part under "## 더 알아보기" / "## Read 
   let cur=null; for(const l of lines.slice(i+1)){ const m=l.match(/^###\s+(.+)$/); if(m){ cur={title:m[1].trim(),body:""}; NOTES[normTerm(cur.title)]=cur; } else if(cur) cur.body+=l+"\n"; }
   return lines.slice(0,i).join("\n");
 }
+/* 청지기: the volunteers' Doc links, behind a password (a soft gate: it keeps the links off the page, nothing more) */
+const STEWARD_HASH="9ce7b0b6872bd392717a23f47284b039ee0e03745657161f087fdb135eaa6e4d";
+function popup(title, html){ document.querySelector(".pop")?.remove(); const o=document.createElement("div"); o.className="pop";
+  o.innerHTML=`<div class="pop-card" role="dialog" aria-modal="true" aria-label="${esc(title)}"><button class="pop-x" aria-label="닫기">✕</button><h3>${esc(title)}</h3>${html}</div>`;
+  o.addEventListener("click",e=>{ if(e.target===o||e.target.closest(".pop-x")) o.remove(); }); document.body.appendChild(o); return o; }
+function openSteward(){
+  if(localStorage.getItem("mokjang-steward")===STEWARD_HASH) return stewardLinks();
+  const o=popup("청지기 · Steward", `<form class="stw"><label for="stw-pw">비밀번호 · Password</label><input id="stw-pw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn primary" type="submit">열기 · Open</button><p class="stw-err" role="alert"></p></form>`);
+  const f=o.querySelector("form"), i=o.querySelector("input"); i.focus();
+  f.addEventListener("submit", async e=>{ e.preventDefault();
+    const h=[...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(i.value.trim())))].map(b=>b.toString(16).padStart(2,"0")).join("");
+    if(h!==STEWARD_HASH){ o.querySelector(".stw-err").textContent="비밀번호가 맞지 않아요 · Wrong password"; i.select(); return; }
+    try{ localStorage.setItem("mokjang-steward",h); }catch(_){} stewardLinks(); });
+}
+function stewardLinks(){ const ids=BASE.sheets||{}, url=id=>`https://docs.google.com/document/d/${id}/edit`;
+  const rows=[["sermonDoc","설교 요약","Sermon"],["songDoc","찬양","Praise"],["columnDoc","칼럼","Column"]].filter(([k])=>ids[k]);
+  popup("청지기 · Steward", `<div class="stw-links">${rows.map(([k,ko,en])=>`<a class="stw-a" href="${url(ids[k])}" target="_blank" rel="noopener"><b>${ko}</b> · ${en}<span>›</span></a>`).join("")}</div><p class="stw-note">구글 문서가 열려요. 고치려면 목자에게 편집 초대를 받아야 해요. · Opens the Google Doc; to edit, ask the 목자 for an invite.</p>`); }
 function openNote(k){ const n=NOTES[k]; if(!n) return; document.querySelector(".pop")?.remove();
   const o=document.createElement("div"); o.className="pop"; o.innerHTML=`<div class="pop-card" role="dialog" aria-modal="true" aria-label="${esc(n.title)}"><button class="pop-x" aria-label="닫기">✕</button><h3>${esc(n.title)}</h3><div class="prose">${blocks(n.body).map(mdBlock).join("")}</div></div>`;
   o.addEventListener("click",e=>{ if(e.target===o||e.target.closest(".pop-x")) o.remove(); }); document.body.appendChild(o); o.querySelector(".pop-x").focus(); }
@@ -375,7 +398,7 @@ function mdBlock(b){
   const flushP=()=>{ if(para.length){ html+=`<p>${para.map(inline).join("<br>")}</p>`; para=[]; } };
   for(const l of lines){
     if(/^##\s+/.test(l)){ flush(); flushP(); html+=`<h3>${inline(l.replace(/^##\s+/,""))}</h3>`; }
-    else if(/^[-•]\s+/.test(l)){ flushP(); list.push(l.replace(/^[-•]\s+/,"")); }
+    else if(/^[-•*]\s+/.test(l)){ flushP(); list.push(l.replace(/^[-•*]\s+/,"")); }
     else { flush(); para.push(l); }
   }
   flush(); flushP(); return html;
@@ -496,17 +519,21 @@ function missionIsCurrent(){ const m=D.mission?.month; if(!m) return false; cons
 function home(){
   const songs=(D.songs||[]).map(s=>s.title).join(" · ");
   const cur=missionIsCurrent();
+  const nP=(D.pledge?.ko||"").split("\n").filter(x=>/^\s*\d+\./.test(x)).length||"";
+  const en=P.lang==="en", L=(ko,e)=>en?e:ko;
+  const badge=cur?`<span class="badge">${L("이번 달","This month")}</span>`:`<span class="badge old">${L("지난 소식","Past")}</span>`;
+  const mEn=D.mission?.month?new Date(D.mission.month+"-01T00:00:00").toLocaleDateString("en-US",{month:"long",year:"numeric"}):"";
   const items=[
-    ["pledge","목장 약속문",`${(D.pledge?.ko||"").split("\n").filter(x=>/^\s*\d+\./.test(x)).length||""}가지 약속 · 한국어 / English`],
-    ["column","이번주 칼럼",D.column?.title?.ko||"—"],
-    ["word","이번주 본문 말씀",`${refInfo().ko} · ${refInfo().en}`],
-    ["song","이번주 찬양",songs||"—"],
-    ["sermon","이번주 설교 요약",D.sermon?.title?.ko||"—"],
-    ["mission",`이번달 선교지 소식${cur?'<span class="badge">이번 달</span>':'<span class="badge old">지난 소식</span>'}`,`${monthLabel(D.mission?.month)} · ${D.mission?.field?.ko||""}`],
+    ["pledge",L("목장 약속문","Mokjang Covenant"),L(`${nP}가지 약속 · 한국어 / English`,`${nP} promises · Korean / English`)],
+    ["column",L("이번주 칼럼","This Week's Column"),(en?D.column?.title?.en:D.column?.title?.ko)||"—"],
+    ["word",L("이번주 본문 말씀","This Week's Word"),P.lang==="both"?`${refInfo().ko} · ${refInfo().en}`:L(refInfo().ko,refInfo().en)],
+    ["song",L("이번주 찬양","This Week's Worship"),songs||"—"],
+    ["sermon",L("이번주 설교 요약","This Week's Sermon"),(en?D.sermon?.title?.en:D.sermon?.title?.ko)||"—"],
+    ["mission",L("이번달 선교지 소식","This Month's Mission News")+badge,en?`${mEn} · ${D.mission?.field?.en||""}`:`${monthLabel(D.mission?.month)} · ${D.mission?.field?.ko||""}`],
   ];
   const enDate = D.week ? new Date(D.week+"T00:00:00").toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"}).toUpperCase() : "";
   app.innerHTML = `<div class="cover">
-      <div class="cv-top">
+      <div class="cv-top"><div class="home-lang">${langSeg()}</div>
         <div class="whales" aria-hidden="true">
           <div class="wh" style="top:8%;width:46%;animation-duration:46s;animation-delay:-14s;--rx:42vw"><svg viewBox="0 0 264 122" aria-hidden="true"><path d="M10 68 C10 48 36 36 74 36 C116 36 150 44 182 54 C200 59 212 56 222 46 C230 36 240 24 254 16 C250 28 244 36 238 42 C246 46 252 52 258 58 C246 58 234 56 226 56 C212 66 198 72 178 76 C140 86 100 90 66 88 C34 86 10 82 10 68 Z"/><path d="M72 78 C82 98 102 112 132 116 C118 104 106 92 100 82 Z"/><path class="s" d="M58 32 C54 22 48 18 40 16 M61 31 C61 20 63 14 67 8 M64 32 C70 22 76 18 84 17"/><path class="g" d="M16 74 Q50 84 92 86"/><path class="g" d="M22 79 Q54 88 86 89"/><path class="g" d="M30 83 Q56 90 78 91"/><circle class="e" cx="34" cy="60" r="2.4"/></svg></div>
           <div class="wh b" style="top:52%;width:30%;animation-duration:64s;animation-delay:-40s;--rx:4vw"><svg viewBox="0 0 264 122" aria-hidden="true"><path d="M10 68 C10 48 36 36 74 36 C116 36 150 44 182 54 C200 59 212 56 222 46 C230 36 240 24 254 16 C250 28 244 36 238 42 C246 46 252 52 258 58 C246 58 234 56 226 56 C212 66 198 72 178 76 C140 86 100 90 66 88 C34 86 10 82 10 68 Z"/><path d="M72 78 C82 98 102 112 132 116 C118 104 106 92 100 82 Z"/><path class="s" d="M58 32 C54 22 48 18 40 16 M61 31 C61 20 63 14 67 8 M64 32 C70 22 76 18 84 17"/><path class="g" d="M16 74 Q50 84 92 86"/><path class="g" d="M22 79 Q54 88 86 89"/><path class="g" d="M30 83 Q56 90 78 91"/><circle class="e" cx="34" cy="60" r="2.4"/></svg></div>
@@ -535,9 +562,10 @@ function home(){
       </div>
     </div>
     <nav class="links">${items.map(([id,t,sub])=>{ const c=SEC[id]; return `<a class="band" href="#/${id}" style="--b:${c.b};--i:${c.i}">
-      <span class="n">${c.n}</span><span class="tx"><div class="kick">${esc(c.en)}</div><div class="t">${t}</div><div class="s">${esc(sub)}</div></span><span class="ar">›</span></a>`; }).join("")}</nav>
+      <span class="n">${c.n}</span><span class="tx">${en?"":`<div class="kick">${esc(c.en)}</div>`}<div class="t">${t}</div><div class="s">${esc(sub)}</div></span><span class="ar">›</span></a>`; }).join("")}</nav>
     <div class="foot"><button class="wake" aria-pressed="false" onclick="window.__wake()">☾ 화면 켜두기</button><br><br>
-      <button class="lk" onclick="navigator.clipboard?.writeText(location.href.split('#')[0]).then(()=>window.__toast('링크 복사됨'))">링크 복사</button></div>`;
+      <button class="lk" onclick="navigator.clipboard?.writeText(location.href.split('#')[0]).then(()=>window.__toast('링크 복사됨'))">링크 복사</button>
+      <button class="lk" data-steward>청지기 · Steward</button></div>`;
 }
 
 function readPage(title, inner, fsKey="fs"){
@@ -725,6 +753,7 @@ app.addEventListener("click", e=>{
   else if(d.jump){ const el=document.getElementById(d.jump); el && el.scrollIntoView({behavior:"smooth",block:"start"}); }
   else if(d.scroll!=null){ scrolling?stopScroll():startScroll(); }
   else if(d.term){ openNote(d.term); }
+  else if(d.steward!=null){ openSteward(); }
   else if(d.metro!=null){ metro?stopMetro():startMetro(); }
   else if(d.click!=null){ P.click=!P.click; save(); t.setAttribute("aria-pressed",P.click); t.textContent=P.click?"🔊":"🔈"; if(metro) startMetro(); }
   else if(d.spd){ P.speed=Math.max(1,Math.min(10,P.speed+ +d.spd)); save(); const v=t.parentElement.querySelector(".v"); v&&(v.textContent=P.speed); }
