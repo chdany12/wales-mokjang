@@ -208,10 +208,26 @@ async function translateKo(ko){   // free Google Translate endpoint; long text g
 /* a Worship Together copy comes out as one line per chord and one per lyric piece; rebuild [C]lyric lines */
 const SECTION_RE=/^(intro|verse|chorus|pre-?chorus|bridge|tag|outro|interlude|instrumental|turnaround|ending|vamp|refrain|coda)\b.{0,20}$/i;
 const CH_RE=/^\(?[A-G][#b]?(?:maj|min|m|M|dim|aug|sus|add|°|ø|\+)?[0-9]*(?:(?:sus|add|maj|M|b|#|\+|-)?[0-9]+)*(?:\((?:sus|add|maj|no|b|#)?[0-9]+\))?(?:\/[A-G][#b]?)?\)?$/;
+// a Worship Together copy puts each chord on its own line and loses the space at the chord: "Your|presence" and "mom|ent" look alike.
+// Rejoin as one word only when the halves make a word (seen whole elsewhere in the song, or in this list); otherwise put a space back.
+const JOIN_WORDS=new Set("about above across after again against alive alleluia almighty alone along already always amazing amen among another answer anthem anyone anything anywhere arise around awaken away awesome because become before began begin beginning behind behold being believe beloved below beside better between beyond blessed blessing blessings broken brother brought calling came carry ceiling changes children chosen city closer coming compassion completely constant control could country courage cover covered created creation creator cross crown crying dancing darkness daughter deeper delight deliver desire destiny divine doing done during dwelling early earth easy either else empty endless enemy enough eternal eternity even ever evermore every everyone everything everywhere exalted except faithful faithfulness family father favor fearless fire flowing follow forever forgive forgiven forgotten forsaken found freedom friend from future garden gather giving glorious glory goodness gospel grace gracious grateful greater guilty hallelujah happen happy healer healing heart hearts heaven heavens heavy hidden higher highest holy honor hosanna however humble hunger idol inside into itself journey joyful justice keeper kingdom knowing known labor lifted lifting light little living longer lover loving lower majesty maker many master matter maybe meaning measure mercy messiah mighty minute miracle moment morning mother mountain mountains moving music myself name nation nations near never nobody nothing notice ocean offer offering only open other over paper people perfect perfection power powerful praise praises praising prayer presence promise promises provider purpose quiet ransom ready reason redeemed redeemer redemption reign rejoice remain remember rescue rescued rest restore resurrection righteous rising river sacred sacrifice salvation savior saviour second secret seeing seeking service shadow shelter shining sinner sister someone something sometimes sorrow sorry spirit splendor standing steady story strength strong strongest suffer sunlight surrender surrounded sweeter table tender thank thankful there therefore these thing things thirsty though thousand throne through today together tomorrow treasure trouble true trust truth under understand until unto upon valley very victorious victory waiting walking want water weakness welcome whatever whenever wherever whole wholly within without wonder wonderful wonders worship worthy yesterday yourself".split(" "));
+const SHORT_WORDS=new Set("a i i'm i'll i've am an as at be by do go he if in is it me my no of oh on or so to up us we ye".split(" "));
+function needSpace(prev, next, vocab){
+  const a=(prev.replace(/\[[^\]]*\]/g,"").match(/(\S+)$/)||["",""])[1], b=(next.match(/^(\S+)/)||["",""])[1];
+  if(!a||!b) return false;
+  if(/[\uac00-\ud7a3]/.test(a+b)) return false;   // Korean: keep as before (joined)
+  if(!/[A-Za-z']$/.test(a) || /^[A-Z]/.test(b) || !/^[a-z]/.test(b)) return true;
+  const w=(a+b).toLowerCase().replace(/[^a-z']/g,"");
+  if(vocab.has(w) || JOIN_WORDS.has(w)) return false;
+  const al=a.toLowerCase().replace(/[^a-z']/g,"");
+  if(al.length<=2 && !SHORT_WORDS.has(al)) return false;   // "le|ave": not a word on its own
+  return true;
+}
 function convertPasted(text){
   const lines=String(text||"").replace(/\r/g,"").replace(/\u00a0/g," ").split("\n");
   const nb=lines.filter(l=>l.trim()), single=nb.filter(l=>CH_RE.test(l.trim()));
   if(single.length<4 || single.length<nb.length*0.2 || nb.some(l=>/^\s*\[[^\]]+\]\s*$/.test(l))) return lines.join("\n").trim();   // Ultimate Guitar style etc.: the chart parser reads it as is
+  const vocab=new Set(); for(const l of lines) if(!CH_RE.test(l.trim())) for(const w of l.toLowerCase().match(/[a-z']+/g)||[]) vocab.add(w);
   const out=[]; let cur="", chord=null;
   const flush=()=>{ if(chord){ cur+="["+chord+"]"; chord=null; } if(cur.trim()) out.push(cur.replace(/\s+$/,"")); cur=""; };
   for(const raw of lines){ const t=raw.trim();
@@ -219,7 +235,8 @@ function convertPasted(text){
     if(SECTION_RE.test(t) && !CH_RE.test(t)){ flush(); if(out.length) out.push(""); out.push("["+t.replace(/:$/,"")+"]"); continue; }
     if(t.includes("|")){ flush(); out.push(t); continue; }
     if(CH_RE.test(t)){ if(chord) cur+="["+chord+"] "; chord=t; continue; }
-    cur+=(chord?"["+chord+"]":"")+raw.replace(/^\s+/, cur && !/\s$/.test(cur) && !chord ? " " : ""); chord=null;
+    const piece=raw.replace(/^\s+/,""), sep=(cur && !/\s$/.test(cur) && (!chord || needSpace(cur, piece, vocab))) ? " " : "";
+    cur+=sep+(chord?"["+chord+"]":"")+piece; chord=null;
   }
   flush(); return out.join("\n").replace(/\n{3,}/g,"\n\n").trim();
 }
@@ -401,6 +418,7 @@ function renderLine(line,n,flats,showChords){
     else { if(!cur){ cur={c:"",t:""}; segs.push(cur); } cur.t+=p; }
   }
   const has=segs.some(s=>s.c);
+  if(showChords && has && !only){ const w=[]; for(const s of segs){ const parts=s.t.match(/^\s*\S*\s*|\S+\s*/g)||[""]; w.push({c:s.c,t:parts[0]}); for(const t of parts.slice(1)) if(t) w.push({c:"",t}); } segs.length=0; segs.push(...w); }
   if(!showChords){ if(only) return ""; const t=segs.map(s=>s.t).join("").replace(/\s{2,}/g," ").trim(); return `<div class="ln lyr">${esc(t)}</div>`; }
   if(!has) return `<div class="ln lyr">${esc(line)}</div>`;
   if(only) return `<div class="ln only">${segs.filter(s=>s.c).map(s=>`<span class="sg"><b class="c">${esc(transposeChord(s.c,n,flats))}</b></span>`).join("")}</div>`;
