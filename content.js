@@ -7,9 +7,9 @@ window.MOKJANG = {
   // 사이트 내용은 구글 문서 세 개와 시트 하나에서 고쳐요. 못 읽거나 비어 있으면 아래 내용이 보여요.
   //   칼럼 문서: https://docs.google.com/document/d/1MX3gg4U6R2ufe1E5ZPflGKLtmcAFjZGkV77xMtPlPYs/edit
   //   찬양 문서: https://docs.google.com/document/d/1Qepdpo6d-4R0PlYrIdlrVnZxpSUVyqKVqjGWvlrnWk4/edit
-  //   설교 문서: https://docs.google.com/document/d/1WEeP8IboRJl9byCTSHxzqhTxQcpNnSiPiU-ajyuxMUQ/edit
+  //   설교 문서: https://docs.google.com/document/d/1PLXO9tCt4QyJTGifiokciR1vM-6Q8PPPDMsOQygaLgE/edit
   //   목자용 시트: https://docs.google.com/spreadsheets/d/1NRfxkgr7r-qTY9JmCsVMd7cRt4g_5sMOV8aZ9lgM1_w/edit
-  sheets: { main: "1NRfxkgr7r-qTY9JmCsVMd7cRt4g_5sMOV8aZ9lgM1_w", columnDoc: "1MX3gg4U6R2ufe1E5ZPflGKLtmcAFjZGkV77xMtPlPYs", songDoc: "1Qepdpo6d-4R0PlYrIdlrVnZxpSUVyqKVqjGWvlrnWk4", sermonDoc: "1WEeP8IboRJl9byCTSHxzqhTxQcpNnSiPiU-ajyuxMUQ" },
+  sheets: { main: "1NRfxkgr7r-qTY9JmCsVMd7cRt4g_5sMOV8aZ9lgM1_w", columnDoc: "1MX3gg4U6R2ufe1E5ZPflGKLtmcAFjZGkV77xMtPlPYs", songDoc: "1Qepdpo6d-4R0PlYrIdlrVnZxpSUVyqKVqjGWvlrnWk4", sermonDoc: "1PLXO9tCt4QyJTGifiokciR1vM-6Q8PPPDMsOQygaLgE" },
   name: "웨일즈 목장",
   nameEn: "Wales",                            // 첫 화면의 큰 영어 이름
   church: "오예교회",
@@ -184,6 +184,11 @@ When you look back over this past year, what stays in your memory? If, as the AI
 - 그런데 금식(그리고 그것을 자랑하는 것)이 목적이 되었고, 하나님을 사랑하는 일은 사라졌습니다.
 - 여러분은 어떻습니까? 가장 중요한 것을 가장 중요하게 지키고 있나요?
 
+## 요즘으로 치면: 원칙주의자
+- 바리새인들을 요즘 시대에 비유하자면 원칙주의자입니다.
+- 예 1: 베트남에 있을 때 한 호텔에 갔는데, 정문 앞에 로터리가 있고 "No Parking"이라고 쓰여 있었습니다. 친구를 픽업하려고 그 앞에 서 있는데, 경비원이 나와서 여기 주차하면 안 된다고 했습니다. 그런데 거기에는 다른 차가 한 대도 없었습니다. 그래서 따졌더니, 그냥 로터리를 빙빙 돌라고 하더군요. No Parking 규칙은 호텔 앞에서 차를 타고 내리는 사람들이 방해받지 않게 하려고 만든 것일 텐데, 오히려 제 친구가 차를 타는 것을 방해하는 상황이 되었습니다.
+- 예 2 (김규진 목사님이 들려주신 예화): 옛날 한 수도원에서 예배를 드릴 때 고양이가 시끄럽게 굴어서, 예배 전에 고양이를 묶어 놓기 시작했습니다. 그런데 그 고양이가 죽자, 예배 전에는 고양이를 묶어 놓아야 하니 새 고양이를 사서 나무에 묶어 놓았다고 합니다. 목적과 수단이 바뀐 셈이죠.
+
 ## 더 알아보기
 ### 마태복음
 신약의 네 복음서 가운데 첫 번째 책입니다. 전통적으로 예수님의 열두 제자 중 한 사람인 마태가 썼다고 봅니다. 마태는 세리였는데, 예수님이 세관에 앉아 있던 그를 부르셨습니다(마태복음 9:9, 누가복음에서는 '레위').
@@ -248,6 +253,11 @@ When you look back over this past year, what stays in your memory? If, as the AI
 - The goal should have been knowing God and loving Him more, and fasting was one of the means to that.
 - But fasting (and bragging about it) became the goal, and loving God went nowhere.
 - How about you? Are you keeping the main thing the main thing?
+
+## Today's Pharisees: rule-sticklers
+- In today's terms, the Pharisees were rule-sticklers: people who keep the rule even when it defeats its own purpose.
+- Example 1: When I was in Vietnam, I went to a hotel with a roundabout at its front entrance and a "No Parking" sign. I was waiting there to pick up a friend when a security guard came out and told me I couldn't park there, though there were no other cars at all. When I pushed back, he told me to just keep driving around the roundabout. The No Parking rule was surely made so that people getting in and out of cars at the hotel wouldn't be blocked. Instead, it ended up getting in the way of my friend getting into the car.
+- Example 2 (an illustration from Pastor Aaron): Long ago, a cat at a monastery kept making noise during worship, so the monks began tying it up before each service. When the cat died, they bought a new cat and tied it to a tree before worship, because the cat had to be tied up before worship. The means had become the end.
 
 ## Read more
 ### Gospel of Matthew
