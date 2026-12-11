@@ -107,6 +107,15 @@ a{color:var(--acc)}
 .prose p{margin:0 0 .9em}
 .prose p:last-child{margin-bottom:0}
 .prose b{font-weight:700}
+.prose a{color:var(--acc);text-underline-offset:2px}
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted var(--acc) 2px;text-underline-offset:4px}
+.term::after{content:"ⓘ";font-size:.62em;vertical-align:super;color:var(--acc);margin-left:1px}
+.pop{position:fixed;inset:0;z-index:60;background:rgba(20,10,8,.55);display:flex;align-items:flex-end;justify-content:center}
+.pop-card{position:relative;width:min(640px,100%);max-height:78vh;overflow:auto;background:var(--paper,#fbf8f0);color:var(--ink);padding:22px 20px calc(24px + env(safe-area-inset-bottom));border-radius:14px 14px 0 0;box-shadow:0 -6px 30px rgba(0,0,0,.25)}
+@media(min-width:700px){ .pop{align-items:center} .pop-card{border-radius:14px} }
+.pop-card h3{font:700 20px/1.3 var(--ko-sans);margin:0 36px 10px 0}
+.pop-card .prose{--fs:16px}
+.pop-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:1.5px solid currentColor;background:none;color:inherit;font-size:15px;cursor:pointer}
 .prose h3{font:700 .62em/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--sub);margin:1.4em 0 .5em}
 .prose h3:first-child{margin-top:0}
 .prose ul{margin:0 0 .9em;padding-left:1.2em}
@@ -254,9 +263,15 @@ function applySheet(S){ if(!S) return;
     const i=ls.findIndex(l=>/^\s*한국어\s*$/.test(l)), j=ls.findIndex(l=>/^\s*English\s*$/i.test(l));
     if(i>=0){ const tidy=x=>x.join("\n").replace(/\n{3,}/g,"\n\n").trim(); const ko=tidy(ls.slice(i+1, j>i?j:undefined)), en=j>i?tidy(ls.slice(j+1)):"";
       if(ko){ D.column=D.column||{}; D.column.ko=ko; D.column.en=en; D.column.note=""; if(!en) D.column.machine=true; } } }
+  if(S.sermonDoc!=null){ const x=koEnDoc(S.sermonDoc); if(x.ko||x.en){ D.sermon=D.sermon||{}; if(x.ko) D.sermon.ko=x.ko; if(x.en) D.sermon.en=x.en; } }
   if(S.songDoc!=null){ const ph=S.songPhotos||[]; const songs=parseSongDoc(S.songDoc).map((x,i)=>({...x, photos:ph[i]||[]})).filter(x=>x.title||x.chart||x.photos.length).map(x=>{ const chart=convertPasted(x.chart); return {...x, chart, key:x.key||guessKey(chart), bpm:/^\d+$/.test(x.bpm)?+x.bpm:x.bpm}; });
     if(songs.length) D.songs=songs; }
   if(D.column?.machine){ D.column.note=MT_NOTE; if(TR.ko===D.column.ko) D.column.en=TR.en; } }
+function koEnDoc(text){   // a Doc with a line "한국어" and a line "English": the text under each (lines above "한국어" are instructions)
+  const ls=String(text||"").replace(/^﻿/,"").replace(/\r/g,"").split("\n"); const i=ls.findIndex(l=>/^\s*한국어\s*$/.test(l)), j=ls.findIndex(l=>/^\s*English\s*$/i.test(l));
+  const tidy=x=>x.join("\n").replace(/[ \t]+$/gm,"").replace(/\n{3,}/g,"\n\n").trim();
+  return { ko: i>=0 ? tidy(ls.slice(i+1, j>i?j:undefined)) : "", en: j>=0 ? tidy(ls.slice(j+1, i>j?i:undefined)) : "" };
+}
 function parseSongDoc(text){   // 곡: / 아티스트: / 키: / BPM: / 순서: lines, then ---, then the chart; lines before the first 곡: are instructions
   const lines=String(text||"").replace(/^\uFEFF/,"").replace(/\r/g,"").split("\n"); const songs=[]; let s=null, inChart=false;
   const meta={"곡":"title","제목":"title","아티스트":"artist","키":"key","bpm":"bpm","순서":"order","링크":"ref"};
@@ -286,13 +301,14 @@ let SHEET=null; try{ SHEET=JSON.parse(localStorage.getItem("mokjang-sheet")||"nu
 if(SHEET&&SHEET.tabs){ try{ SHEET.tabs.songPhotos=JSON.parse(localStorage.getItem("mokjang-photos")||"[]"); }catch(e){} }
 rebuild(SHEET&&SHEET.tabs);
 async function loadSheet(){
-  const ids=BASE.sheets||{}; if(!ids.main&&!ids.columnDoc&&!ids.songDoc) return null;
+  const ids=BASE.sheets||{}; if(!ids.main&&!ids.columnDoc&&!ids.songDoc&&!ids.sermonDoc) return null;
   const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),8000);
   const get=async(id,tab)=>{ const r=await fetch(`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&headers=0&sheet=${encodeURIComponent(tab)}`,{signal:ctl.signal,cache:"no-store"}); if(!r.ok) throw new Error(tab+" "+r.status); return parseCSV(await r.text()); };
   const doc=async(id,f="txt")=>{ const r=await fetch(`https://docs.google.com/document/d/${id}/export?format=${f}`,{signal:ctl.signal,cache:"no-store"}); if(!r.ok) throw new Error("doc "+r.status); return r.text(); };
   try{
     const S={main:{}}; const jobs=[];
     if(ids.main) for(const t of ["번역","기본"]) jobs.push(get(ids.main,t).then(x=>S.main[t]=x).catch(e=>console.warn(e.message)));
+    if(ids.sermonDoc) jobs.push(doc(ids.sermonDoc).then(x=>S.sermonDoc=x).catch(e=>console.warn(e.message)));
     if(ids.columnDoc) jobs.push(doc(ids.columnDoc).then(x=>S.columnDoc=x).catch(e=>console.warn(e.message)));
     if(ids.songDoc){ jobs.push(doc(ids.songDoc).then(x=>S.songDoc=x).catch(e=>console.warn(e.message)));
       jobs.push(doc(ids.songDoc,"html").then(x=>S.songPhotos=songPhotos(x)).catch(e=>console.warn("사진:",e.message))); }
@@ -334,7 +350,22 @@ function paintWake(){ document.querySelectorAll(".wake").forEach(b=>{ const on=!
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible" && wantWake && !wakeLock) setWake(true); });
 
 /* ---------- tiny markdown ---------- */
-function inline(s){ return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>"); }
+// **bold**, [text](https://link), [[term]] or [[shown text|term]] = a word you tap for its note in "## 더 알아보기" / "## Read more"
+function inline(s){ return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")
+  .replace(/\[\[([^\]|]+?)(?:\|([^\]]+?))?\]\]/g,(m,a,b)=>{ const k=normTerm(b||a); return NOTES[k] ? `<button class="term" data-term="${esc(k)}">${a}</button>` : a; })
+  .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,(m,a,u)=>`<a href="${u}" target="_blank" rel="noopener">${a}</a>`); }
+let NOTES={};
+const normTerm = t => String(t).replace(/&amp;/g,"&").trim().toLowerCase();
+const NOTES_RE=/^##\s+(더\s*알아보기|read\s+more)\s*$/i;
+function splitNotes(text){   // the part under "## 더 알아보기" / "## Read more" becomes pop-up notes: "### 바리새인" + its text
+  const lines=String(text||"").split("\n"), i=lines.findIndex(l=>NOTES_RE.test(l.trim())); if(i<0) return text||"";
+  let cur=null; for(const l of lines.slice(i+1)){ const m=l.match(/^###\s+(.+)$/); if(m){ cur={title:m[1].trim(),body:""}; NOTES[normTerm(cur.title)]=cur; } else if(cur) cur.body+=l+"\n"; }
+  return lines.slice(0,i).join("\n");
+}
+function openNote(k){ const n=NOTES[k]; if(!n) return; document.querySelector(".pop")?.remove();
+  const o=document.createElement("div"); o.className="pop"; o.innerHTML=`<div class="pop-card" role="dialog" aria-modal="true" aria-label="${esc(n.title)}"><button class="pop-x" aria-label="닫기">✕</button><h3>${esc(n.title)}</h3><div class="prose">${blocks(n.body).map(mdBlock).join("")}</div></div>`;
+  o.addEventListener("click",e=>{ if(e.target===o||e.target.closest(".pop-x")) o.remove(); }); document.body.appendChild(o); o.querySelector(".pop-x").focus(); }
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") document.querySelector(".pop,.zoom")?.remove(); });
 function blocks(text){ return String(text||"").trim().split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean); }
 function mdBlock(b){
   const lines=b.split("\n");
@@ -351,7 +382,7 @@ function mdBlock(b){
 }
 /* bilingual body: ko / en / both (paragraph-paired when counts match) */
 function bilingual(obj){
-  const ko=blocks(obj.ko), en=blocks(obj.en);
+  NOTES={}; const ko=blocks(splitNotes(obj.ko)), en=blocks(splitNotes(obj.en));
   if(!ko.length||!en.length) return (ko.length?ko:en).map(mdBlock).join("");   // only one language written: show it in every mode
   if(P.lang==="ko") return ko.map(mdBlock).join("");
   if(P.lang==="en") return en.map(mdBlock).join("");
@@ -693,6 +724,7 @@ app.addEventListener("click", e=>{
   else if(d.zoom!=null){ const s=D.songs[songIdx]; s?.photos?.[+d.zoom] && zoomPhoto(s.photos[+d.zoom]); }
   else if(d.jump){ const el=document.getElementById(d.jump); el && el.scrollIntoView({behavior:"smooth",block:"start"}); }
   else if(d.scroll!=null){ scrolling?stopScroll():startScroll(); }
+  else if(d.term){ openNote(d.term); }
   else if(d.metro!=null){ metro?stopMetro():startMetro(); }
   else if(d.click!=null){ P.click=!P.click; save(); t.setAttribute("aria-pressed",P.click); t.textContent=P.click?"🔊":"🔈"; if(metro) startMetro(); }
   else if(d.spd){ P.speed=Math.max(1,Math.min(10,P.speed+ +d.spd)); save(); const v=t.parentElement.querySelector(".v"); v&&(v.textContent=P.speed); }
@@ -703,7 +735,7 @@ window.__wake=()=>setWake(!wakeLock);
 window.__toast=toast;
 
 function route(){
-  stopScroll(); stopMetro(); document.querySelector(".zoom")?.remove();
+  stopScroll(); stopMetro(); document.querySelectorAll(".zoom,.pop").forEach(x=>x.remove());
   const [, page, arg] = (location.hash||"").split("/");
   ({ song:()=>song(arg), word, sermon, pledge, mission, column, "column-ai":columnAI }[page] || home)();
   document.title = D.name || "목장";

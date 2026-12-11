@@ -4,11 +4,12 @@
    - 빈 줄 = 문단 나눔.   "- " 로 시작 = 글머리표.   **굵게**
    ========================================================================= */
 window.MOKJANG = {
-  // 사이트 내용은 구글 문서 두 개와 시트 하나에서 고쳐요. 못 읽거나 비어 있으면 아래 내용이 보여요.
+  // 사이트 내용은 구글 문서 세 개와 시트 하나에서 고쳐요. 못 읽거나 비어 있으면 아래 내용이 보여요.
   //   칼럼 문서: https://docs.google.com/document/d/1MX3gg4U6R2ufe1E5ZPflGKLtmcAFjZGkV77xMtPlPYs/edit
   //   찬양 문서: https://docs.google.com/document/d/1Qepdpo6d-4R0PlYrIdlrVnZxpSUVyqKVqjGWvlrnWk4/edit
+  //   설교 문서: https://docs.google.com/document/d/1WEeP8IboRJl9byCTSHxzqhTxQcpNnSiPiU-ajyuxMUQ/edit
   //   목자용 시트: https://docs.google.com/spreadsheets/d/1NRfxkgr7r-qTY9JmCsVMd7cRt4g_5sMOV8aZ9lgM1_w/edit
-  sheets: { main: "1NRfxkgr7r-qTY9JmCsVMd7cRt4g_5sMOV8aZ9lgM1_w", columnDoc: "1MX3gg4U6R2ufe1E5ZPflGKLtmcAFjZGkV77xMtPlPYs", songDoc: "1Qepdpo6d-4R0PlYrIdlrVnZxpSUVyqKVqjGWvlrnWk4" },
+  sheets: { main: "1NRfxkgr7r-qTY9JmCsVMd7cRt4g_5sMOV8aZ9lgM1_w", columnDoc: "1MX3gg4U6R2ufe1E5ZPflGKLtmcAFjZGkV77xMtPlPYs", songDoc: "1Qepdpo6d-4R0PlYrIdlrVnZxpSUVyqKVqjGWvlrnWk4", sermonDoc: "1WEeP8IboRJl9byCTSHxzqhTxQcpNnSiPiU-ajyuxMUQ" },
   name: "웨일즈 목장",
   nameEn: "Wales",                            // 첫 화면의 큰 영어 이름
   church: "오예교회",
@@ -143,26 +144,136 @@ When you look back over this past year, what stays in your memory? If, as the AI
     //   dark: 글씨, 양, 아래쪽 바 색 — 아주 어두운 색
     colors: { main: "#5c1530", second: "#b08050", dark: "#2a1712" },   // 포도주 · 가죽부대 · 짙은 포도 껍질
     preacher: "",
-    ko: `## 목차
-- 첫 번째 기적과 첫 번째 비유: 새로움
-- 금식 논쟁
-- 신랑: Paradigm Shifting Person
-- 포도주와 가죽부대
-- 목적과 수단
-- 언제나 새로운 포도주와 새 부대
+    ko: `## 배경
+- 이 본문 바로 앞에서 [[바리새인]]과 종교 지도자들은 계속 예수님께 시비를 걸며, 논리로 함정에 빠뜨리려 했습니다.
+- 예수님은 [[세리]]와 죄인들과 함께 식사하셨는데, 바리새인들은 그것을 "부정하고" 율법에 어긋나는 일로 여겼습니다.
+- 그들이 "왜 죄인들과 함께 먹습니까?" 하고 따지자, 예수님은 "건강한 사람에게는 의사가 필요 없다. 나는 죄인을 부르러 왔다"고 답하셨습니다.
+- 같은 이야기가 [[마태복음]] 9장과 마가복음 2장에도 나옵니다.
 
-## 요약
-(아직 올라오지 않았어요)`,
-    en: `## Outline
-- The first miracle and the first parable: newness
-- The fasting debate
-- The Bridegroom: a paradigm-shifting person
-- Wine and wineskins
-- Ends and means
-- Always new wine, always new wineskins
+## 금식 논쟁
+- 이번에는 예수님의 제자들이 금식하지 않는다고 트집을 잡습니다.
+- 바리새인들은 적어도 일주일에 한 번, 정말 경건한 사람은 일주일에 두 번 금식했습니다.
+- 그런데 구약 어디에도 매주 금식하라는 말씀은 없습니다.
+- 율법이 분명하게 명령한 금식은 일 년에 한 번, [[욤 키푸르]](대속죄일)뿐입니다.
+- 예수님이 금식을 안 하신 것도 아닙니다. 광야에서 40일 동안 금식하셨습니다.
 
-## Summary
-(Not added yet)`,
+## 새 포도주
+- 그래서 예수님은 포도주와 가죽부대 비유를 꺼내십니다.
+- 여기서 포도주는 "새로움"을 나타낸다고 볼 수 있습니다. 예수님의 첫 번째 기적은 물을 포도주로 바꾸신 일이고([요한복음 2장](https://www.biblegateway.com/passage/?search=John+2&version=RNKSV)), 누가복음에 나오는 첫 번째 비유가 바로 이 포도주와 가죽부대 비유이기 때문입니다.
+
+## 신랑 되신 예수님, 패러다임을 깨는 분
+- "신랑이 함께 있는데 그 친구들을 금식하게 할 수 있느냐?"
+- 당시 유대 사람들에게 결혼식은 마을에서 가장 크고 기쁜 잔치였습니다. 결혼식이 기쁘지 않으면 온 마을의 수치였습니다.
+- 금식하던 바리새인들도 결혼식 때는 금식하지 않았습니다.
+- 더 중요한 것은, 예수님이 자신을 신랑이라고 부르시며 자신을 하나님의 자리에 두신다는 점입니다. 구약 선지서 곳곳에서 하나님은 자신을 신랑으로, 그 백성을 신부로 나타내십니다([이사야 54:4-5](https://www.biblegateway.com/passage/?search=Isaiah+54%3A4-5&version=RNKSV), [이사야 62:4-5](https://www.biblegateway.com/passage/?search=Isaiah+62%3A4-5&version=RNKSV), [호세아 2:16-20](https://www.biblegateway.com/passage/?search=Hosea+2%3A16-20&version=RNKSV)).
+- 예수님의 말씀은 이렇습니다: 너희가 만든 전통과 교리는 내려놓아라. 내가 신랑이고, 내가 지금 여기 있다.
+- "신랑을 빼앗길 날이 오리니"는 십자가를 말씀하십니다. 십자가는 어떤 의미에서 온 인류를 위한 [[욤 키푸르]]입니다.
+
+## 포도주와 가죽부대
+- 낡고 굳은 가죽부대는 새 포도주가 들어와 발효하고 부글거리며 움직이면 터집니다.
+- 포도주는 예수님, 곧 하나님, 성령님, 복음, 그분의 나라입니다. 복음은 늘 새롭고, 역동적이고, 살아 있습니다.
+- 가죽부대는 이 포도주를 담는 모든 것입니다. 우리 자신, 교회, 그리고 예배 순서나 예식도 그렇습니다.
+- 예수님이 물으십니다: 너는 정체되고 죽고 굳어 버린 낡은 부대인가, 아니면 날마다 새로워지고 있는가?
+- 가죽부대는 그릇일 뿐 아니라 세상과 포도주 사이의 경계이기도 합니다. 그래서 밖에서 오는 압력과 안에서 오는 압력 모두에 유연해야 합니다.
+- 그럼 무엇을 해야 할까요? 먼저 포도주(복음)를 알아야 하고, 가죽부대로서 그것을 세상에 어떻게 전할지 묵상해야 합니다.
+- 15년 전 잠옷을 계속 입을 수 없는 것처럼, 우리도 변화에 맞춰 새로워져야 합니다.
+
+## 가장 중요한 것을 가장 중요하게
+- 바리새인들의 문제는 목적과 수단을 뒤바꾼 것이었습니다.
+- 목적은 하나님을 알고 더 사랑하는 것이어야 했고, 금식은 그 목적을 위한 수단 가운데 하나였습니다.
+- 그런데 금식(그리고 그것을 자랑하는 것)이 목적이 되었고, 하나님을 사랑하는 일은 사라졌습니다.
+- 여러분은 어떻습니까? 가장 중요한 것을 가장 중요하게 지키고 있나요?
+
+## 더 알아보기
+### 마태복음
+신약의 네 복음서 가운데 첫 번째 책입니다. 전통적으로 예수님의 열두 제자 중 한 사람인 마태가 썼다고 봅니다. 마태는 세리였는데, 예수님이 세관에 앉아 있던 그를 부르셨습니다(마태복음 9:9, 누가복음에서는 '레위').
+
+주로 유대인 독자를 생각하며 쓰여서, 예수님이 구약에서 약속된 메시아이자 다윗의 자손이심을 보여 줍니다. "선지자를 통해 하신 말씀을 이루려는 것"이라는 표현이 자주 나옵니다. 산상수훈(5–7장)을 비롯한 다섯 개의 큰 가르침이 중심에 있습니다.
+
+이번 주 금식과 새 포도주 이야기는 [마태복음 9:14-17](https://www.biblegateway.com/passage/?search=Matthew+9%3A14-17&version=RNKSV), 마가복음 2:18-22, 누가복음 5:33-39에 모두 나옵니다.
+### 바리새인
+예수님 시대 유대교의 대표적인 신앙 운동입니다. 이름은 '구별된 사람들'이라는 뜻으로 여겨집니다. 대부분 제사장이 아닌 평신도 교사들이었고, 백성에게 존경을 받았습니다.
+
+모세의 율법을 아주 철저하게 지키려 했고, 율법을 생활에 적용하려고 '장로들의 전통'이라는 세부 규칙을 더했습니다. 정결, 안식일, 십일조, 금식 규칙이 대표적입니다. 일주일에 두 번 금식한다고 자랑하는 바리새인의 기도가 [누가복음 18:12](https://www.biblegateway.com/passage/?search=Luke+18%3A9-14&version=RNKSV)에 나옵니다(전통적으로 월요일과 목요일).
+
+예수님이 비판하신 것은 율법 자체가 아니라, 사람이 만든 전통을 하나님의 마음보다 앞세우고 겉모습으로 경건을 드러내려는 태도였습니다(마태복음 23장).
+### 세리
+로마 제국(갈릴리에서는 헤롯 안티파스)을 위해 세금과 통행세를 거두던 유대인들입니다. 정해진 금액보다 더 거둔 만큼이 자기 몫이 되었기 때문에, 많은 세리가 사람들에게 바가지를 씌웠습니다.
+
+그래서 유대 사람들은 세리를 동족을 팔아넘긴 배신자이자 부정한 사람으로 여겼고, '죄인'과 한데 묶어 불렀습니다. 함께 밥을 먹는 것조차 꺼렸습니다.
+
+마태(레위)와 삭개오가 세리였습니다. 예수님이 이런 사람들과 함께 식사하신 것은 당시로서는 충격적인 일이었습니다.
+### 욤 키푸르
+'대속죄일'이라는 뜻으로, 유대력 7월 10일(지금 달력으로 9–10월)에 지키는 일 년 중 가장 거룩한 날입니다([레위기 16장](https://www.biblegateway.com/passage/?search=Leviticus+16&version=RNKSV), 레위기 23:26-32).
+
+율법은 이날 "스스로 괴롭게 하라"고 명령하는데, 유대인들은 이것을 금식으로 지켰습니다. 율법이 분명하게 명령한 금식은 이날 하루뿐입니다.
+
+이날 대제사장은 일 년에 단 한 번 지성소에 들어가 제물의 피로 백성의 죄를 속했고, 염소 한 마리에 백성의 죄를 지워 광야로 보냈습니다. 히브리서는 예수님이 대제사장이자 제물로서 단번에 영원한 속죄를 이루셨다고 말합니다([히브리서 9:11-12](https://www.biblegateway.com/passage/?search=Hebrews+9%3A11-12&version=RNKSV)).`,
+    en: `## The context
+- Just before this passage, the [[Pharisees]] and religious leaders kept picking fights with Jesus, trying to trap Him with logic.
+- Jesus had been eating with [[tax collectors]] and sinners, people the Pharisees considered "unholy" and against the Law.
+- They challenged Him: "Why do you eat with sinners?" Jesus answered: "The healthy don't need a doctor. I came for the sinners."
+- The same story is told in the [[Gospel of Matthew]] (chapter 9) and in Mark 2.
+
+## The fast
+- Now they pick on Jesus' disciples for not fasting.
+- The Pharisees fasted at least once a week, and the really devout fasted twice a week.
+- But nowhere in the Old Testament does it say you must fast every week.
+- The only fast the Law explicitly commands is on [[Yom Kippur]], once a year.
+- And it's not that Jesus didn't fast: He fasted 40 days in the wilderness.
+
+## New wine
+- So Jesus brings out the parable of the wine and the wineskins.
+- We can say wine stands for "newness": Jesus' first miracle was turning water into wine ([John 2](https://www.biblegateway.com/passage/?search=John+2&version=NIV)), and His first parable in Luke is this one, the wine and the wineskins.
+
+## Jesus the Bridegroom, the paradigm breaker
+- "Can you make the friends of the bridegroom fast while he is with them?"
+- For the Jewish people of that time, a wedding was the biggest, most joyful event in the community. A wedding that wasn't joyful was a disgrace to the whole village.
+- Even the Pharisees who fasted did not fast during a wedding.
+- More importantly, by calling Himself the Bridegroom, Jesus is putting Himself in God's place. Throughout the Prophets, God reveals Himself as the bridegroom and His people as His bride ([Isaiah 54:4-5](https://www.biblegateway.com/passage/?search=Isaiah+54%3A4-5&version=NIV), [Isaiah 62:4-5](https://www.biblegateway.com/passage/?search=Isaiah+62%3A4-5&version=NIV), [Hosea 2:16-20](https://www.biblegateway.com/passage/?search=Hosea+2%3A16-20&version=NIV)).
+- Jesus is saying: forget the traditions and dogma you created. I am the Bridegroom, and I am here.
+- "The time will come when the bridegroom will be taken from them": He is talking about the Cross, which is, in a sense, [[Yom Kippur]] for all of humanity.
+
+## Wine and the wineskins
+- An old, rigid wineskin bursts when new wine comes in and ferments, bubbles and moves around.
+- The wine is Jesus: God, the Holy Spirit, the gospel, His kingdom. The gospel is always renewing: dynamic and alive.
+- The wineskin is anything that carries this wine: us, the church, liturgy, ceremonies.
+- Jesus is asking: are you an old wineskin, static, dead and rigid, or are you being renewed every day?
+- The wineskin is not only a container. It is also the boundary between the world and the wine, so it must flex under pressure from both outside and inside.
+- So what must we do? First get to know the wine (the gospel), then meditate on how to carry it to the world as wineskins.
+- Just as you can't keep wearing the pajamas you had 15 years ago, we must adapt to change.
+
+## Keeping the main thing the main thing
+- The Pharisees mixed up the means and the end (목적과 수단).
+- The goal should have been knowing God and loving Him more, and fasting was one of the means to that.
+- But fasting (and bragging about it) became the goal, and loving God went nowhere.
+- How about you? Are you keeping the main thing the main thing?
+
+## Read more
+### Gospel of Matthew
+The first of the four Gospels in the New Testament. Church tradition says it was written by Matthew, one of the twelve disciples. Matthew was a tax collector: Jesus called him from his tax booth (Matthew 9:9; Luke calls him "Levi").
+
+It was written with Jewish readers in mind, showing that Jesus is the Messiah promised in the Old Testament and the Son of David. It often says things happened "to fulfill what was spoken through the prophet". At its heart are five long teachings of Jesus, starting with the Sermon on the Mount (chapters 5–7).
+
+This week's story about fasting and new wine is told in [Matthew 9:14-17](https://www.biblegateway.com/passage/?search=Matthew+9%3A14-17&version=NIV), Mark 2:18-22 and Luke 5:33-39.
+### Pharisees
+The best-known religious movement in Judaism in Jesus' day. The name probably means "the separated ones". Most were lay teachers rather than priests, and ordinary people respected them.
+
+They worked hard to keep the Law of Moses exactly, and added detailed rules, "the tradition of the elders", to apply it to daily life: purity, the Sabbath, tithing, fasting. In [Luke 18:12](https://www.biblegateway.com/passage/?search=Luke+18%3A9-14&version=NIV) a Pharisee boasts in prayer that he fasts twice a week (by tradition, on Mondays and Thursdays).
+
+What Jesus criticized was not the Law itself, but putting human traditions above God's heart, and showing off piety on the outside (Matthew 23).
+### Tax collectors
+Jews who collected taxes and tolls for Rome (in Galilee, for Herod Antipas). Whatever they collected above the set amount was theirs to keep, so many of them overcharged people.
+
+So other Jews saw them as traitors to their own people and as unclean, and lumped them together with "sinners". People avoided even eating with them.
+
+Matthew (Levi) and Zacchaeus were tax collectors. Jesus eating with people like this was shocking at the time.
+### Yom Kippur
+"The Day of Atonement", the holiest day of the Jewish year, on the 10th day of the seventh month (September or October today) ([Leviticus 16](https://www.biblegateway.com/passage/?search=Leviticus+16&version=NIV); Leviticus 23:26-32).
+
+The Law tells the people to "deny yourselves" on this day, which Jews kept by fasting. It is the only fast the Law explicitly commands.
+
+Once a year, on this day only, the high priest entered the Most Holy Place and made atonement for the people's sins with the blood of a sacrifice, and a goat carrying the people's sins was sent away into the wilderness. Hebrews says Jesus, as both high priest and sacrifice, made atonement once for all, forever ([Hebrews 9:11-12](https://www.biblegateway.com/passage/?search=Hebrews+9%3A11-12&version=NIV)).`,
   },
 
   /* 5. 선교 소식 (한 달에 한 번) ------------------------------------------ */
