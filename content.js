@@ -4,17 +4,53 @@
    - 빈 줄 = 문단 나눔.   "- " 로 시작 = 글머리표.   **굵게**
    ========================================================================= */
 window.MOKJANG = {
-  // 사이트 내용은 구글 문서 세 개와 시트 하나에서 고쳐요. 못 읽거나 비어 있으면 아래 내용이 보여요.
+  // 사이트 내용은 구글 문서 네 개와 시트 하나에서 고쳐요. 못 읽거나 비어 있으면 아래 내용이 보여요.
   //   칼럼 문서: https://docs.google.com/document/d/1MX3gg4U6R2ufe1E5ZPflGKLtmcAFjZGkV77xMtPlPYs/edit
   //   찬양 문서: https://docs.google.com/document/d/1Qepdpo6d-4R0PlYrIdlrVnZxpSUVyqKVqjGWvlrnWk4/edit
   //   설교 문서: https://docs.google.com/document/d/1GXixkpE4rl-ja7KNlwpWTVEECqGM006oRWKbjvdy6-4/edit
+  //   광고 문서: https://docs.google.com/document/d/1m1C0blKH22zjb9u6bgSCSISevY5PVNC2sna9RIvoVoo/edit
   //   목자용 시트: https://docs.google.com/spreadsheets/d/1NRfxkgr7r-qTY9JmCsVMd7cRt4g_5sMOV8aZ9lgM1_w/edit
-  sheets: { main: "1NRfxkgr7r-qTY9JmCsVMd7cRt4g_5sMOV8aZ9lgM1_w", columnDoc: "1MX3gg4U6R2ufe1E5ZPflGKLtmcAFjZGkV77xMtPlPYs", songDoc: "1Qepdpo6d-4R0PlYrIdlrVnZxpSUVyqKVqjGWvlrnWk4", sermonDoc: "1GXixkpE4rl-ja7KNlwpWTVEECqGM006oRWKbjvdy6-4" },
+  sheets: { main: "1NRfxkgr7r-qTY9JmCsVMd7cRt4g_5sMOV8aZ9lgM1_w", columnDoc: "1MX3gg4U6R2ufe1E5ZPflGKLtmcAFjZGkV77xMtPlPYs", songDoc: "1Qepdpo6d-4R0PlYrIdlrVnZxpSUVyqKVqjGWvlrnWk4", sermonDoc: "1GXixkpE4rl-ja7KNlwpWTVEECqGM006oRWKbjvdy6-4", newsDoc: "1m1C0blKH22zjb9u6bgSCSISevY5PVNC2sna9RIvoVoo" },
   name: "웨일즈 목장",
   nameEn: "Wales",                            // 첫 화면의 큰 영어 이름
   church: "오예교회",
   churchEn: "Only Jesus Presbyterian Church",
   week: "2026-12-06", // 이번 목장 날짜 (YYYY-MM-DD)
+
+  /* 0. 이번주 광고 -------------------------------------------------------- */
+  // 광고 문서가 있으면 그 내용이 보여요. 이건 문서를 못 읽을 때 보여요.
+  news: {
+    ko: `## 예배와 모임
+- 주일 예배: 주일 오후 2시, Fraser Lands Church
+- 웨일즈 목장: 매주 금요일 저녁 7시, 511 Ash Street
+
+## 알림
+- 잠언 말씀과 함께하는 "말씀 위에 내 영혼 세우기"에 함께합시다. 감사, 회개, 결단, 간구, 중보의 기도 잊지 마세요.
+- 12월 6일 주일 저녁에 초원모임이 있습니다.
+- 박주현 목자님이 한국을 방문하십니다.
+- 성탄절 이브에 선물 교환과 교제의 시간을 갖습니다. 파트락 음식과 $25 상당의 선물을 준비해 주세요.
+
+## 이번 주일(12월 13일) 섬기는 사람들
+- 기도: 한창헌
+- 주일 찬양 인도: 한창헌
+- 오예 뉴스: 김성래
+- 환영 안내: 김성래`,
+    en: `## Services and meetings
+- Sunday worship: Sundays at 2 pm, Fraser Lands Church
+- Wales Mokjang: every Friday at 7 pm, 511 Ash Street
+
+## Announcements
+- Join us in "Building My Soul on the Word" with the book of Proverbs. Don't forget to pray with thanksgiving, repentance, resolve, petition and intercession.
+- There is a 초원 (Chowon) gathering on Sunday evening, December 6.
+- Mokja 박주현 is visiting Korea.
+- On Christmas Eve we'll have a gift exchange and time of fellowship. Please bring a potluck dish and a gift worth about $25.
+
+## Serving this Sunday (December 13)
+- Prayer: 한창헌
+- Sunday worship leader: 한창헌
+- 오예 News: 김성래
+- Welcome: 김성래`,
+  },
 
   /* 1. 목장 약속문 ------------------------------------------------------- */
   // 한국어와 영어의 문단 수(빈 줄로 나눔)가 같으면 "둘다"에서 항목끼리 짝지어 보입니다.

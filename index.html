@@ -270,6 +270,7 @@ function applySheet(S){ if(!S) return;
     const i=ls.findIndex(l=>/^\s*한국어\s*$/.test(l)), j=ls.findIndex(l=>/^\s*English\s*$/i.test(l));
     if(i>=0){ const tidy=x=>x.join("\n").replace(/\n{3,}/g,"\n\n").trim(); const ko=tidy(ls.slice(i+1, j>i?j:undefined)), en=j>i?tidy(ls.slice(j+1)):"";
       if(ko){ D.column=D.column||{}; D.column.ko=ko; D.column.en=en; D.column.note=""; if(!en) D.column.machine=true; } } }
+  if(S.newsDoc!=null){ const x=koEnDoc(S.newsDoc); if(x.ko||x.en){ D.news={ko:x.ko||x.en, en:x.en}; } }
   if(S.sermonDoc!=null){ const x=koEnDoc(S.sermonDoc); if(x.ko||x.en){ D.sermon=D.sermon||{}; if(x.ko) D.sermon.ko=x.ko; if(x.en) D.sermon.en=x.en; } }
   if(S.songDoc!=null){ const ph=S.songPhotos||[]; const songs=parseSongDoc(S.songDoc).map((x,i)=>({...x, photos:ph[i]||[]})).filter(x=>x.title||x.chart||x.photos.length).map(x=>{ const chart=convertPasted(x.chart); return {...x, chart, key:x.key||guessKey(chart), bpm:/^\d+$/.test(x.bpm)?+x.bpm:x.bpm}; });
     if(songs.length) D.songs=songs; }
@@ -308,13 +309,14 @@ let SHEET=null; try{ SHEET=JSON.parse(localStorage.getItem("mokjang-sheet")||"nu
 if(SHEET&&SHEET.tabs){ try{ SHEET.tabs.songPhotos=JSON.parse(localStorage.getItem("mokjang-photos")||"[]"); }catch(e){} }
 rebuild(SHEET&&SHEET.tabs);
 async function loadSheet(){
-  const ids=BASE.sheets||{}; if(!ids.main&&!ids.columnDoc&&!ids.songDoc&&!ids.sermonDoc) return null;
+  const ids=BASE.sheets||{}; if(!ids.main&&!ids.columnDoc&&!ids.songDoc&&!ids.sermonDoc&&!ids.newsDoc) return null;
   const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),8000);
   const get=async(id,tab)=>{ const r=await fetch(`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&headers=0&sheet=${encodeURIComponent(tab)}`,{signal:ctl.signal,cache:"no-store"}); if(!r.ok) throw new Error(tab+" "+r.status); return parseCSV(await r.text()); };
   const doc=async(id,f="txt")=>{ const r=await fetch(`https://docs.google.com/document/d/${id}/export?format=${f}`,{signal:ctl.signal,cache:"no-store"}); if(!r.ok) throw new Error("doc "+r.status); return r.text(); };
   try{
     const S={main:{}}; const jobs=[];
     if(ids.main) for(const t of ["번역","기본"]) jobs.push(get(ids.main,t).then(x=>S.main[t]=x).catch(e=>console.warn(e.message)));
+    if(ids.newsDoc) jobs.push(doc(ids.newsDoc).then(x=>S.newsDoc=x).catch(e=>console.warn(e.message)));
     if(ids.sermonDoc) jobs.push(doc(ids.sermonDoc).then(x=>S.sermonDoc=x).catch(e=>console.warn(e.message)));
     if(ids.columnDoc) jobs.push(doc(ids.columnDoc).then(x=>S.columnDoc=x).catch(e=>console.warn(e.message)));
     if(ids.songDoc){ jobs.push(doc(ids.songDoc).then(x=>S.songDoc=x).catch(e=>console.warn(e.message)));
@@ -384,7 +386,7 @@ function openSteward(){
     try{ localStorage.setItem("mokjang-steward",h); }catch(_){} stewardLinks(); });
 }
 function stewardLinks(){ const ids=BASE.sheets||{}, url=id=>`https://docs.google.com/document/d/${id}/edit`;
-  const rows=[["sermonDoc","설교 요약","Sermon"],["songDoc","찬양","Praise"],["columnDoc","칼럼","Column"]].filter(([k])=>ids[k]);
+  const rows=[["newsDoc","광고","Announcements"],["sermonDoc","설교 요약","Sermon"],["songDoc","찬양","Praise"],["columnDoc","칼럼","Column"]].filter(([k])=>ids[k]);
   popup("청지기 · Steward", `<div class="stw-links">${rows.map(([k,ko,en])=>`<a class="stw-a" href="${url(ids[k])}" target="_blank" rel="noopener"><b>${ko}</b> · ${en}<span>›</span></a>`).join("")}</div><p class="stw-note">구글 문서가 열려요. 고치려면 목자에게 편집 초대를 받아야 해요. · Opens the Google Doc; to edit, ask the 목자 for an invite.</p>`); }
 function openNote(k){ const n=NOTES[k]; if(!n) return; document.querySelector(".pop")?.remove();
   const o=document.createElement("div"); o.className="pop"; o.innerHTML=`<div class="pop-card" role="dialog" aria-modal="true" aria-label="${esc(n.title)}"><button class="pop-x" aria-label="닫기">✕</button><h3>${esc(n.title)}</h3><div class="prose">${blocks(n.body).map(mdBlock).join("")}</div></div>`;
@@ -490,6 +492,7 @@ function applyTheme(){ const T=Object.assign({main:"#5c1530",second:"#b08050",da
 applyTheme();
 const ONE={b:"var(--c1)",i:"var(--paper)"}, TWO={b:"var(--c2)",i:"var(--dk)"};
 const SEC={
+  news:{...TWO,n:"0",en:"Announcements"},
   pledge:{...ONE,n:"I",en:"Mokjang Covenant"},
   column:{...TWO,n:"II",en:"Pastor's Column"},
   word:{...ONE,n:"III",en:"This Week's Word"},
@@ -527,6 +530,7 @@ function home(){
   const mEn=D.mission?.month?new Date(D.mission.month+"-01T00:00:00").toLocaleDateString("en-US",{month:"long",year:"numeric"}):"";
   // [id, Korean title, English title, Korean detail, English detail]
   const rows=[
+    ["news","이번주 광고","Announcements",newsLine("ko"),newsLine("en")],
     ["pledge","목장 약속문","Mokjang Covenant",`${nP}가지 약속`,`${nP} promises`],
     ["column","이번주 칼럼","This Week's Column",D.column?.title?.ko||"—",D.column?.title?.en||"—"],
     ["word","이번주 본문 말씀","This Week's Word",refInfo().ko,refInfo().en],
@@ -654,6 +658,8 @@ function columnAI(){
   $("#ai-copy").onclick=()=>navigator.clipboard?.writeText($("#ai-text").textContent).then(()=>{ $("#ai-msg").textContent="복사됨"; },()=>{ $("#ai-msg").textContent="복사가 막혀 있어요. 길게 눌러 직접 복사해 주세요."; });
 }
 
+function news(){ const n=D.news||{}; readPage("광고", `<h2>${esc(P.lang==="en"?"This Week's Announcements":P.lang==="ko"?"이번주 광고":"이번주 광고 · Announcements")}</h2><div class="meta">${esc(fmtDate(D.week))}</div><div class="card prose">${bilingual(n)}</div>`); }
+function newsLine(l){ const t=String(D.news?.[l]||D.news?.ko||""); return (t.match(/^##\s+(.+)$/gm)||[]).map(x=>x.replace(/^##\s+/,"").replace(/\s*\(.*\)$/,"")).join(" · ")||"—"; }
 function sermon(){
   const s=D.sermon||{};
   readPage("설교 요약", `<h2>${esc(pick(s.title))}</h2><div class="meta">${[s.preacher,fmtDate(D.week)].filter(Boolean).map(esc).join(" · ")}</div><div class="card prose">${bilingual(s)}</div>`);
@@ -770,7 +776,7 @@ window.__toast=toast;
 function route(){
   stopScroll(); stopMetro(); document.querySelectorAll(".zoom,.pop").forEach(x=>x.remove());
   const [, page, arg] = (location.hash||"").split("/");
-  ({ song:()=>song(arg), word, sermon, pledge, mission, column, "column-ai":columnAI }[page] || home)();
+  ({ song:()=>song(arg), word, sermon, pledge, mission, column, "column-ai":columnAI, news }[page] || home)();
   document.title = D.name || "목장";
   paintWake();
 }
