@@ -514,7 +514,8 @@ function bar(title, extra=""){
 function langSeg(){
   return `<div class="seg" role="group" aria-label="언어">${[["ko","한"],["both","BOTH"],["en","EN"]].map(([v,l])=>`<button aria-pressed="${P.lang===v}" data-lang="${v}">${l}</button>`).join("")}</div>`;
 }
-function fsTools(key){ return `<div class="tools"><button class="btn" data-fs="${key}" data-d="-1" aria-label="글자 작게">가−</button><button class="btn" data-fs="${key}" data-d="1" aria-label="글자 크게">가+</button></div>`; }
+function fsLabel(){ return P.lang==="en"?"A":"가"; }
+function fsTools(key){ const g=fsLabel(); return `<div class="tools"><button class="btn" data-fs="${key}" data-d="-1" aria-label="글자 작게 · Smaller text">${g}−</button><button class="btn" data-fs="${key}" data-d="1" aria-label="글자 크게 · Larger text">${g}+</button></div>`; }
 
 function fmtDate(s){ if(!s) return ""; const d=new Date(s+"T00:00:00"); return d.toLocaleDateString("ko-KR",{year:"numeric",month:"long",day:"numeric",weekday:"short"}); }
 function monthLabel(m){ if(!m) return ""; const [y,mo]=m.split("-"); return `${y}년 ${+mo}월`; }
@@ -715,7 +716,7 @@ function song(i){
   </div>
   <div class="dock"><div class="dock-in">
     <div class="grp"><button data-tr="-1" aria-label="반음 내리기">♭</button><span class="v">${n>0?"+"+n:n}</span><button data-tr="1" aria-label="반음 올리기">♯</button></div>
-    <div class="grp"><button data-sfs="-1" aria-label="글자 작게">가−</button><button data-sfs="1" aria-label="글자 크게">가+</button></div>
+    <div class="grp"><button data-sfs="-1" aria-label="글자 작게 · Smaller text">${fsLabel()}−</button><button data-sfs="1" aria-label="글자 크게 · Larger text">${fsLabel()}+</button></div>
     <div class="grp"><button data-toggle="chords" aria-pressed="${P.chords}">코드</button><button data-toggle="cols" aria-pressed="${P.cols}">2단</button>${useOrder?`<button data-toggle="compact" aria-pressed="${!P.compact}">펼치기</button>`:""}</div>
     <div class="grp"><button data-scroll aria-pressed="${scrolling}" aria-label="자동 스크롤">${scrolling?"❚❚":"▶"}</button><button data-spd="-1">−</button><span class="v">${P.speed}</span><button data-spd="1">+</button></div>
     ${bpmOf(s)?`<div class="grp"><button data-metro aria-pressed="${!!metro}" aria-label="박자 표시 ${bpmOf(s)} BPM"><span class="beat"></span>♩ ${bpmOf(s)}</button><button data-click aria-pressed="${P.click}" aria-label="박자 소리">${P.click?"🔊":"🔈"}</button></div>`:""}
