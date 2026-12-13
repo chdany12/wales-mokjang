@@ -131,15 +131,6 @@ When you look back over this past year, what stays in your memory? If, as the AI
   //   - [Verse 1] [Chorus] 같은 줄은 섹션 제목
   // order: (선택) 진행 순서. 있으면 반복되는 섹션은 한 번만 보여주고 순서를 위에 칩으로 표시
   //   약어: I=Intro V1=Verse 1 PC=Pre-Chorus C=Chorus B=Bridge T=Tag O=Outro Inst=Instrumental
-  // 찬양 가사 뜻 (찬양 문서에 "뜻:" 이 있으면 그게 먼저예요). 부분 이름 아래에 한 줄씩, 가사 줄과 같은 순서로.
-  songMeaning: {
-    "Nothing Else": `[Chorus]
-당신에게 사로잡혔습니다
-당신의 발치에 머물고 싶어요
-이 거룩한 순간에 사로잡혔습니다
-떠나고 싶지 않아요`,
-  },
-
   songs: [
     {
       title: "Nothing Else",

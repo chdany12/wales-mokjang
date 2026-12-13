@@ -122,18 +122,6 @@ a{color:var(--acc)}
 .stw-err{color:#b3261e;font-size:14px;margin:0;min-height:1.2em}
 .stw-links{display:grid;gap:8px}.stw-a{display:flex;align-items:center;gap:6px;padding:14px 14px;border:1.5px solid var(--ink);border-radius:8px;color:inherit;text-decoration:none;font:400 17px/1.3 var(--ko-sans)}
 .stw-a span{margin-left:auto;font-size:20px}.stw-note{color:var(--sub);font-size:13px;line-height:1.5;margin:12px 0 0}
-.mean-tab{position:fixed;right:0;top:46%;z-index:25;writing-mode:vertical-rl;padding:14px 7px;border:0;border-radius:10px 0 0 10px;background:var(--c1);color:var(--paper);font:700 14px/1 var(--ko-sans);letter-spacing:.12em;box-shadow:-2px 2px 10px rgba(0,0,0,.18);cursor:pointer}
-.mean-tab span{font-size:11px;opacity:.75;margin-top:6px}
-.mean{position:fixed;inset:0;z-index:58;pointer-events:none}
-.mean::before{content:"";position:absolute;inset:0;background:rgba(20,10,8,.45);opacity:0;transition:opacity .25s}
-.mean.open{pointer-events:auto}.mean.open::before{opacity:1}
-.mean-in{position:absolute;top:0;right:0;bottom:0;width:min(94vw,620px);background:var(--paper,#fbf8f0);color:var(--ink);overflow:auto;transform:translateX(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);padding:18px 14px calc(28px + env(safe-area-inset-bottom));box-shadow:-8px 0 24px rgba(0,0,0,.2)}
-.mean.open .mean-in{transform:none}
-.mean h3{font:700 19px/1.3 var(--ko-sans);margin:2px 44px 2px 2px}
-.mean .hint{font-size:12px;opacity:.6;margin:0 2px 14px}
-.mean .msec{font:700 11px/1 var(--ko-sans);letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:18px 2px 6px}
-.mean .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px 2px;border-top:1px solid rgba(0,0,0,.07);font-size:14.5px;line-height:1.45}
-.mean .row .o{opacity:.62;font-size:13.5px}.mean .row .t{font-weight:600}
 .pop-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:1.5px solid currentColor;background:none;color:inherit;font-size:15px;cursor:pointer}
 .prose h3{font:700 .62em/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--sub);margin:1.4em 0 .5em}
 .prose h3:first-child{margin-top:0}
@@ -300,8 +288,6 @@ function parseSongDoc(text){   // 곡: / 아티스트: / 키: / BPM: / 순서: l
     if(m && (m[1]==="곡"||m[1]==="제목")){ s={title:m[2].trim(),artist:"",key:"",bpm:"",ref:"",order:"",chart:""}; songs.push(s); inChart=false; continue; }
     if(!s) continue;
     if(!inChart && m){ s[meta[m[1].toLowerCase()]||meta[m[1]]]=m[2].trim(); continue; }
-    if(/^\s*(가사\s*)?뜻\s*[:：]\s*$/.test(l)){ s.meaning=""; continue; }
-    if(s.meaning!=null){ s.meaning+=l+"\n"; continue; }
     if(!inChart && /^\s*-{3,}\s*$/.test(l)){ inChart=true; continue; }
     if(inChart || l.trim()){ inChart=true; s.chart+=l+"\n"; }
   }
@@ -405,7 +391,7 @@ function stewardLinks(){ const ids=BASE.sheets||{}, url=id=>`https://docs.google
 function openNote(k){ const n=NOTES[k]; if(!n) return; document.querySelector(".pop")?.remove();
   const o=document.createElement("div"); o.className="pop"; o.innerHTML=`<div class="pop-card" role="dialog" aria-modal="true" aria-label="${esc(n.title)}"><button class="pop-x" aria-label="닫기">✕</button><h3>${esc(n.title)}</h3><div class="prose">${blocks(n.body).map(mdBlock).join("")}</div></div>`;
   o.addEventListener("click",e=>{ if(e.target===o||e.target.closest(".pop-x")) o.remove(); }); document.body.appendChild(o); o.querySelector(".pop-x").focus(); }
-document.addEventListener("keydown",e=>{ if(e.key==="Escape") document.querySelector(".pop,.zoom,.mean")?.remove(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") document.querySelector(".pop,.zoom")?.remove(); });
 function blocks(text){ return String(text||"").trim().split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean); }
 function mdBlock(b){
   const lines=b.split("\n");
@@ -693,32 +679,6 @@ function mission(){
 /* song view */
 let songIdx=0, transpose={}, scrollRAF=null, scrolling=false;
 function T(ko,en){ return P.lang==="en"?en:ko; }
-function meaningOf(s){   // the 찬양 Doc's "뜻:" block, else content.js songMeaning
-  if(s?.meaning && s.meaning.trim()) return s.meaning; const all=D.songMeaning||{}; const k=Object.keys(all).find(t=>norm(t)===norm(s?.title||"")); return k&&typeof all[k]==="string"?all[k]:""; }
-function parseMeaning(text){ const out=[]; let cur=null;
-  for(const raw of String(text).split("\n")){ const t=raw.trim(); if(!t) continue;
-    const h=t.match(/^\[(.+)\]$/)||(SECTION_RE.test(t)&&!/[가-힣]/.test(t)?[t,t.replace(/:$/,"")]:null);
-    if(h){ cur={name:h[1].trim(),lines:[]}; out.push(cur); continue; }
-    if(!cur){ cur={name:"",lines:[]}; out.push(cur); } cur.lines.push(t); }
-  return out; }
-function openMeaning(){
-  const s=(D.songs||[])[songIdx]; const mt=meaningOf(s); if(!mt) return; const secs=parseChart(s.chart);
-  const seen=new Set(), parts=secs.map(sc=>({name:sc.name, lines:sc.lines.filter(l=>!l.startsWith("\u0000")).map(l=>l.replace(/\[[^\]]+\]/g,m=>isChordish(m.slice(1,-1))?"":m).replace(/\s{2,}/g," ").trim()).filter(Boolean)}))
-    .filter(x=>{ const k=x.lines.join("\n"); if(!k||seen.has(k)) return false; seen.add(k); return true; });
-  const M=parseMeaning(mt), named=M.some(x=>x.name);
-  const find=nm=>{ const n=norm(nm||""); return M.find(x=>norm(x.name)===n) || M.find(x=>x.name && (n.startsWith(norm(x.name))||norm(x.name).startsWith(n))); };
-  let flat=named?[]:M.flatMap(x=>x.lines);
-  const rows=parts.map(p=>{ const m=named?(find(p.name)?.lines||[]):flat.splice(0,p.lines.length);
-    return `${p.name?`<div class="msec">${esc(p.name)}</div>`:""}${p.lines.map((l,i)=>`<div class="row"><div class="o">${esc(l)}</div><div class="t">${esc(m[i]||"")}</div></div>`).join("")}`; }).join("");
-  const o=document.createElement("div"); o.className="mean";
-  o.innerHTML=`<div class="mean-in" role="dialog" aria-label="가사 뜻"><button class="pop-x" aria-label="닫기">✕</button>
-    <h3>${esc(s.title)} · 가사 뜻</h3><p class="hint">뜻을 알고 부르도록 옮긴 거예요. 부를 때는 원래 가사로 불러요.</p>${rows}</div>`;
-  const close=()=>{ o.classList.remove("open"); setTimeout(()=>o.remove(),300); };
-  o.addEventListener("click",e=>{ if(e.target.closest(".pop-x")||e.target===o) close(); });
-  let x0=null; o.addEventListener("touchstart",e=>{ x0=e.touches[0].clientX; },{passive:true});
-  o.addEventListener("touchend",e=>{ if(x0!=null && e.changedTouches[0].clientX-x0>70) close(); x0=null; });
-  document.body.appendChild(o); requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add("open")));
-}
 function song(i){
   songIdx = Math.min(+i||0, (D.songs?.length||1)-1);
   const s=(D.songs||[])[songIdx]; if(!s){ app.innerHTML=bar(T("찬양","Worship"),langSeg())+`<div class="wrap">${T("이번주 찬양이 아직 없어요.","No songs for this week yet.")}</div>`; return; }
@@ -755,7 +715,6 @@ function song(i){
     ${chips}
     <div class="sheet ${P.cols?"cols":""} ${P.chords?"":"nochords"}" style="--fs:${P.sfs}px">${sheet}</div>
   </div>
-  ${meaningOf(s)?`<button class="mean-tab" data-meaning aria-label="가사 뜻">가사 뜻<span>◀</span></button>`:""}
   <div class="dock"><div class="dock-in">
     <div class="grp"><button data-tr="-1" aria-label="반음 내리기">♭</button><span class="v">${n>0?"+"+n:n}</span><button data-tr="1" aria-label="반음 올리기">♯</button></div>
     <div class="grp"><button data-sfs="-1" aria-label="글자 작게 · Smaller text">${fsLabel()}−</button><button data-sfs="1" aria-label="글자 크게 · Larger text">${fsLabel()}+</button></div>
@@ -807,7 +766,6 @@ app.addEventListener("click", e=>{
   else if(d.scroll!=null){ scrolling?stopScroll():startScroll(); }
   else if(d.term){ openNote(d.term); }
   else if(d.steward!=null){ openSteward(); }
-  else if(d.meaning!=null){ openMeaning(); }
   else if(d.metro!=null){ metro?stopMetro():startMetro(); }
   else if(d.click!=null){ P.click=!P.click; save(); t.setAttribute("aria-pressed",P.click); t.textContent=P.click?"🔊":"🔈"; if(metro) startMetro(); }
   else if(d.spd){ P.speed=Math.max(1,Math.min(10,P.speed+ +d.spd)); save(); const v=t.parentElement.querySelector(".v"); v&&(v.textContent=P.speed); }
@@ -818,7 +776,7 @@ window.__wake=()=>setWake(!wakeLock);
 window.__toast=toast;
 
 function route(){
-  stopScroll(); stopMetro(); document.querySelectorAll(".zoom,.pop,.mean").forEach(x=>x.remove());
+  stopScroll(); stopMetro(); document.querySelectorAll(".zoom,.pop").forEach(x=>x.remove());
   const [, page, arg] = (location.hash||"").split("/");
   ({ song:()=>song(arg), word, sermon, pledge, mission, column, "column-ai":columnAI, news }[page] || home)();
   document.title = D.name || "목장";
