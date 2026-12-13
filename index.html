@@ -678,14 +678,22 @@ function mission(){
 
 /* song view */
 let songIdx=0, transpose={}, scrollRAF=null, scrolling=false;
+function T(ko,en){ return P.lang==="en"?en:ko; }
+function lyricText(secs){   // lyrics only, chords removed: for the "meaning" button
+  return secs.map(sc=>{ const ls=sc.lines.filter(l=>!l.startsWith("\u0000")).map(l=>l.replace(/\[[^\]]+\]/g,m=>isChordish(m.slice(1,-1))?"":m).replace(/\s{2,}/g," ").trim());
+    const body=ls.join("\n").replace(/\n{3,}/g,"\n\n").trim(); return body?(sc.name?sc.name+"\n":"")+body:""; }).filter(Boolean).join("\n\n"); }
+function meaningLink(secs){ const t=lyricText(secs); if(!t) return "";
+  const hangul=(t.match(/[가-힣]/g)||[]).length, latin=(t.match(/[A-Za-z]/g)||[]).length, tl=hangul>latin/2?"en":"ko";
+  const url=`https://translate.google.com/?sl=auto&tl=${tl}&op=translate&text=${encodeURIComponent(t.slice(0,4500))}`;
+  return ` · <a class="meaning" href="${esc(url)}" target="_blank" rel="noopener">${T("가사 뜻 보기","Lyrics meaning")} ↗</a>`; }
 function song(i){
   songIdx = Math.min(+i||0, (D.songs?.length||1)-1);
-  const s=(D.songs||[])[songIdx]; if(!s){ app.innerHTML=bar("찬양")+`<div class="wrap">이번주 찬양이 아직 없어요.</div>`; return; }
-  if(!String(s.chart||"").trim()){ app.innerHTML=bar("이번주 찬양")+`<div class="wrap">${(D.songs.length>1)?`<div class="song-tabs">${D.songs.map((x,j)=>`<button aria-pressed="${j===songIdx}" data-song="${j}">${j+1}. ${esc(x.title)}</button>`).join("")}</div>`:""}<div class="song-head"><h2>${esc(s.title)}</h2><span class="by">${esc(s.artist||"")}</span></div>
-    <div class="song-meta">Key ${esc(s.key||"?")}${s.bpm?` · ${s.bpm} BPM`:""}${s.ref?` · <a href="${esc(s.ref)}" target="_blank" rel="noopener">원본</a>`:""}</div>
-    ${s.photos?.length?photoHTML(s):`<div class="card empty">가사와 코드가 아직 안 올라왔어요.</div>`}</div>`; return; }
-  if(s.photos?.length && showPhoto[songIdx]){ app.innerHTML=bar("이번주 찬양")+`<div class="wrap">${(D.songs.length>1)?`<div class="song-tabs">${D.songs.map((x,j)=>`<button aria-pressed="${j===songIdx}" data-song="${j}">${j+1}. ${esc(x.title)}</button>`).join("")}</div>`:""}<div class="song-head"><h2>${esc(s.title)}</h2><span class="by">${esc(s.artist||"")}</span></div>
-    <div class="song-meta">Key ${esc(s.key||"?")}${s.bpm?` · ${s.bpm} BPM`:""} · <button class="view-sw" data-view="chart">코드 보기</button></div>${photoHTML(s)}</div>`; return; }
+  const s=(D.songs||[])[songIdx]; if(!s){ app.innerHTML=bar(T("찬양","Worship"),langSeg())+`<div class="wrap">${T("이번주 찬양이 아직 없어요.","No songs for this week yet.")}</div>`; return; }
+  if(!String(s.chart||"").trim()){ app.innerHTML=bar(T("이번주 찬양","Worship"),langSeg())+`<div class="wrap">${(D.songs.length>1)?`<div class="song-tabs">${D.songs.map((x,j)=>`<button aria-pressed="${j===songIdx}" data-song="${j}">${j+1}. ${esc(x.title)}</button>`).join("")}</div>`:""}<div class="song-head"><h2>${esc(s.title)}</h2><span class="by">${esc(s.artist||"")}</span></div>
+    <div class="song-meta">Key ${esc(s.key||"?")}${s.bpm?` · ${s.bpm} BPM`:""}${s.ref?` · <a href="${esc(s.ref)}" target="_blank" rel="noopener">${T("원본","Source")}</a>`:""}</div>
+    ${s.photos?.length?photoHTML(s):`<div class="card empty">${T("가사와 코드가 아직 안 올라왔어요.","Lyrics and chords not added yet.")}</div>`}</div>`; return; }
+  if(s.photos?.length && showPhoto[songIdx]){ app.innerHTML=bar(T("이번주 찬양","Worship"),langSeg())+`<div class="wrap">${(D.songs.length>1)?`<div class="song-tabs">${D.songs.map((x,j)=>`<button aria-pressed="${j===songIdx}" data-song="${j}">${j+1}. ${esc(x.title)}</button>`).join("")}</div>`:""}<div class="song-head"><h2>${esc(s.title)}</h2><span class="by">${esc(s.artist||"")}</span></div>
+    <div class="song-meta">Key ${esc(s.key||"?")}${s.bpm?` · ${s.bpm} BPM`:""} · <button class="view-sw" data-view="chart">${T("코드 보기","Chord chart")}</button></div>${photoHTML(s)}</div>`; return; }
   const n=transpose[songIdx]||0;
   const key=transposeKey(s.key,n); const flats=FLAT_KEYS.has(key.replace(/[^A-Gb#m]/g,"")) || /b/.test(key.slice(1,2));
   const secs=parseChart(s.chart);
@@ -701,29 +709,29 @@ function song(i){
 
   const secId = sc => "s-"+secs.indexOf(sc);
   const sheet = seq.map(({sec,label,reps,ghost})=>`<div class="sec${ghost?" ghost":""}" id="${secId(sec)}">
-      ${label?`<div class="sec-h">${esc(label)}${reps>1?`<span class="rep">×${reps}</span>`:""}${ghost?`<span class="rep">반복</span>`:""}</div>`:""}
+      ${label?`<div class="sec-h">${esc(label)}${reps>1?`<span class="rep">×${reps}</span>`:""}${ghost?`<span class="rep">${T("반복","repeat")}</span>`:""}</div>`:""}
       ${sec.lines.map(l=>renderLine(l,n,flats,P.chords)).join("")}</div>`).join("");
 
   const chips = useOrder ? `<div class="order">${order.map(nm=>`<button data-jump="${secId(resolve(nm))}">${esc(shortName(nm))}</button>`).join("")}</div>`
     : (secs.filter(x=>x.name).length>1 ? `<div class="order">${secs.filter(x=>x.name).map(sc=>`<button data-jump="${secId(sc)}">${esc(shortName(sc.name))}</button>`).join("")}</div>` : "");
 
-  app.innerHTML = bar("이번주 찬양") + `<div class="wrap ${P.cols?"wide":""}">
+  app.innerHTML = bar(T("이번주 찬양","Worship"),langSeg()) + `<div class="wrap ${P.cols?"wide":""}">
     ${(D.songs.length>1)?`<div class="song-tabs">${D.songs.map((x,j)=>`<button aria-pressed="${j===songIdx}" data-song="${j}">${j+1}. ${esc(x.title)}</button>`).join("")}</div>`:""}
     <div class="song-head"><h2>${esc(s.title)}</h2><span class="by">${esc(s.artist||"")}</span></div>
-    <div class="song-meta">Key <b style="color:var(--acc)">${esc(key||"?")}</b>${n?` (원래 ${esc(s.key)})`:""}${s.bpm?` · ${s.bpm} BPM`:""}${s.ref?` · <a href="${esc(s.ref)}" target="_blank" rel="noopener">원본</a>`:""}${s.photos?.length?` · <button class="view-sw" data-view="photo">악보 사진</button>`:""}</div>
+    <div class="song-meta">Key <b style="color:var(--acc)">${esc(key||"?")}</b>${n?` (${T("원래","was")} ${esc(s.key)})`:""}${s.bpm?` · ${s.bpm} BPM`:""}${s.ref?` · <a href="${esc(s.ref)}" target="_blank" rel="noopener">${T("원본","Source")}</a>`:""}${s.photos?.length?` · <button class="view-sw" data-view="photo">${T("악보 사진","Sheet photo")}</button>`:""}${meaningLink(secs)}</div>
     ${chips}
     <div class="sheet ${P.cols?"cols":""} ${P.chords?"":"nochords"}" style="--fs:${P.sfs}px">${sheet}</div>
   </div>
   <div class="dock"><div class="dock-in">
     <div class="grp"><button data-tr="-1" aria-label="반음 내리기">♭</button><span class="v">${n>0?"+"+n:n}</span><button data-tr="1" aria-label="반음 올리기">♯</button></div>
     <div class="grp"><button data-sfs="-1" aria-label="글자 작게 · Smaller text">${fsLabel()}−</button><button data-sfs="1" aria-label="글자 크게 · Larger text">${fsLabel()}+</button></div>
-    <div class="grp"><button data-toggle="chords" aria-pressed="${P.chords}">코드</button><button data-toggle="cols" aria-pressed="${P.cols}">2단</button>${useOrder?`<button data-toggle="compact" aria-pressed="${!P.compact}">펼치기</button>`:""}</div>
+    <div class="grp"><button data-toggle="chords" aria-pressed="${P.chords}">${T("코드","Chords")}</button><button data-toggle="cols" aria-pressed="${P.cols}">${T("2단","2 col")}</button>${useOrder?`<button data-toggle="compact" aria-pressed="${!P.compact}">${T("펼치기","Expand")}</button>`:""}</div>
     <div class="grp"><button data-scroll aria-pressed="${scrolling}" aria-label="자동 스크롤">${scrolling?"❚❚":"▶"}</button><button data-spd="-1">−</button><span class="v">${P.speed}</span><button data-spd="1">+</button></div>
     ${bpmOf(s)?`<div class="grp"><button data-metro aria-pressed="${!!metro}" aria-label="박자 표시 ${bpmOf(s)} BPM"><span class="beat"></span>♩ ${bpmOf(s)}</button><button data-click aria-pressed="${P.click}" aria-label="박자 소리">${P.click?"🔊":"🔈"}</button></div>`:""}
   </div></div>`;
 }
 const showPhoto={};
-function photoHTML(s){ return `<div class="photos">${s.photos.map((src,k)=>`<button class="photo" data-zoom="${k}" aria-label="악보 ${k+1} 크게 보기"><img src="${esc(src)}" alt="${esc(s.title)} 악보 ${k+1}"></button>`).join("")}<p class="hint">사진을 누르면 크게 볼 수 있어요.</p></div>`; }
+function photoHTML(s){ return `<div class="photos">${s.photos.map((src,k)=>`<button class="photo" data-zoom="${k}" aria-label="악보 ${k+1} 크게 보기"><img src="${esc(src)}" alt="${esc(s.title)} 악보 ${k+1}"></button>`).join("")}<p class="hint">${T("사진을 누르면 크게 볼 수 있어요.","Tap a photo to enlarge it.")}</p></div>`; }
 function zoomPhoto(src){ const o=document.createElement("div"); o.className="zoom"; o.innerHTML=`<button class="zoom-x" aria-label="닫기">✕</button><div class="zoom-in"><img src="${esc(src)}" alt=""></div>`;
   o.addEventListener("click",e=>{ if(e.target.closest(".zoom-x")||e.target===o) o.remove(); }); document.body.appendChild(o); }
 function shortName(nm){ const m=nm.match(/^(Intro|Verse|Pre-Chorus|Chorus|Bridge|Tag|Outro|Instrumental|Interlude|Ending)\s*(\d*)$/i);
