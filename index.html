@@ -133,8 +133,7 @@ a{color:var(--acc)}
 .mean .hint{font-size:12px;opacity:.6;margin:0 2px 14px}
 .mean .msec{font:700 11px/1 var(--ko-sans);letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:18px 2px 6px}
 .mean .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px 2px;border-top:1px solid rgba(0,0,0,.07);font-size:14.5px;line-height:1.45}
-.mean .row .o{opacity:.62}.mean .row .t{font-weight:600}
-.mean .row.blk{grid-template-columns:1fr 1fr;white-space:pre-line}
+.mean .row .o{opacity:.62;font-size:13.5px}.mean .row .t{font-weight:500}
 .pop-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:1.5px solid currentColor;background:none;color:inherit;font-size:15px;cursor:pointer}
 .prose h3{font:700 .62em/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--sub);margin:1.4em 0 .5em}
 .prose h3:first-child{margin-top:0}
@@ -692,38 +691,22 @@ function mission(){
 /* song view */
 let songIdx=0, transpose={}, scrollRAF=null, scrolling=false;
 function T(ko,en){ return P.lang==="en"?en:ko; }
-function lyricText(secs){   // lyrics only, chords removed: for the "meaning" button
-  return secs.map(sc=>{ const ls=sc.lines.filter(l=>!l.startsWith("\u0000")).map(l=>l.replace(/\[[^\]]+\]/g,m=>isChordish(m.slice(1,-1))?"":m).replace(/\s{2,}/g," ").trim());
-    const body=ls.join("\n").replace(/\n{3,}/g,"\n\n").trim(); return body?(sc.name?sc.name+"\n":"")+body:""; }).filter(Boolean).join("\n\n"); }
-function meanTarget(secs){ const t=lyricText(secs); const h=(t.match(/[가-힣]/g)||[]).length, l=(t.match(/[A-Za-z]/g)||[]).length; return h>l/2?"en":"ko"; }
-async function translateLines(lines, tl){   // Google Translate, line by line; cached on this phone
-  const key="mokjang-mean:"+tl+":"+lines.join("\n"); try{ const c=localStorage.getItem(key); if(c) return JSON.parse(c); }catch(e){}
-  const r=await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl="+tl+"&dt=t&q="+encodeURIComponent(lines.join("\n")));
-  if(!r.ok) throw new Error("translate "+r.status);
-  const j=await r.json(); const out=(j[0]||[]).map(x=>x[0]||"").join("").split("\n").map(x=>x.trim());
-  try{ localStorage.setItem(key, JSON.stringify(out)); }catch(e){}
-  return out; }
-async function openMeaning(){
-  const s=(D.songs||[])[songIdx]; if(!s) return; const secs=parseChart(s.chart); const tl=meanTarget(secs);
+function songNotes(s){   // content.js songMeaning, by song title
+  const all=D.songMeaning||{}; const k=Object.keys(all).find(t=>norm(t)===norm(s?.title||"")); return k?all[k]:null; }
+function noteFor(notes, secName){ const n=norm(secName||""); const k=Object.keys(notes).find(x=>norm(x)===n) || Object.keys(notes).find(x=>n.startsWith(norm(x))); return k?notes[k]:""; }
+function openMeaning(){
+  const s=(D.songs||[])[songIdx]; const notes=songNotes(s); if(!notes) return; const secs=parseChart(s.chart);
   const seen=new Set(), parts=secs.map(sc=>({name:sc.name, lines:sc.lines.filter(l=>!l.startsWith("\u0000")).map(l=>l.replace(/\[[^\]]+\]/g,m=>isChordish(m.slice(1,-1))?"":m).replace(/\s{2,}/g," ").trim()).filter(Boolean)}))
     .filter(x=>{ const k=x.lines.join("\n"); if(!k||seen.has(k)) return false; seen.add(k); return true; });
   const o=document.createElement("div"); o.className="mean";
-  o.innerHTML=`<div class="mean-in" role="dialog" aria-label="${tl==="ko"?"가사 뜻":"Lyrics meaning"}"><button class="pop-x" aria-label="닫기">✕</button>
-    <h3>${esc(s.title)} · ${tl==="ko"?"가사 뜻":"Meaning"}</h3><p class="hint">${tl==="ko"?"구글 번역이라 대략적인 뜻이에요. 부를 때는 원래 가사로 불러요.":"Machine translation, for the rough meaning only. Sing the original words."}</p>
-    <div class="mean-body"><p class="hint">${tl==="ko"?"번역하는 중…":"Translating…"}</p></div></div>`;
+  o.innerHTML=`<div class="mean-in" role="dialog" aria-label="가사 뜻"><button class="pop-x" aria-label="닫기">✕</button>
+    <h3>${esc(s.title)} · 가사 뜻</h3><p class="hint">한 줄씩 옮긴 번역이 아니라, 부분마다 무슨 뜻인지 풀어 쓴 거예요. 부를 때는 원래 가사로 불러요.</p>
+    ${parts.map(p=>{ const t=noteFor(notes,p.name); return `${p.name?`<div class="msec">${esc(p.name)}</div>`:""}<div class="row"><div class="o">${p.lines.map(esc).join("<br>")}</div><div class="t">${t?esc(t):"—"}</div></div>`; }).join("")}</div>`;
   const close=()=>{ o.classList.remove("open"); setTimeout(()=>o.remove(),300); };
   o.addEventListener("click",e=>{ if(e.target.closest(".pop-x")||e.target===o) close(); });
   let x0=null; o.addEventListener("touchstart",e=>{ x0=e.touches[0].clientX; },{passive:true});
   o.addEventListener("touchend",e=>{ if(x0!=null && e.changedTouches[0].clientX-x0>70) close(); x0=null; });
   document.body.appendChild(o); requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add("open")));
-  const body=o.querySelector(".mean-body");
-  try{
-    const all=parts.flatMap(p=>p.lines); const tr=await translateLines(all, tl); const fit=tr.length===all.length; let k=0;
-    body.innerHTML=parts.map(p=>{ const rows= fit ? p.lines.map(l=>`<div class="row"><div class="o">${esc(l)}</div><div class="t">${esc(tr[k++]||"")}</div></div>`).join("")
-        : `<div class="row blk"><div class="o">${esc(p.lines.join("\n"))}</div><div class="t"></div></div>`;
-      return `${p.name?`<div class="msec">${esc(p.name)}</div>`:""}${rows}`; }).join("");
-    if(!fit) body.querySelectorAll(".row.blk .t").forEach((t,i)=>{ t.textContent=""; }), body.insertAdjacentHTML("afterbegin",`<pre class="hint" style="white-space:pre-wrap;font:inherit;opacity:1">${esc(tr.join("\n"))}</pre>`);
-  }catch(e){ body.innerHTML=`<p class="hint">${tl==="ko"?"지금은 번역을 불러올 수 없어요. 인터넷 연결을 확인해 주세요.":"Couldn't load the translation. Check your connection."}</p>`; }
 }
 function song(i){
   songIdx = Math.min(+i||0, (D.songs?.length||1)-1);
@@ -761,7 +744,7 @@ function song(i){
     ${chips}
     <div class="sheet ${P.cols?"cols":""} ${P.chords?"":"nochords"}" style="--fs:${P.sfs}px">${sheet}</div>
   </div>
-  ${lyricText(secs)?`<button class="mean-tab" data-meaning aria-label="${T("가사 뜻","Lyrics meaning")}">${meanTarget(secs)==="ko"?"가사 뜻":"Meaning"}<span>◀</span></button>`:""}
+  ${songNotes(s)?`<button class="mean-tab" data-meaning aria-label="가사 뜻">가사 뜻<span>◀</span></button>`:""}
   <div class="dock"><div class="dock-in">
     <div class="grp"><button data-tr="-1" aria-label="반음 내리기">♭</button><span class="v">${n>0?"+"+n:n}</span><button data-tr="1" aria-label="반음 올리기">♯</button></div>
     <div class="grp"><button data-sfs="-1" aria-label="글자 작게 · Smaller text">${fsLabel()}−</button><button data-sfs="1" aria-label="글자 크게 · Larger text">${fsLabel()}+</button></div>
