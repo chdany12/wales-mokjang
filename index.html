@@ -58,16 +58,34 @@ a{color:var(--acc)}
 .whales{position:absolute;inset:0;pointer-events:none}
 .wh{position:absolute;left:0;animation:swim linear infinite}
 .wh svg{display:block;width:100%;height:auto;animation:bob 7s ease-in-out infinite}
-.wh svg path,.wh svg circle.e{fill:color-mix(in srgb,var(--paper) 16%,var(--c1))}
-.wh.b svg path{fill:color-mix(in srgb,var(--c2) 38%,var(--c1))}
-.wh svg .s{fill:none;stroke:color-mix(in srgb,var(--paper) 16%,var(--c1));stroke-width:2.6;stroke-linecap:round}
-.wh.b svg .g{fill:none}
-.wh.b svg .s{fill:none;stroke:color-mix(in srgb,var(--c2) 38%,var(--c1))}
-.wh svg .g{fill:none;stroke:var(--c1);stroke-width:1.6;stroke-linecap:round;opacity:.55}
-.wh svg circle.e{fill:var(--c1)}
+.wh{--w:color-mix(in srgb,var(--paper) 24%,var(--c1));--wl:color-mix(in srgb,var(--paper) 38%,var(--c1))}
+.wh.b{--w:color-mix(in srgb,var(--c2) 38%,var(--c1));--wl:color-mix(in srgb,var(--c2) 54%,var(--c1))}
+.wh svg{overflow:visible}
+.wh svg path,.wh svg circle,.wh svg ellipse{fill:var(--w)}
+.wh svg .belly{fill:var(--wl)}.wh svg .far{opacity:.6}
+.wh svg .g,.wh svg .m,.wh svg .finl,.wh svg .eb,.wh svg .twist{fill:none;stroke:var(--c1);stroke-width:1.6;stroke-linecap:round}
+.wh svg .g{opacity:.6}.wh svg .e{fill:var(--c1)}
+.wh svg .fin{stroke:var(--c1);stroke-width:1.8;stroke-linejoin:round}
+/* visitors: an orca, dolphins or a narwhal pass by now and then, or when WALES is tapped */
+.wh.orca{--w:var(--dk);--wl:color-mix(in srgb,var(--paper) 78%,var(--c1))}.wh.orca svg .w{fill:var(--wl)}.wh.orca svg .sd{opacity:.4}
+.wh.narwhal{--w:color-mix(in srgb,var(--paper) 46%,var(--c1));--wl:color-mix(in srgb,var(--paper) 66%,var(--c1))}.wh.narwhal svg .tusk{fill:var(--wl)}.wh.narwhal svg .sp circle{fill:var(--c1);opacity:.6}
+.wh.dolphin{--w:color-mix(in srgb,var(--c2) 62%,var(--c1));--wl:color-mix(in srgb,var(--c2) 80%,var(--paper))}
+.wh.dolphin svg{animation:leap 2.6s ease-in-out infinite}
+.wh.guest{animation:pass 34s linear 9s infinite both}
+.wh.pod{animation:swim 9s linear both}
+.cv-name button{font:inherit;color:inherit;letter-spacing:inherit;padding:0}
+@keyframes pass{0%{transform:translateX(calc(100vw + 40px))}55%,100%{transform:translateX(-130%)}}
+@keyframes leap{0%,100%{transform:translateY(14px) rotate(-14deg)}50%{transform:translateY(-20px) rotate(12deg)}}
 @keyframes swim{from{transform:translateX(calc(100vw + 40px))}to{transform:translateX(-110%)}}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(-2.5deg)}}
-@media (prefers-reduced-motion:reduce){.wh,.wh svg{animation:none}.wh{transform:translateX(var(--rx,10vw))}}
+@media (prefers-reduced-motion:reduce){.wh,.wh.guest,.wh.pod,.wh svg,.wh.dolphin svg{animation:none}.wh{transform:translateX(var(--rx,10vw))}.wh.guest{transform:translateX(62vw)}}
+/* this week's picture (sermon.art): the mustard tree by the sheep, and seed to tree on the sermon page */
+.cv-paper.tall{height:196px}.cv-paper.tall .pic{height:142px}
+.mt .leaf{fill:var(--c1)}.mt .leaf2{fill:color-mix(in srgb,var(--c2) 26%,var(--c1))}.mt .wood{fill:none;stroke:color-mix(in srgb,var(--c2) 45%,var(--dk));stroke-linecap:round}.mt .fl{fill:var(--c2)}.mt .bird{fill:var(--dk)}.mt .birdp{fill:var(--paper)}
+.mt.grow{animation:grow 3.2s cubic-bezier(.3,.9,.3,1) .5s both;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes grow{from{transform:scale(.02)}to{transform:scale(1)}}
+.growth{display:block;width:100%;max-width:560px;height:auto;margin:2px auto 14px}
+@media (prefers-reduced-motion:reduce){.mt.grow{animation:none}}
 .cv-k1{font:700 10px/1.2 var(--sans);letter-spacing:.08em}
 .cv-k2{font:700 14px/1.3 var(--ko-sans);letter-spacing:.08em;margin-top:6px}
 .cv-name{font:400 clamp(64px,24vw,150px)/.98 var(--serif);color:var(--paper);margin:16px 0 4px}
@@ -524,6 +542,51 @@ function fmtDate(s){ if(!s) return ""; const d=new Date(s+"T00:00:00"); return d
 function monthLabel(m){ if(!m) return ""; const [y,mo]=m.split("-"); return `${y}년 ${+mo}월`; }
 function missionIsCurrent(){ const m=D.mission?.month; if(!m) return false; const now=new Date(); return m===`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}`; }
 
+/* sea animals, all facing left: they swim right to left */
+const SEA={
+humpback:`<svg aria-hidden="true" viewBox="0 0 330 160"><path class="far" d="M112 92 C124 104 146 116 170 120 C160 108 146 96 134 88 Z"/>
+<path d="M7 66 C10 60 20 56 30 54 q3 -4 7 -1.5 q4 -4 8 -1.2 q4 -4 8 -1 q4 -3.5 8 -.8 C72 47 82 45 92 42 q5 -4 10 0 C134 34 168 38 198 52 C204 49 211 46 219 48 C216 53 218 59 225 62 C244 69 262 70 278 62 C286 50 300 32 322 20 C325 36 318 52 304 63 C314 70 323 82 324 98 C306 96 290 87 280 77 C256 86 222 94 190 100 C146 112 92 112 56 100 C32 92 14 82 8 73 C5 70 5 68 7 66 Z"/>
+<path class="belly" d="M8 72 C32 76 58 76 80 84 C108 94 150 100 190 100 C146 112 92 112 56 100 C32 92 14 82 8 72 Z"/>
+<path class="g" d="M20 78 C52 82 84 96 150 104 M28 83 C56 88 84 101 132 107 M38 89 C60 94 84 104 114 109 M50 95 C64 99 80 105 96 108"/>
+<path class="m" d="M7 69 C30 73 54 72 74 79"/>
+<path class="fin" d="M96 86 C98 94 100 99 104 104 q1 5 5 7 q1 5 6 7 q2 5 7 6 q2 5 8 6 q3 5 9 5 q4 5 10 5 q6 6 14 7 C164 150 166 146 162 142 C152 124 142 104 128 88 C118 80 102 78 96 86"/>
+<path class="finl" d="M108 92 C118 112 136 130 156 143"/>
+<circle class="e" cx="80" cy="74" r="2.6"/><path class="eb" d="M74 70 q6 -4 12 0"/></svg>`,
+orca:`<svg aria-hidden="true" viewBox="0 0 260 130"><path d="M8 70 C10 56 36 46 66 42 C82 40 96 39 106 39 C108 24 114 10 126 2 C126 18 132 34 146 44 C172 50 196 60 216 62 C226 54 238 46 254 44 C250 54 244 62 236 67 C244 72 250 80 252 90 C238 88 226 80 216 73 C186 84 150 94 106 95 C62 97 22 90 8 70 Z"/>
+<path class="w" d="M10 74 C32 80 54 80 74 84 C100 90 128 88 152 82 C166 78 176 72 188 72 C180 80 166 86 150 88 C118 96 64 98 34 88 C22 85 14 80 10 74 Z"/><ellipse class="w" cx="52" cy="59" rx="13" ry="5.5" transform="rotate(-10 52 59)"/><path class="w sd" d="M112 48 C124 46 140 50 150 58 C138 58 122 58 112 48 Z"/>
+<path class="fin" d="M76 80 C76 96 84 112 102 118 C110 110 108 94 98 82"/></svg>`,
+dolphin:`<svg aria-hidden="true" viewBox="0 0 220 120"><path d="M4 80 C10 76 20 73 30 71 C36 54 58 42 84 38 C92 36 98 36 104 36 C108 26 116 18 128 15 C125 24 127 33 134 41 C158 49 176 62 186 78 C196 76 208 78 216 86 C206 88 200 90 195 94 C194 102 190 110 182 115 C178 106 177 98 178 90 C160 76 136 72 112 76 C86 82 56 88 34 82 C22 83 10 84 4 80 Z"/>
+<path class="belly" d="M6 81 C22 80 36 78 50 77 C76 76 96 72 120 71 C92 82 58 88 34 82 C22 83 12 84 6 81 Z"/><path class="fin" d="M74 76 C76 90 84 100 98 104 C100 94 98 82 92 74"/><circle class="e" cx="44" cy="68" r="2.2"/><path class="m" d="M5 80 C18 79 28 78 37 75"/></svg>`,
+narwhal:`<svg aria-hidden="true" viewBox="0 0 300 120"><path class="tusk" d="M2 40 L78 62 L76 68 Z"/><path class="twist" d="M18 43 l2 4 M28 46 l2 5 M38 49 l2 5 M48 52 l2 6 M58 55 l2 6 M68 58 l1 7"/>
+<path d="M70 68 C70 52 88 42 112 40 C150 36 190 44 222 58 C232 62 242 62 250 58 C258 48 270 40 288 38 C284 48 280 56 272 62 C280 68 286 78 286 88 C272 86 260 78 252 70 C224 82 186 94 146 94 C104 96 72 88 70 68 Z"/>
+<path class="belly" d="M74 78 C104 84 160 84 206 80 C186 90 166 94 146 94 C108 96 82 90 74 78 Z"/><path class="fin" d="M120 84 C120 96 126 106 140 110 C146 102 144 92 138 84"/>
+<g class="sp"><circle cx="120" cy="52" r="3"/><circle cx="134" cy="47" r="2.2"/><circle cx="146" cy="55" r="3.4"/><circle cx="160" cy="49" r="2.6"/><circle cx="172" cy="58" r="3"/><circle cx="186" cy="54" r="2.2"/><circle cx="198" cy="62" r="2.8"/><circle cx="212" cy="62" r="2"/><circle cx="154" cy="65" r="2"/><circle cx="130" cy="62" r="2"/></g><circle class="e" cx="90" cy="64" r="2.3"/></svg>`};
+const GUESTS=["orca","dolphin","narwhal"]; let guestN=Math.floor(Math.random()*3);
+const GW={orca:30,dolphin:20,narwhal:32};
+function guestHTML(){ const g=GUESTS[guestN%3]; return `<div class="wh guest ${g}" style="top:34%;width:${GW[g]}%">${SEA[g]}</div>`; }
+function callPod(){ const box=$(".whales"); if(!box||box.querySelectorAll(".pod").length>5) return; const g=GUESTS[++guestN%3];   // each tap: the next kind
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){ box.querySelector(".guest").outerHTML=guestHTML(); return; }
+  (g==="narwhal"?[[30,0]]:g==="orca"?[[12,0],[52,1.1]]:[[16,0],[40,.5],[58,1]]).forEach(([top,d])=>{ const e=document.createElement("div"); e.className="wh pod "+g; e.style.cssText=`top:${top}%;width:${GW[g]}%;animation-delay:${d}s`; e.innerHTML=SEA[g]; box.appendChild(e); }); }
+app.addEventListener("click",e=>{ if(e.target.closest("[data-pod]")) callPod(); });
+app.addEventListener("animationiteration",e=>{ if(e.animationName==="pass"){ guestN++; e.target.outerHTML=guestHTML().replace('style="','style="animation-delay:0s;'); } });
+app.addEventListener("animationend",e=>{ if(e.target.classList?.contains("pod")) e.target.remove(); if(e.animationName==="grow") treeGrown=true; });
+
+/* this week's picture: sermon.art in content.js, only for the week it was set for */
+let treeGrown=false;
+function weekArt(){ return D.week===BASE.week ? (BASE.sermon?.art||"") : ""; }
+function mustardTree(x,y,k){ return `<g transform="translate(${x} ${y}) scale(${k})">
+  <path class="wood" stroke-width="8" d="M0 0 C-2 -16 2 -30 0 -46"/><path class="wood" stroke-width="4" d="M0 -26 C-8 -38 -18 -44 -26 -54 M0 -32 C8 -44 18 -50 24 -62"/>
+  <g class="leaf"><circle cx="0" cy="-84" r="30"/><circle cx="-28" cy="-68" r="23"/><circle cx="26" cy="-70" r="21"/><circle cx="-15" cy="-100" r="21"/><circle cx="15" cy="-102" r="20"/><circle cx="0" cy="-58" r="20"/></g>
+  <g class="leaf2"><circle cx="-19" cy="-80" r="13"/><circle cx="13" cy="-96" r="14"/><circle cx="21" cy="-68" r="10"/><circle cx="-12" cy="-106" r="8"/></g>
+  <g class="fl">${[[-40,-70],[-30,-84],[-24,-60],[-10,-72],[-16,-96],[-25,-108],[-2,-112],[0,-90],[12,-80],[10,-60],[24,-88],[34,-74],[22,-112],[32,-102],[-34,-96],[-8,-50],[38,-62]].map(([a,b],i)=>`<circle cx="${a}" cy="${b}" r="${i%3?2.2:3}"/>`).join("")}</g>
+  <path class="birdp" d="M-14 -62 q4 -7 11 -4 l4 -1 l-3 3 q-2 6 -8 5 l-6 2 Z"/><path class="birdp" d="M30 -82 q-4 -7 -11 -4 l-4 -1 l3 3 q2 6 8 5 l6 2 Z"/></g>`; }
+function growthArt(){ return `<svg class="growth mt" viewBox="0 0 400 168" role="img" aria-label="${esc(T("겨자씨가 자라 새들이 깃드는 나무가 되는 그림","A mustard seed growing into a tree where birds rest"))}">
+  <path d="M0 136 C80 128 160 138 240 131 C310 126 360 133 400 130 L400 168 L0 168 Z" style="fill:var(--c2-soft)"/>
+  <circle cx="34" cy="148" r="3" style="fill:var(--dk)"/>
+  <circle cx="100" cy="148" r="3" style="fill:var(--dk)"/><path class="wood" stroke-width="2" d="M100 147 C99 138 101 130 100 121"/><path class="leaf" d="M100 122 C92 121 87 115 86 109 C94 109 100 114 100 122 Z M100 122 C108 121 113 115 114 109 C106 109 100 114 100 122 Z"/>
+  <path class="wood" stroke-width="3.4" d="M186 136 C184 116 188 100 186 78"/><path class="leaf" d="M186 118 C172 118 162 110 158 98 C172 98 184 106 186 118 Z M186 108 C200 108 210 100 214 88 C200 88 188 96 186 108 Z M186 96 C175 95 168 88 165 78 C177 78 185 86 186 96 Z M186 88 C195 87 202 81 204 72 C194 72 187 79 186 88 Z"/><g class="fl"><circle cx="186" cy="74" r="4"/><circle cx="179" cy="70" r="3"/><circle cx="192" cy="68" r="3"/><circle cx="186" cy="64" r="3.2"/></g>
+  ${mustardTree(316,137,1.02)}
+  <path class="bird" d="M236 40 q6 -8 12 0 q6 -8 12 0 q-6 -3 -12 4 q-6 -7 -12 -4 Z"/><path class="bird" d="M214 24 q5 -6 9 0 q5 -6 9 0 q-5 -2 -9 3 q-4 -5 -9 -3 Z"/></svg>`; }
 function home(){
   const songs=(D.songs||[]).map(s=>s.title).join(" · ");
   const cur=missionIsCurrent();
@@ -544,27 +607,30 @@ function home(){
   ];
   const items=rows.map(([id,tk,te,sk,se])=>[id, (en?te:tk)+(id==="mission"?badge:""), en?se:sk, both&&se!==sk?se:"", both?te:""]);
   const enDate = D.week ? new Date(D.week+"T00:00:00").toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"}).toUpperCase() : "";
+  const art=weekArt()==="mustard";
   app.innerHTML = `<div class="cover">
       <div class="cv-top"><div class="home-lang">${langSeg()}</div>
         <div class="whales" aria-hidden="true">
-          <div class="wh" style="top:8%;width:46%;animation-duration:46s;animation-delay:-14s;--rx:42vw"><svg viewBox="0 0 264 122" aria-hidden="true"><path d="M10 68 C10 48 36 36 74 36 C116 36 150 44 182 54 C200 59 212 56 222 46 C230 36 240 24 254 16 C250 28 244 36 238 42 C246 46 252 52 258 58 C246 58 234 56 226 56 C212 66 198 72 178 76 C140 86 100 90 66 88 C34 86 10 82 10 68 Z"/><path d="M72 78 C82 98 102 112 132 116 C118 104 106 92 100 82 Z"/><path class="s" d="M58 32 C54 22 48 18 40 16 M61 31 C61 20 63 14 67 8 M64 32 C70 22 76 18 84 17"/><path class="g" d="M16 74 Q50 84 92 86"/><path class="g" d="M22 79 Q54 88 86 89"/><path class="g" d="M30 83 Q56 90 78 91"/><circle class="e" cx="34" cy="60" r="2.4"/></svg></div>
-          <div class="wh b" style="top:52%;width:30%;animation-duration:64s;animation-delay:-40s;--rx:4vw"><svg viewBox="0 0 264 122" aria-hidden="true"><path d="M10 68 C10 48 36 36 74 36 C116 36 150 44 182 54 C200 59 212 56 222 46 C230 36 240 24 254 16 C250 28 244 36 238 42 C246 46 252 52 258 58 C246 58 234 56 226 56 C212 66 198 72 178 76 C140 86 100 90 66 88 C34 86 10 82 10 68 Z"/><path d="M72 78 C82 98 102 112 132 116 C118 104 106 92 100 82 Z"/><path class="s" d="M58 32 C54 22 48 18 40 16 M61 31 C61 20 63 14 67 8 M64 32 C70 22 76 18 84 17"/><path class="g" d="M16 74 Q50 84 92 86"/><path class="g" d="M22 79 Q54 88 86 89"/><path class="g" d="M30 83 Q56 90 78 91"/><circle class="e" cx="34" cy="60" r="2.4"/></svg></div>
-          <div class="wh" style="top:70%;width:20%;animation-duration:38s;animation-delay:-5s;--rx:70vw"><svg viewBox="0 0 264 122" aria-hidden="true"><path d="M10 68 C10 48 36 36 74 36 C116 36 150 44 182 54 C200 59 212 56 222 46 C230 36 240 24 254 16 C250 28 244 36 238 42 C246 46 252 52 258 58 C246 58 234 56 226 56 C212 66 198 72 178 76 C140 86 100 90 66 88 C34 86 10 82 10 68 Z"/><path d="M72 78 C82 98 102 112 132 116 C118 104 106 92 100 82 Z"/><path class="s" d="M58 32 C54 22 48 18 40 16 M61 31 C61 20 63 14 67 8 M64 32 C70 22 76 18 84 17"/><path class="g" d="M16 74 Q50 84 92 86"/><path class="g" d="M22 79 Q54 88 86 89"/><path class="g" d="M30 83 Q56 90 78 91"/><circle class="e" cx="34" cy="60" r="2.4"/></svg></div>
+          <div class="wh" style="top:6%;width:56%;animation-duration:52s;animation-delay:-16s;--rx:38vw">${SEA.humpback}</div>
+          <div class="wh b" style="top:50%;width:34%;animation-duration:70s;animation-delay:-44s;--rx:4vw">${SEA.humpback}</div>
+          <div class="wh" style="top:70%;width:22%;animation-duration:44s;animation-delay:-6s;--rx:72vw">${SEA.humpback}</div>
+          ${guestHTML()}
         </div>
         ${ko?"":`<div class="cv-k1">${esc((D.churchEn||"").toUpperCase())}</div>`}
         ${en?"":`<div class="cv-k2">${esc(D.church||"")}</div>`}
-        <div class="cv-name">${esc((D.nameEn||"").toUpperCase())}</div>
+        <div class="cv-name"><button data-pod aria-label="${esc(D.nameEn||"")}">${esc((D.nameEn||"").toUpperCase())}</button></div>
         <div class="cv-ko"><i></i>${esc(D.name||"목장")}<i></i></div>
       </div>
-      <div class="cv-paper" style="background:var(--c1)">
+      <div class="cv-paper${art?" tall":""}" style="background:var(--c1)">
         <svg class="rag" viewBox="0 0 400 162" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--paper)" d="M0,4.6 L3,7.9 L6,11.4 L9,10.5 L12,11.7 L15,7.5 L18,9.0 L21,8.1 L24,10.2 L27,11.2 L30,9.0 L33,9.9 L36,9.6 L39,11.7 L42,10.1 L45,6.7 L48,10.1 L51,7.4 L54,10.3 L57,8.0 L60,7.0 L63,10.8 L66,7.3 L69,7.7 L72,12.5 L75,13.4 L78,11.9 L81,16.1 L84,14.3 L87,14.9 L90,12.6 L93,16.7 L96,16.4 L99,18.8 L102,19.3 L105,16.6 L108,16.4 L111,14.5 L114,13.5 L117,12.7 L120,13.9 L123,15.8 L126,13.1 L129,16.3 L132,13.9 L135,12.9 L138,14.7 L141,13.0 L144,12.7 L147,14.5 L150,16.6 L153,13.9 L156,18.4 L159,13.4 L162,16.7 L165,17.3 L168,13.9 L171,18.5 L174,17.1 L177,18.2 L180,14.7 L183,13.8 L186,13.3 L189,16.3 L192,12.3 L195,15.1 L198,15.8 L201,15.3 L204,11.3 L207,10.0 L210,9.7 L213,10.3 L216,7.1 L219,10.8 L222,11.6 L225,12.1 L228,7.9 L231,11.8 L234,7.2 L237,8.4 L240,10.4 L243,12.8 L246,10.8 L249,13.9 L252,11.7 L255,9.7 L258,8.8 L261,7.5 L264,7.0 L267,7.5 L270,10.3 L273,11.5 L276,6.5 L279,4.8 L282,8.3 L285,5.5 L288,5.1 L291,4.9 L294,7.4 L297,9.0 L300,7.2 L303,6.7 L306,4.8 L309,9.4 L312,6.0 L315,9.7 L318,12.7 L321,10.1 L324,13.2 L327,14.0 L330,12.0 L333,12.8 L336,9.8 L339,12.2 L342,11.4 L345,14.9 L348,11.7 L351,11.5 L354,13.3 L357,12.1 L360,12.9 L363,11.1 L366,12.0 L369,13.7 L372,12.4 L375,11.2 L378,11.6 L381,10.6 L384,12.7 L387,17.1 L390,18.3 L393,17.6 L396,17.3 L399,16.3 L402,14.7 L402,154.9 L399,153.9 L396,155.7 L393,150.7 L390,151.6 L387,150.2 L384,149.1 L381,148.2 L378,149.7 L375,147.1 L372,149.0 L369,150.3 L366,147.2 L363,147.9 L360,148.0 L357,144.3 L354,148.3 L351,147.9 L348,148.0 L345,146.2 L342,146.0 L339,147.6 L336,147.9 L333,150.7 L330,148.0 L327,148.8 L324,145.7 L321,145.9 L318,145.3 L315,146.6 L312,147.1 L309,147.8 L306,147.9 L303,147.3 L300,143.6 L297,145.7 L294,146.1 L291,145.4 L288,142.9 L285,142.6 L282,145.8 L279,147.4 L276,150.2 L273,150.6 L270,150.5 L267,152.9 L264,150.3 L261,152.0 L258,150.1 L255,154.2 L252,153.2 L249,152.2 L246,151.6 L243,152.7 L240,156.0 L237,151.7 L234,152.1 L231,151.7 L228,153.5 L225,149.5 L222,150.9 L219,153.1 L216,153.0 L213,150.2 L210,152.5 L207,155.5 L204,152.4 L201,152.4 L198,155.8 L195,152.6 L192,154.1 L189,151.7 L186,155.1 L183,156.7 L180,156.0 L177,155.5 L174,156.6 L171,154.0 L168,155.6 L165,150.4 L162,149.9 L159,148.0 L156,150.2 L153,151.7 L150,151.0 L147,150.5 L144,148.6 L141,146.3 L138,145.6 L135,145.5 L132,144.9 L129,145.2 L126,143.8 L123,147.1 L120,149.0 L117,149.1 L114,150.7 L111,149.2 L108,148.9 L105,150.1 L102,148.5 L99,148.6 L96,147.0 L93,147.0 L90,146.3 L87,148.2 L84,149.6 L81,149.5 L78,148.7 L75,147.5 L72,147.0 L69,142.8 L66,144.8 L63,146.6 L60,146.7 L57,144.2 L54,146.6 L51,149.2 L48,150.8 L45,149.8 L42,152.1 L39,148.6 L36,152.2 L33,152.4 L30,151.0 L27,151.4 L24,152.6 L21,152.2 L18,153.7 L15,155.4 L12,152.6 L9,155.0 L6,152.2 L3,150.5 L0,150.9 Z"/></svg>
         <div class="cv-date">${ko?"":`<div class="en">${esc(enDate)}</div>`}${en?"":`<div class="ko">${esc(fmtDate(D.week))}</div>`}</div>
-        <svg class="pic" viewBox="0 0 400 96" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-  <circle cx="352" cy="22" r="12" style="fill:var(--c2)"/>
+        <svg class="pic" viewBox="${art?"0 -46 400 142":"0 0 400 96"}" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <circle cx="${art?250:352}" cy="${art?-12:22}" r="12" style="fill:var(--c2)"/>
   <path d="M0 96 C60 70 130 66 200 74 C270 82 330 68 400 74 L400 96 Z" style="fill:var(--c2-soft)"/>
   <g style="fill:var(--dk)"><rect x="18" y="58" width="4" height="30"/><rect x="50" y="56" width="4" height="30"/><rect x="82" y="56" width="4" height="30"/><rect x="114" y="58" width="4" height="28"/>
     <path d="M14 64 L122 62 L122 66 L14 68 Z"/><path d="M14 76 L122 74 L122 78 L14 80 Z"/></g>
   <path d="M168 90 L168 26 q0 -16 14 -16 q14 0 14 14" fill="none" style="stroke:var(--c1)" stroke-width="5" stroke-linecap="round"/>
+  ${art?`<circle cx="352" cy="81" r="2.2" style="fill:var(--dk)"/><g class="mt${treeGrown?"":" grow"}">${mustardTree(352,82,1)}</g>`:""}
   ${[[230,62,1],[284,70,.86],[332,64,.74]].map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k})" style="fill:var(--dk)">
     <circle r="15"/><circle cx="-13" cy="4" r="12"/><circle cx="13" cy="4" r="12"/><circle cx="-6" cy="-9" r="11"/><circle cx="8" cy="-9" r="11"/>
     <ellipse cx="23" cy="-5" rx="7" ry="10" transform="rotate(-22 23 -5)"/><ellipse cx="18" cy="-13" rx="4" ry="2.4" transform="rotate(-30 18 -13)"/>
@@ -666,7 +732,7 @@ function news(){ const n=D.news||{}; readPage("광고", `<h2>${esc(P.lang==="en"
 function newsLine(l){ const t=String(D.news?.[l]||D.news?.ko||""); return (t.match(/^##\s+(.+)$/gm)||[]).map(x=>x.replace(/^##\s+/,"").replace(/\s*\(.*\)$/,"")).join(" · ")||"—"; }
 function sermon(){
   const s=D.sermon||{};
-  readPage("설교 요약", `<h2>${esc(pick(s.title))}</h2><div class="meta">${[s.preacher,fmtDate(D.week)].filter(Boolean).map(esc).join(" · ")}</div><div class="card prose">${bilingual(s)}</div>`);
+  readPage("설교 요약", `${weekArt()==="mustard"?growthArt():""}<h2>${esc(pick(s.title))}</h2><div class="meta">${[s.preacher,fmtDate(D.week)].filter(Boolean).map(esc).join(" · ")}</div><div class="card prose">${bilingual(s)}</div>`);
 }
 
 function mission(){

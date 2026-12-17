@@ -186,6 +186,7 @@ It reminded me of the days before we started Only Jesus Church, when I used to m
     //   second: 번갈아 나오는 띠 색 (글씨는 dark 색) — 밝은 편이 좋아요
     //   dark: 글씨, 양, 아래쪽 바 색 — 아주 어두운 색
     colors: { main: "#465420", second: "#d9a62e", dark: "#2b2010" },   // 겨자 나무 잎 · 겨자 · 겨자씨 (크림색 바탕은 누룩 넣은 반죽)
+    art: "mustard",   // 이번 주 그림 (겨자씨와 겨자 나무). 이 파일의 week 주에만 보여요. 비우면 그림 없음
     preacher: "",
     ko: `## 목차
 - 하늘나라를 잘 아시는 분
