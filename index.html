@@ -263,9 +263,12 @@ function guessKey(chart){ const n={}; let last="";
   const best=Object.entries(n).sort((x,y)=>y[1]-x[1])[0]; return best?best[0]:""; }
 function applySheet(S){ if(!S) return;
   const M=S.main||{};
-  for(const [k,,ko,en,st] of (M["번역"]||[]).slice(1)){ if(!k||!k.trim()) continue; const key=k.trim(); setPath(D,key+".ko",ko); setPath(D,key+".en",en);
+  const sheetWeek=((M["기본"]||[]).find(r=>(r[0]||"").trim()==="week")||[])[2]||"";
+  const stale=!!BASE.week && sheetWeek.trim()<BASE.week;   // the sheet still holds an earlier week: keep content.js for what changes weekly
+  const weekly=k=>/^(week|scripture(\..*)?|sermon(\..*)?)$/.test(k);
+  for(const [k,,ko,en,st] of (M["번역"]||[]).slice(1)){ if(!k||!k.trim()) continue; const key=k.trim(); if(stale&&weekly(key)) continue; setPath(D,key+".ko",ko); setPath(D,key+".en",en);
     if(key==="mission"){ if(/초안|필요/.test(st||"")) D.mission.note=D.mission.note||DRAFT_NOTE; else if(/확인됨/.test(st||"")) D.mission.note=""; } }
-  for(const [k,,v] of (M["기본"]||[]).slice(1)) if(k&&k.trim()) setPath(D,k.trim(),v);
+  for(const [k,,v] of (M["기본"]||[]).slice(1)) if(k&&k.trim()&&!(stale&&weekly(k.trim()))) setPath(D,k.trim(),v);
   if(S.columnDoc!=null){ const t=String(S.columnDoc).replace(/^\uFEFF/,"").replace(/\r/g,""); const ls=t.split("\n");
     const i=ls.findIndex(l=>/^\s*한국어\s*$/.test(l)), j=ls.findIndex(l=>/^\s*English\s*$/i.test(l));
     if(i>=0){ const tidy=x=>x.join("\n").replace(/\n{3,}/g,"\n\n").trim(); const ko=tidy(ls.slice(i+1, j>i?j:undefined)), en=j>i?tidy(ls.slice(j+1)):"";

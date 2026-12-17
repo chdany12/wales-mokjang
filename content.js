@@ -7,15 +7,15 @@ window.MOKJANG = {
   // 사이트 내용은 구글 문서 네 개와 시트 하나에서 고쳐요. 못 읽거나 비어 있으면 아래 내용이 보여요.
   //   칼럼 문서: https://docs.google.com/document/d/1MX3gg4U6R2ufe1E5ZPflGKLtmcAFjZGkV77xMtPlPYs/edit
   //   찬양 문서: https://docs.google.com/document/d/1Qepdpo6d-4R0PlYrIdlrVnZxpSUVyqKVqjGWvlrnWk4/edit
-  //   설교 문서: https://docs.google.com/document/d/1GXixkpE4rl-ja7KNlwpWTVEECqGM006oRWKbjvdy6-4/edit
-  //   광고 문서: https://docs.google.com/document/d/1m1C0blKH22zjb9u6bgSCSISevY5PVNC2sna9RIvoVoo/edit
+  //   설교 문서: https://docs.google.com/document/d/1W_eaoG-eC2cEW1at6ZR9SVzGkydvBiGHw4AhfbR8i0Y/edit
+  //   광고 문서: https://docs.google.com/document/d/1ZwDMTxl6ugWBCZSPwfaQr5PWrSs7ceN4iseEHtilt2o/edit
   //   목자용 시트: https://docs.google.com/spreadsheets/d/1NRfxkgr7r-qTY9JmCsVMd7cRt4g_5sMOV8aZ9lgM1_w/edit
-  sheets: { main: "1NRfxkgr7r-qTY9JmCsVMd7cRt4g_5sMOV8aZ9lgM1_w", columnDoc: "1MX3gg4U6R2ufe1E5ZPflGKLtmcAFjZGkV77xMtPlPYs", songDoc: "1Qepdpo6d-4R0PlYrIdlrVnZxpSUVyqKVqjGWvlrnWk4", sermonDoc: "1GXixkpE4rl-ja7KNlwpWTVEECqGM006oRWKbjvdy6-4", newsDoc: "1m1C0blKH22zjb9u6bgSCSISevY5PVNC2sna9RIvoVoo" },
+  sheets: { main: "1NRfxkgr7r-qTY9JmCsVMd7cRt4g_5sMOV8aZ9lgM1_w", columnDoc: "1MX3gg4U6R2ufe1E5ZPflGKLtmcAFjZGkV77xMtPlPYs", songDoc: "1Qepdpo6d-4R0PlYrIdlrVnZxpSUVyqKVqjGWvlrnWk4", sermonDoc: "1W_eaoG-eC2cEW1at6ZR9SVzGkydvBiGHw4AhfbR8i0Y", newsDoc: "1ZwDMTxl6ugWBCZSPwfaQr5PWrSs7ceN4iseEHtilt2o" },
   name: "웨일즈 목장",
   nameEn: "Wales",                            // 첫 화면의 큰 영어 이름
   church: "오예교회",
   churchEn: "Only Jesus Presbyterian Church",
-  week: "2026-12-06", // 이번 목장 날짜 (YYYY-MM-DD)
+  week: "2026-12-13", // 이번 목장 날짜 (YYYY-MM-DD). 시트 날짜가 이보다 옛날이면 시트의 본문·설교는 안 써요
 
   /* 0. 이번주 광고 -------------------------------------------------------- */
   // 광고 문서가 있으면 그 내용이 보여요. 이건 문서를 못 읽을 때 보여요.
@@ -26,14 +26,13 @@ window.MOKJANG = {
 
 ## 알림
 - 잠언 말씀과 함께하는 "말씀 위에 내 영혼 세우기"에 함께합시다. 감사, 회개, 결단, 간구, 중보의 기도 잊지 마세요.
-- 12월 6일 주일 저녁에 초원모임이 있습니다.
-- 박주현 목자님이 한국을 방문하십니다.
 - 성탄절 이브에 선물 교환과 교제의 시간을 갖습니다. 파트락 음식과 $25 상당의 선물을 준비해 주세요.
+- 박주현 목자님이 한국을 방문 중입니다.
 
-## 이번 주일(12월 13일) 섬기는 사람들
-- 기도: 한창헌
+## 이번 주일(12월 20일) 섬기는 사람들
+- 기도: 김성래
 - 주일 찬양 인도: 한창헌
-- 오예 뉴스: 김성래
+- 오예 뉴스: 황다영
 - 환영 안내: 김성래`,
     en: `## Services and meetings
 - Sunday worship: Sundays at 2 pm, Fraser Lands Church
@@ -41,14 +40,13 @@ window.MOKJANG = {
 
 ## Announcements
 - Join us in "Building My Soul on the Word" with the book of Proverbs. Don't forget to pray with thanksgiving, repentance, resolve, petition and intercession.
-- There is a 초원 (Chowon) gathering on Sunday evening, December 6.
-- Mokja 박주현 is visiting Korea.
 - On Christmas Eve we'll have a gift exchange and time of fellowship. Please bring a potluck dish and a gift worth about $25.
+- Mokja 박주현 is currently visiting Korea.
 
-## Serving this Sunday (December 13)
-- Prayer: 한창헌
+## Serving this Sunday (December 20)
+- Prayer: 김성래
 - Sunday worship leader: 한창헌
-- 오예 News: 김성래
+- 오예 News: 황다영
 - Welcome: 김성래`,
   },
 
@@ -112,16 +110,12 @@ window.MOKJANG = {
     title: { ko: "목회자 칼럼", en: "Pastor's Column" },
     author: "",
     note: "English: draft translation, not yet reviewed.",
-    ko: `12월이 되었습니다. 이맘때가 되면 하게 되는 상투적인 표현이 있지요. "새해를 맞이한 게 엊그제 같은데…" 그래서 구글에 이 문구를 넣어 검색해 보았습니다. 그랬더니 다음과 같이 결과가 나오더군요. AI가 해주는 말입니다.
+    ko: `박주현 목자님이 한국에 가 있는 관계로 말레이시아 목장에 참석했습니다. 이런 상황에서 가장 좋은 것은 말레이시아 목장에 있는 한 분이 임시로 목자를 하시는 것입니다. 하지만 상황이 그럴 수가 없습니다. 이런 때에는 목자를 대신할 수 있는 대행목자가 있으면 좋습니다. 목장이 잘 자라가고 목원들도 잘 성장해서 그렇게 되면 좋겠습니다. 그래도 저에게는 이런 저런 생각을 할 수 있는 시간이었습니다. 목원들을 집에 데려다 주는 동안 차 안에서 이루어지는 날것의 이야기를 들을 수 있어서 좋았습니다.
 
-"정말 시간이 눈 깜짝할 사이에 지나가는 것 같죠! 2026년 새해를 맞이한 게 엊그제 같은데, 벌써 12월 초가 되었습니다. 올 한 해가 빠르게 느껴지신 만큼 바쁘고 알찬 시간들을 보내셨을 것 같아요. 남은 12월 동안 올 한 해를 차분히 돌아보며 따뜻하게 마무리하시길 바랍니다. 올 한 해를 마무리하면서 특별히 계획하고 계신 일이나 정리하고 싶은 목표가 있으신가요? 말씀해 주시면 함께 계획을 세우거나 아이디어를 드릴 수 있습니다."
+오직예수교회를 시작하기 전에 고등학생들과 함께하던 때가 생각이 났습니다. 그때는 지금보다 더 강도 높은 노동을 하는 직업을 가지고 있었습니다. 힘들게 일하고 돌아와서 잠깐 쉬다가 잠이 드는 경우도 있었습니다. 지금의 목장처럼 저녁식사를 했습니다. 그리고 나서는 성경공부를 했습니다. 우리 자녀들도 많이 어렸기 때문에 아내가 아이를 돌보고 저녁식사를 준비하는 금요일 저녁의 모임은 쉬운 일이 아니었습니다. 모임이 끝나고 작은 승용차에 꽉꽉 다 태우고는 UBC와 리치몬드를 돌아 집으로 돌아왔습니다. 돌아오면 12시가 넘었고 그 다음날 토요일에는 새벽기도를 갔습니다. 이번 말레이시아 목장 모임이 그때의 일을 기억하게 했습니다. 움직이는 동선이 많이 비슷해서였던 것 같습니다. 지금 생각해도 쉽지 않았고 고생스러웠습니다. 아내도 아이들도 그 모임 때문에 고생을 했습니다. 그 고생이 그 학생들을 모두 예수님께로 잘 인도했다고 하면 좋겠는데 잘 모르겠습니다. 그들이 지금 어디에 있는지도 잘 모릅니다. 헛수고라고 할지 모르겠습니다. 그 노력들을 하나님께서 조금이나마 사용하시기를 기도할 뿐입니다. 일을 이루시는 분은 우리 하나님이십니다.`,
+    en: `With Mokja 박주현 away in Korea, I joined the Malaysia Mokjang. In a situation like this, the best thing would be for someone in the Malaysia Mokjang to step in as Mokja for the time being, but circumstances don't allow it. At times like this it is good to have an acting Mokja who can fill in. I hope the Mokjang grows well, and its members grow with it, so that this becomes possible. Even so, it gave me time to think about this and that. I was glad to hear the raw, unpolished stories people tell in the car while I drove the members home.
 
-지난 한 해를 되돌아보면 어떤 일들이 기억 속에 자리잡고 있을까요? AI가 말한대로 알찬 시간들을 보냈다면 감사할 수 있을 겁니다. 그렇지만 뭔가 잘 되지 않았어도 주님과 함께 했던 시간이기에 우리는 그 또한 감사할 수 있는 사람들입니다. 후회할 일이 있다면 오로지 우리 세 분 하나님과 우리 옆에 있는 형제 자매들과 더 사랑하지 못했던 것 뿐이라고 생각합니다. AI가 함께 계획을 세우거나 아이디어를 주겠다고 합니다. AI의 제안을 받아들이지는 않았지만 정말이지 새로운 세상입니다. 날마다 새로운 세상이라도 우리 삶은 계획한 대로 될 수도 있고 아닐 수도 있습니다. 요즘 우리가 읽고 있는 잠언은 우리에게 말합니다. 일을 이루시는 분은 하나님이시라고 합니다. 2026년을 주님과 함께 잘 마무리하시기를 그리고 주님과 함께 새로운 날을 맞이하시기를!`,
-    en: `December is here. There is a line we always say around this time: "It feels like only yesterday that the new year began…" So I typed that phrase into Google, and this is what came back. These are the AI's words.
-
-"Time really does fly by in the blink of an eye! It feels like only yesterday that 2026 began, and it is already early December. If the year felt fast, you must have spent it busy and full. I hope you can look back calmly over the rest of December and close the year warmly. Is there anything you are planning, or a goal you want to wrap up, as the year ends? Tell me, and I can help you make a plan or offer some ideas."
-
-When you look back over this past year, what stays in your memory? If, as the AI said, the time was full, we can give thanks. But even where things did not go well, it was time spent with the Lord, so we are people who can give thanks for that too. If there is anything to regret, I think it is only that we did not love our triune God, and the brothers and sisters beside us, more. The AI offers to make plans with me and give me ideas. I did not take it up on the offer, but it truly is a new world. Even in a world that is new every day, our lives may go as planned, or they may not. Proverbs, which we are reading these days, tells us that the one who brings things to pass is God. May you finish 2026 well with the Lord, and greet the new days with the Lord!`,
+It reminded me of the days before we started Only Jesus Church, when I used to meet with high school students. Back then I had a job with much heavier labour than now. Some days I came home from hard work, sat down to rest for a moment and fell asleep. We ate dinner together, just as our Mokjang does today, and then we studied the Bible. Our own children were very young, so those Friday evenings, with my wife looking after the kids and preparing dinner, were not easy. When the meeting ended I packed everyone into a small car and drove around by UBC and Richmond before heading home. It was past midnight when I got back, and the next morning, Saturday, I went to early morning prayer. This gathering with the Malaysia Mokjang brought all of that back, perhaps because the route I drove was so similar. Looking back even now, it was not easy, and it was tiring. My wife and children went through hardship because of those meetings too. I would love to say that the hardship led every one of those students to Jesus, but I don't really know. I don't even know where they are now. Some might call it wasted effort. I only pray that God will use those efforts, even a little. The One who accomplishes the work is our God.`,
   },
 
   /* 2. 이번주 찬양 ------------------------------------------------------- */
@@ -149,179 +143,35 @@ When you look back over this past year, what stays in your memory? If, as the AI
   //   - 한 줄에 한 절(맨 앞에 절 번호)이 제일 좋지만, 통째로 붙여넣어도 절 번호로 나눠줍니다.
   //   - 비워두면 그 번역은 "OO으로 보기" 링크 버튼으로 나옵니다.
   scripture: {
-    ref: "누가복음 5:33-39",
-    // bible.com에서 복사 (2026-12-08). 한 줄에 한 절, 앞에 절 번호. Message처럼 여러 절이 묶이면 "34-35 본문".
-    새번역: `33 사람들이 예수께 말하였다. “요한의 제자들은 자주 금식하며 기도하고, 바리새파 사람의 제자들도 그렇게 하는데, 당신의 제자들은 먹고 마시는군요.”
-34 예수께서 그들에게 말씀하셨다. “너희는 혼인 잔치의 손님들을, 신랑이 그들과 함께 있는 동안에 금식하게 할 수 있겠느냐?
-35 그러나 신랑을 빼앗길 날이 올 터인데, 그 날에는 그들이 금식할 것이다.”
-36 예수께서는 그들에게 또 비유를 말씀하셨다. “새 옷에서 한 조각을 떼어내서, 낡은 옷에다가 대고 깁는 사람은 없다. 그렇게 하면, 그 새 옷은 찢어져서 못 쓰게 되고, 또 새 옷에서 떼어낸 조각은 낡은 옷에 어울리지도 않을 것이다.
-37 새 포도주를 낡은 가죽 부대에다가 넣는 사람은 없다. 그렇게 하면, 새 포도주가 그 가죽 부대를 터뜨릴 것이며, 그래서 포도주는 쏟아지고 가죽 부대는 못 쓰게 될 것이다.
-38 새 포도주는 새 부대에 넣어야 한다.
-39 묵은 포도주를 마시고 나서, 새 포도주를 원하는 사람은 없다. 묵은 포도주를 마신 사람은 묵은 것이 좋다고 한다.”`,
-    NIV: `33 They said to him, “John’s disciples often fast and pray, and so do the disciples of the Pharisees, but yours go on eating and drinking.”
-34 Jesus answered, “Can you make the friends of the bridegroom fast while he is with them?
-35 But the time will come when the bridegroom will be taken from them; in those days they will fast.”
-36 He told them this parable: “No one tears a piece out of a new garment to patch an old one. Otherwise, they will have torn the new garment, and the patch from the new will not match the old.
-37 And no one pours new wine into old wineskins. Otherwise, the new wine will burst the skins; the wine will run out and the wineskins will be ruined.
-38 No, new wine must be poured into new wineskins.
-39 And no one after drinking old wine wants the new, for they say, ‘The old is better.’ ”`,
-    MSG: `33 They asked him, “John’s disciples are well-known for keeping fasts and saying prayers. Also the Pharisees. But you seem to spend most of your time at parties. Why?”
-34-35 Jesus said, “When you’re celebrating a wedding, you don’t skimp on the cake and wine. You feast. Later you may need to exercise moderation, but this isn’t the time. As long as the bride and groom are with you, you have a good time. When the groom is gone, the fasting can begin. No one throws cold water on a friendly bonfire. This is Kingdom Come!
-36-39 “No one cuts up a fine silk scarf to patch old work clothes; you want fabrics that match. And you don’t put wine in old, cracked bottles; you get strong, clean bottles for your fresh vintage wine. And no one who has ever tasted fine aged wine prefers unaged wine.”`,
+    ref: "누가복음 13:10-21",
+    // bible.com에서 복사. 한 줄에 한 절, 앞에 절 번호. Message처럼 여러 절이 묶이면 "34-35 본문".
+    새번역: ``,
+    NIV: ``,
+    MSG: ``,
   },
 
   /* 4. 이번주 설교 요약 --------------------------------------------------- */
   // 제목과 목차는 주보에서. "## 요약" 아래에 요약을 적어주세요 (한국어/영어 문단 수를 맞추면 짝지어 보입니다).
   sermon: {
-    title: { ko: "새 포도주와 새 가죽부대", en: "New Wine and New Wineskins" },
+    title: { ko: "작음과 숨김이 이루어가는 위대한 이야기들", en: "Great Stories Brought About by the Small and the Hidden" },
     // 사이트 전체 색은 이번 주 설교를 따라가요. 매주 설교에 어울리는 색 세 가지로 바꾸세요.
     //   main: 첫 화면 위쪽과 큰 띠 색 (글씨는 흰 종이색)
     //   second: 번갈아 나오는 띠 색 (글씨는 dark 색) — 밝은 편이 좋아요
     //   dark: 글씨, 양, 아래쪽 바 색 — 아주 어두운 색
     colors: { main: "#5c1530", second: "#b08050", dark: "#2a1712" },   // 포도주 · 가죽부대 · 짙은 포도 껍질
     preacher: "",
-    ko: `## 배경
-- 이 본문 바로 앞에서 [[바리새인]]과 종교 지도자들은 계속 예수님께 시비를 걸며, 논리로 함정에 빠뜨리려 했습니다.
-- 예수님은 [[세리]]와 죄인들과 함께 식사하셨는데, 바리새인들은 그것을 "부정하고" 율법에 어긋나는 일로 여겼습니다.
-- 그들이 "왜 죄인들과 함께 먹습니까?" 하고 따지자, 예수님은 "건강한 사람에게는 의사가 필요 없다. 나는 죄인을 부르러 왔다"고 답하셨습니다.
-- 같은 이야기가 [[마태복음]] 9장과 마가복음 2장에도 나옵니다.
-
-## 금식 논쟁
-- 이번에는 예수님의 제자들이 금식하지 않는다고 트집을 잡습니다.
-- 바리새인들은 적어도 일주일에 한 번, 정말 경건한 사람은 일주일에 두 번 금식했습니다.
-- 그런데 구약 어디에도 매주 금식하라는 말씀은 없습니다.
-- 율법이 분명하게 명령한 금식은 일 년에 한 번, [[욤 키푸르]](대속죄일)뿐입니다.
-- 예수님이 금식을 안 하신 것도 아닙니다. 광야에서 40일 동안 금식하셨습니다.
-
-## 새 포도주
-- 그래서 예수님은 포도주와 가죽부대 비유를 꺼내십니다.
-- 여기서 포도주는 "새로움"을 나타낸다고 볼 수 있습니다. 예수님의 첫 번째 기적은 물을 포도주로 바꾸신 일이고([요한복음 2장](https://www.biblegateway.com/passage/?search=John+2&version=RNKSV)), 누가복음에 나오는 첫 번째 비유가 바로 이 포도주와 가죽부대 비유이기 때문입니다.
-
-## 신랑 되신 예수님, 패러다임을 깨는 분
-- "신랑이 함께 있는데 그 친구들을 금식하게 할 수 있느냐?"
-- 당시 유대 사람들에게 결혼식은 마을에서 가장 크고 기쁜 잔치였습니다. 결혼식이 기쁘지 않으면 온 마을의 수치였습니다.
-- 금식하던 바리새인들도 결혼식 때는 금식하지 않았습니다.
-- 더 중요한 것은, 예수님이 자신을 신랑이라고 부르시며 자신을 하나님의 자리에 두신다는 점입니다. 구약 선지서 곳곳에서 하나님은 자신을 신랑으로, 그 백성을 신부로 나타내십니다([이사야 54:4-5](https://www.biblegateway.com/passage/?search=Isaiah+54%3A4-5&version=RNKSV), [이사야 62:4-5](https://www.biblegateway.com/passage/?search=Isaiah+62%3A4-5&version=RNKSV), [호세아 2:16-20](https://www.biblegateway.com/passage/?search=Hosea+2%3A16-20&version=RNKSV)).
-- 예수님의 말씀은 이렇습니다: 너희가 만든 전통과 교리는 내려놓아라. 내가 신랑이고, 내가 지금 여기 있다.
-- "신랑을 빼앗길 날이 오리니"는 십자가를 말씀하십니다. 십자가는 어떤 의미에서 온 인류를 위한 [[욤 키푸르]]입니다.
-
-## 포도주와 가죽부대
-- 낡고 굳은 가죽부대는 새 포도주가 들어와 발효하고 부글거리며 움직이면 터집니다.
-- 포도주는 예수님, 곧 하나님, 성령님, 복음, 그분의 나라입니다. 복음은 늘 새롭고, 역동적이고, 살아 있습니다.
-- 가죽부대는 이 포도주를 담는 모든 것입니다. 우리 자신, 교회, 그리고 예배 순서나 예식도 그렇습니다.
-- 예수님이 물으십니다: 너는 정체되고 죽고 굳어 버린 낡은 부대인가, 아니면 날마다 새로워지고 있는가?
-- 가죽부대는 그릇일 뿐 아니라 세상과 포도주 사이의 경계이기도 합니다. 그래서 밖에서 오는 압력과 안에서 오는 압력 모두에 유연해야 합니다.
-- 그럼 무엇을 해야 할까요? 먼저 포도주(복음)를 알아야 하고, 가죽부대로서 그것을 세상에 어떻게 전할지 묵상해야 합니다.
-- 15년 전 잠옷을 계속 입을 수 없는 것처럼, 우리도 변화에 맞춰 새로워져야 합니다.
-
-## 가장 중요한 것을 가장 중요하게
-- 바리새인들의 문제는 목적과 수단을 뒤바꾼 것이었습니다.
-- 목적은 하나님을 알고 더 사랑하는 것이어야 했고, 금식은 그 목적을 위한 수단 가운데 하나였습니다.
-- 그런데 금식(그리고 그것을 자랑하는 것)이 목적이 되었고, 하나님을 사랑하는 일은 사라졌습니다.
-- 여러분은 어떻습니까? 가장 중요한 것을 가장 중요하게 지키고 있나요?
-
-## 더 알아보기
-### 마태복음
-신약의 네 복음서 가운데 첫 번째 책입니다. 전통적으로 예수님의 열두 제자 중 한 사람인 마태가 썼다고 봅니다. 마태는 세리였는데, 예수님이 세관에 앉아 있던 그를 부르셨습니다(마태복음 9:9, 누가복음에서는 '레위').
-
-주로 유대인 독자를 생각하며 쓰여서, 예수님이 구약에서 약속된 메시아이자 다윗의 자손이심을 보여 줍니다. "선지자를 통해 하신 말씀을 이루려는 것"이라는 표현이 자주 나옵니다. 산상수훈(5–7장)을 비롯한 다섯 개의 큰 가르침이 중심에 있습니다.
-
-이번 주 금식과 새 포도주 이야기는 [마태복음 9:14-17](https://www.biblegateway.com/passage/?search=Matthew+9%3A14-17&version=RNKSV), 마가복음 2:18-22, 누가복음 5:33-39에 모두 나옵니다.
-### 바리새인
-예수님 시대 유대교의 대표적인 신앙 운동입니다. 이름은 '구별된 사람들'이라는 뜻으로 여겨집니다. 대부분 제사장이 아닌 평신도 교사들이었고, 백성에게 존경을 받았습니다.
-
-모세의 율법을 아주 철저하게 지키려 했고, 율법을 생활에 적용하려고 '장로들의 전통'이라는 세부 규칙을 더했습니다. 정결, 안식일, 십일조, 금식 규칙이 대표적입니다. 일주일에 두 번 금식한다고 자랑하는 바리새인의 기도가 [누가복음 18:12](https://www.biblegateway.com/passage/?search=Luke+18%3A9-14&version=RNKSV)에 나옵니다(전통적으로 월요일과 목요일).
-
-예수님이 비판하신 것은 율법 자체가 아니라, 사람이 만든 전통을 하나님의 마음보다 앞세우고 겉모습으로 경건을 드러내려는 태도였습니다(마태복음 23장).
-
-
-## 요즘으로 치면: 원칙주의자
-- 바리새인들을 요즘 시대에 비유하자면 원칙주의자입니다.
-- 예 1: 베트남에 있을 때 한 호텔에 갔는데, 정문 앞에 로터리가 있고 "No Parking"이라고 쓰여 있었습니다. 친구를 픽업하려고 그 앞에 서 있는데, 경비원이 나와서 여기 주차하면 안 된다고 했습니다. 그런데 거기에는 다른 차가 한 대도 없었습니다. 그래서 따졌더니, 그냥 로터리를 빙빙 돌라고 하더군요. No Parking 규칙은 호텔 앞에서 차를 타고 내리는 사람들이 방해받지 않게 하려고 만든 것일 텐데, 오히려 제 친구가 차를 타는 것을 방해하는 상황이 되었습니다.
-- 예 2 (김규진 목사님이 들려주신 예화): 옛날 한 수도원에서 예배를 드릴 때 고양이가 시끄럽게 굴어서, 예배 전에 고양이를 묶어 놓기 시작했습니다. 그런데 그 고양이가 죽자, 예배 전에는 고양이를 묶어 놓아야 하니 새 고양이를 사서 나무에 묶어 놓았다고 합니다. 목적과 수단이 바뀐 셈이죠.
-### 세리
-로마 제국(갈릴리에서는 헤롯 안티파스)을 위해 세금과 통행세를 거두던 유대인들입니다. 정해진 금액보다 더 거둔 만큼이 자기 몫이 되었기 때문에, 많은 세리가 사람들에게 바가지를 씌웠습니다.
-
-그래서 유대 사람들은 세리를 동족을 팔아넘긴 배신자이자 부정한 사람으로 여겼고, '죄인'과 한데 묶어 불렀습니다. 함께 밥을 먹는 것조차 꺼렸습니다.
-
-마태(레위)와 삭개오가 세리였습니다. 예수님이 이런 사람들과 함께 식사하신 것은 당시로서는 충격적인 일이었습니다.
-### 욤 키푸르
-'대속죄일'이라는 뜻으로, 유대력 7월 10일(지금 달력으로 9–10월)에 지키는 일 년 중 가장 거룩한 날입니다([레위기 16장](https://www.biblegateway.com/passage/?search=Leviticus+16&version=RNKSV), 레위기 23:26-32).
-
-율법은 이날 "스스로 괴롭게 하라"고 명령하는데, 유대인들은 이것을 금식으로 지켰습니다. 율법이 분명하게 명령한 금식은 이날 하루뿐입니다.
-
-이날 대제사장은 일 년에 단 한 번 지성소에 들어가 제물의 피로 백성의 죄를 속했고, 염소 한 마리에 백성의 죄를 지워 광야로 보냈습니다. 히브리서는 예수님이 대제사장이자 제물로서 단번에 영원한 속죄를 이루셨다고 말합니다([히브리서 9:11-12](https://www.biblegateway.com/passage/?search=Hebrews+9%3A11-12&version=RNKSV)).`,
-    en: `## The context
-- Just before this passage, the [[Pharisees]] and religious leaders kept picking fights with Jesus, trying to trap Him with logic.
-- Jesus had been eating with [[tax collectors]] and sinners, people the Pharisees considered "unholy" and against the Law.
-- They challenged Him: "Why do you eat with sinners?" Jesus answered: "The healthy don't need a doctor. I came for the sinners."
-- The same story is told in the [[Gospel of Matthew]] (chapter 9) and in Mark 2.
-
-## The fast
-- Now they pick on Jesus' disciples for not fasting.
-- The Pharisees fasted at least once a week, and the really devout fasted twice a week.
-- But nowhere in the Old Testament does it say you must fast every week.
-- The only fast the Law explicitly commands is on [[Yom Kippur]], once a year.
-- And it's not that Jesus didn't fast: He fasted 40 days in the wilderness.
-
-## New wine
-- So Jesus brings out the parable of the wine and the wineskins.
-- We can say wine stands for "newness": Jesus' first miracle was turning water into wine ([John 2](https://www.biblegateway.com/passage/?search=John+2&version=NIV)), and His first parable in Luke is this one, the wine and the wineskins.
-
-## Jesus the Bridegroom, the paradigm breaker
-- "Can you make the friends of the bridegroom fast while he is with them?"
-- For the Jewish people of that time, a wedding was the biggest, most joyful event in the community. A wedding that wasn't joyful was a disgrace to the whole village.
-- Even the Pharisees who fasted did not fast during a wedding.
-- More importantly, by calling Himself the Bridegroom, Jesus is putting Himself in God's place. Throughout the Prophets, God reveals Himself as the bridegroom and His people as His bride ([Isaiah 54:4-5](https://www.biblegateway.com/passage/?search=Isaiah+54%3A4-5&version=NIV), [Isaiah 62:4-5](https://www.biblegateway.com/passage/?search=Isaiah+62%3A4-5&version=NIV), [Hosea 2:16-20](https://www.biblegateway.com/passage/?search=Hosea+2%3A16-20&version=NIV)).
-- Jesus is saying: forget the traditions and dogma you created. I am the Bridegroom, and I am here.
-- "The time will come when the bridegroom will be taken from them": He is talking about the Cross, which is, in a sense, [[Yom Kippur]] for all of humanity.
-
-## Wine and the wineskins
-- An old, rigid wineskin bursts when new wine comes in and ferments, bubbles and moves around.
-- The wine is Jesus: God, the Holy Spirit, the gospel, His kingdom. The gospel is always renewing: dynamic and alive.
-- The wineskin is anything that carries this wine: us, the church, liturgy, ceremonies.
-- Jesus is asking: are you an old wineskin, static, dead and rigid, or are you being renewed every day?
-- The wineskin is not only a container. It is also the boundary between the world and the wine, so it must flex under pressure from both outside and inside.
-- So what must we do? First get to know the wine (the gospel), then meditate on how to carry it to the world as wineskins.
-- Just as you can't keep wearing the pajamas you had 15 years ago, we must adapt to change.
-
-## Keeping the main thing the main thing
-- The Pharisees mixed up the means and the end (목적과 수단).
-- The goal should have been knowing God and loving Him more, and fasting was one of the means to that.
-- But fasting (and bragging about it) became the goal, and loving God went nowhere.
-- How about you? Are you keeping the main thing the main thing?
-
-## Read more
-### Gospel of Matthew
-The first of the four Gospels in the New Testament. Church tradition says it was written by Matthew, one of the twelve disciples. Matthew was a tax collector: Jesus called him from his tax booth (Matthew 9:9; Luke calls him "Levi").
-
-It was written with Jewish readers in mind, showing that Jesus is the Messiah promised in the Old Testament and the Son of David. It often says things happened "to fulfill what was spoken through the prophet". At its heart are five long teachings of Jesus, starting with the Sermon on the Mount (chapters 5–7).
-
-This week's story about fasting and new wine is told in [Matthew 9:14-17](https://www.biblegateway.com/passage/?search=Matthew+9%3A14-17&version=NIV), Mark 2:18-22 and Luke 5:33-39.
-### Pharisees
-The best-known religious movement in Judaism in Jesus' day. The name probably means "the separated ones". Most were lay teachers rather than priests, and ordinary people respected them.
-
-They worked hard to keep the Law of Moses exactly, and added detailed rules, "the tradition of the elders", to apply it to daily life: purity, the Sabbath, tithing, fasting. In [Luke 18:12](https://www.biblegateway.com/passage/?search=Luke+18%3A9-14&version=NIV) a Pharisee boasts in prayer that he fasts twice a week (by tradition, on Mondays and Thursdays).
-
-What Jesus criticized was not the Law itself, but putting human traditions above God's heart, and showing off piety on the outside (Matthew 23).
-
-
-## Today's Pharisees: rule-sticklers
-- In today's terms, the Pharisees were rule-sticklers: people who keep the rule even when it defeats its own purpose.
-- Example 1: When I was in Vietnam, I went to a hotel with a roundabout at its front entrance and a "No Parking" sign. I was waiting there to pick up a friend when a security guard came out and told me I couldn't park there, though there were no other cars at all. When I pushed back, he told me to just keep driving around the roundabout. The No Parking rule was surely made so that people getting in and out of cars at the hotel wouldn't be blocked. Instead, it ended up getting in the way of my friend getting into the car.
-- Example 2 (an illustration from Pastor Aaron): Long ago, a cat at a monastery kept making noise during worship, so the monks began tying it up before each service. When the cat died, they bought a new cat and tied it to a tree before worship, because the cat had to be tied up before worship. The means had become the end.
-### Tax collectors
-Jews who collected taxes and tolls for Rome (in Galilee, for Herod Antipas). Whatever they collected above the set amount was theirs to keep, so many of them overcharged people.
-
-So other Jews saw them as traitors to their own people and as unclean, and lumped them together with "sinners". People avoided even eating with them.
-
-Matthew (Levi) and Zacchaeus were tax collectors. Jesus eating with people like this was shocking at the time.
-### Yom Kippur
-"The Day of Atonement", the holiest day of the Jewish year, on the 10th day of the seventh month (September or October today) ([Leviticus 16](https://www.biblegateway.com/passage/?search=Leviticus+16&version=NIV); Leviticus 23:26-32).
-
-The Law tells the people to "deny yourselves" on this day, which Jews kept by fasting. It is the only fast the Law explicitly commands.
-
-Once a year, on this day only, the high priest entered the Most Holy Place and made atonement for the people's sins with the blood of a sacrifice, and a goat carrying the people's sins was sent away into the wilderness. Hebrews says Jesus, as both high priest and sacrifice, made atonement once for all, forever ([Hebrews 9:11-12](https://www.biblegateway.com/passage/?search=Hebrews+9%3A11-12&version=NIV)).`,
+    ko: `## 목차
+- 하늘나라를 잘 아시는 분
+- 비유를 말씀하신 배경
+- 하나님 나라: 작지만 자라나는 나무 (에스겔 31:1-14, 다니엘 4:11-12, 에스겔 17:22-23)
+- 하나님 나라: 보이지 않지만 커지는 반죽
+- 작음과 숨김이 이루어가는 위대한 이야기들: 하나님 나라`,
+    en: `## Outline
+- The One who knows the kingdom of heaven well
+- The background to the parables
+- The kingdom of God: a tree, small but growing (Ezekiel 31:1-14, Daniel 4:11-12, Ezekiel 17:22-23)
+- The kingdom of God: dough that rises unseen
+- Great stories brought about by the small and the hidden: the kingdom of God`,
   },
 
   /* 5. 선교 소식 (한 달에 한 번) ------------------------------------------ */
