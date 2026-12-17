@@ -84,6 +84,12 @@ a{color:var(--acc)}
 .mt .leaf{fill:var(--c1)}.mt .leaf2{fill:color-mix(in srgb,var(--c2) 26%,var(--c1))}.mt .wood{fill:none;stroke:color-mix(in srgb,var(--c2) 45%,var(--dk));stroke-linecap:round}.mt .fl{fill:var(--c2)}.mt .bird{fill:var(--dk)}.mt .birdp{fill:var(--paper)}
 .mt.grow{animation:grow 3.2s cubic-bezier(.3,.9,.3,1) .5s both;transform-box:fill-box;transform-origin:50% 100%}
 @keyframes grow{from{transform:scale(.02)}to{transform:scale(1)}}
+.seedfig{margin:18px 0;padding:14px 12px 10px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--c2) 7%,var(--paper))}
+.seedfig svg{display:block;width:100%;height:auto;margin:0 auto;max-width:440px}
+.seedfig text{font:600 12px var(--ko-sans);fill:var(--sub)}.seedfig .lb{font-size:15px;fill:var(--ink)}.seedfig .lb.strong{font-weight:800}.seedfig .sm{font-size:12px;fill:var(--sub)}
+.seedfig .rule path,.seedfig .hgt path{fill:none;stroke:var(--sub);stroke-width:1.4}
+.seedfig .rice{fill:#efe6cf;stroke:color-mix(in srgb,var(--dk) 30%,transparent)}.seedfig .ses{fill:#eadbb4;stroke:color-mix(in srgb,var(--dk) 30%,transparent)}.seedfig .mus{fill:#4a2a1c}.seedfig .shine{fill:#fff;opacity:.35}
+.seedfig figcaption{font-size:13.5px;line-height:1.5;color:var(--sub);text-align:center;margin:6px 0 12px}
 .growth{display:block;width:100%;max-width:560px;height:auto;margin:2px auto 14px}
 @media (prefers-reduced-motion:reduce){.mt.grow{animation:none}}
 .cv-k1{font:700 10px/1.2 var(--sans);letter-spacing:.08em}
@@ -413,6 +419,27 @@ function openNote(k){ const n=NOTES[k]; if(!n) return; document.querySelector(".
   const o=document.createElement("div"); o.className="pop"; o.innerHTML=`<div class="pop-card" role="dialog" aria-modal="true" aria-label="${esc(n.title)}"><button class="pop-x" aria-label="닫기">✕</button><h3>${esc(n.title)}</h3><div class="prose">${blocks(n.body).map(mdBlock).join("")}</div></div>`;
   o.addEventListener("click",e=>{ if(e.target===o||e.target.closest(".pop-x")) o.remove(); }); document.body.appendChild(o); o.querySelector(".pop-x").focus(); }
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") document.querySelector(".pop,.zoom")?.remove(); });
+const FIG_RE=/^!\[(겨자씨|mustard seed)\]$/i;
+function figure(tok){ return seedFig(); }
+function seedFig(){   // a mustard seed beside a sesame seed and a grain of rice, 30 times life size; then the grown plant beside a person
+  const L=(ko,en)=>P.lang==="en"?en:P.lang==="ko"?ko:ko+" · "+en, N=(ko,en)=>P.lang==="en"?en:ko, S=(en,m)=>P.lang==="both"?en+" · "+m:m, X=30;
+  const ticks=Array.from({length:11},(_,i)=>`<path d="M${20+i*X} 28 v${i%5?-7:-13}"/>`).join("");
+  return `<figure class="seedfig" role="img" aria-label="${esc(L("겨자씨는 지름 1~2mm, 무게 약 1mg인데 자라면 2~3m가 된다","A mustard seed is 1-2 mm across and weighs about 1 mg, yet grows to 2-3 m"))}">
+  <svg viewBox="0 0 380 218" aria-hidden="true">
+    <g class="rule"><path d="M20 28 H320"/>${ticks}</g>
+    <text x="20" y="11">0</text><text x="170" y="11" text-anchor="middle">5 mm</text><text x="320" y="11" text-anchor="end">1 cm</text>
+    <ellipse class="rice" cx="${20+3.3*X}" cy="62" rx="${3.3*X}" ry="${1.25*X}"/><text class="lb" x="${36+6.6*X}" y="60">${esc(N("쌀 한 톨","rice grain"))}</text><text class="sm" x="${36+6.6*X}" y="76">${esc(S("rice","6~7 mm · 20 mg"))}</text>
+    <path class="ses" d="M${20} ${128} C${20+0.4*X} ${128-1.05*X} ${20+2.2*X} ${128-1*X} ${20+3*X} ${128} C${20+2.2*X} ${128+1*X} ${20+0.4*X} ${128+1.05*X} 20 128 Z"/><text class="lb" x="${36+3*X}" y="126">${esc(N("참깨","sesame seed"))}</text><text class="sm" x="${36+3*X}" y="142">${esc(S("sesame","3 mm · 3 mg"))}</text>
+    <circle class="mus" cx="${20+0.75*X}" cy="186" r="${0.75*X}"/><circle class="shine" cx="${20+0.55*X}" cy="${186-0.25*X}" r="4"/><text class="lb strong" x="${36+1.5*X}" y="184">${esc(N("겨자씨","mustard seed"))}</text><text class="sm" x="${36+1.5*X}" y="200">${esc(S("mustard seed","1~2 mm · ~1 mg"))}</text>
+  </svg>
+  <figcaption>${esc(L("30배로 키운 그림이에요. 겨자씨 1,000알을 모아도 1~2 g, 종이 클립 하나 무게예요.","Drawn 30 times life size. A thousand mustard seeds weigh just 1-2 g, about one paper clip."))}</figcaption>
+  <svg viewBox="0 0 360 170" aria-hidden="true" class="mt">
+    <path d="M0 150 C120 144 240 152 360 146 L360 170 L0 170 Z" style="fill:var(--c2-soft)"/>
+    <g class="hgt"><path d="M40 150 V30 M34 30 h12 M34 150 h12"/></g><text class="sm" x="30" y="92" text-anchor="end" transform="rotate(-90 30 92)">2~3 m</text>
+    ${mustardTree(150,150,1)}
+    <g style="fill:var(--dk)"><circle cx="262" cy="73" r="8"/><path d="M252 86 q10 -5 20 0 l3 34 h-6 l-2 -12 l-2 42 h-5 l-1 -26 l-1 26 h-5 l-2 -42 l-2 12 h-6 Z"/></g><text class="sm" x="284" y="112">1.7 m</text>
+  </svg>
+  <figcaption>${esc(L("그런데 몇 달 만에 사람 키보다 큰 나무가 돼요. 1,000배 넘게 자라요.","Yet in a few months it grows taller than a person: over 1,000 times its size."))}</figcaption></figure>`; }
 function blocks(text){ return String(text||"").trim().split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean); }
 function mdBlock(b){
   const lines=b.split("\n");
@@ -421,7 +448,8 @@ function mdBlock(b){
   let para=[];
   const flushP=()=>{ if(para.length){ html+=`<p>${para.map(inline).join("<br>")}</p>`; para=[]; } };
   for(const l of lines){
-    if(/^##\s+/.test(l)){ flush(); flushP(); html+=`<h3>${inline(l.replace(/^##\s+/,""))}</h3>`; }
+    if(FIG_RE.test(l.trim())){ flush(); flushP(); html+=figure(l.trim()); }
+    else if(/^##\s+/.test(l)){ flush(); flushP(); html+=`<h3>${inline(l.replace(/^##\s+/,""))}</h3>`; }
     else if(/^[-•*]\s+/.test(l)){ flushP(); list.push(l.replace(/^[-•*]\s+/,"")); }
     else { flush(); para.push(l); }
   }
@@ -433,7 +461,7 @@ function bilingual(obj){
   if(!ko.length||!en.length) return (ko.length?ko:en).map(mdBlock).join("");   // only one language written: show it in every mode
   if(P.lang==="ko") return ko.map(mdBlock).join("");
   if(P.lang==="en") return en.map(mdBlock).join("");
-  if(ko.length===en.length) return ko.map((k,i)=>`<div class="pair"><div>${mdBlock(k)}</div><div class="en">${mdBlock(en[i])}</div></div>`).join("");
+  if(ko.length===en.length) return ko.map((k,i)=>FIG_RE.test(k)&&FIG_RE.test(en[i])?mdBlock(k):`<div class="pair"><div>${mdBlock(k)}</div><div class="en">${mdBlock(en[i])}</div></div>`).join("");
   return `<span class="lang-tag">한국어</span>${ko.map(mdBlock).join("")}<hr style="border:0;border-top:1px solid var(--line);margin:1.2em 0"><span class="lang-tag">English</span>${en.map(mdBlock).join("")}`;
 }
 const pick = o => (o && typeof o==="object") ? (P.lang==="en" ? o.en : P.lang==="ko" ? o.ko : `${o.ko} · ${o.en}`) : (o||"");
