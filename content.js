@@ -185,7 +185,7 @@ It reminded me of the days before we started Only Jesus Church, when I used to m
     //   main: 첫 화면 위쪽과 큰 띠 색 (글씨는 흰 종이색)
     //   second: 번갈아 나오는 띠 색 (글씨는 dark 색) — 밝은 편이 좋아요
     //   dark: 글씨, 양, 아래쪽 바 색 — 아주 어두운 색
-    colors: { main: "#5c1530", second: "#b08050", dark: "#2a1712" },   // 포도주 · 가죽부대 · 짙은 포도 껍질
+    colors: { main: "#465420", second: "#d9a62e", dark: "#2b2010" },   // 겨자 나무 잎 · 겨자 · 겨자씨 (크림색 바탕은 누룩 넣은 반죽)
     preacher: "",
     ko: `## 목차
 - 하늘나라를 잘 아시는 분
