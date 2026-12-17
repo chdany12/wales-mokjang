@@ -158,6 +158,12 @@ a{color:var(--acc)}
 .verse sup{color:var(--acc);font:700 .62em/1 var(--sans);margin-right:5px}
 .note{color:var(--sub);font-size:12px;margin-top:10px}
 .tools{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:12px}
+.fs-float{position:fixed;z-index:30;right:max(12px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));margin:0;gap:0;
+  background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;box-shadow:0 4px 14px rgba(20,10,8,.22);overflow:hidden}
+.fs-float .btn{border:0;padding:11px 14px;min-width:48px;min-height:44px}
+.fs-float .btn+.btn{border-left:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+.fs-float .btn:active{background:var(--c2-soft)}
+.pg:has(.fs-float){padding-bottom:84px}
 .btn{font:700 13px/1 var(--sans);letter-spacing:.04em;border:1.5px solid currentColor;padding:8px 12px;min-width:44px}
 .btn[aria-pressed=true],.btn.primary{background:var(--pi);color:var(--pb);border-color:var(--pi)}
 
@@ -564,7 +570,7 @@ function langSeg(){
   return `<div class="seg" role="group" aria-label="언어">${[["ko","한"],["both","BOTH"],["en","EN"]].map(([v,l])=>`<button aria-pressed="${P.lang===v}" data-lang="${v}">${l}</button>`).join("")}</div>`;
 }
 function fsLabel(){ return P.lang==="en"?"A":"가"; }
-function fsTools(key){ const g=fsLabel(); return `<div class="tools"><button class="btn" data-fs="${key}" data-d="-1" aria-label="글자 작게 · Smaller text">${g}−</button><button class="btn" data-fs="${key}" data-d="1" aria-label="글자 크게 · Larger text">${g}+</button></div>`; }
+function fsTools(key){ const g=fsLabel(); return `<div class="tools fs-float" role="group" aria-label="글자 크기 · Text size"><button class="btn" data-fs="${key}" data-d="-1" aria-label="글자 작게 · Smaller text">${g}−</button><button class="btn" data-fs="${key}" data-d="1" aria-label="글자 크게 · Larger text">${g}+</button></div>`; }
 
 function fmtDate(s){ if(!s) return ""; const d=new Date(s+"T00:00:00"); return d.toLocaleDateString("ko-KR",{year:"numeric",month:"long",day:"numeric",weekday:"short"}); }
 function monthLabel(m){ if(!m) return ""; const [y,mo]=m.split("-"); return `${y}년 ${+mo}월`; }
