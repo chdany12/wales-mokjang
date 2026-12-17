@@ -432,14 +432,14 @@ function seedFig(){   // a mustard seed beside a sesame seed and a grain of rice
     <path class="ses" d="M${20} ${128} C${20+0.4*X} ${128-1.05*X} ${20+2.2*X} ${128-1*X} ${20+3*X} ${128} C${20+2.2*X} ${128+1*X} ${20+0.4*X} ${128+1.05*X} 20 128 Z"/><text class="lb" x="${36+3*X}" y="126">${esc(N("참깨","sesame seed"))}</text><text class="sm" x="${36+3*X}" y="142">${esc(S("sesame","3 mm · 3 mg"))}</text>
     <circle class="mus" cx="${20+0.75*X}" cy="186" r="${0.75*X}"/><circle class="shine" cx="${20+0.55*X}" cy="${186-0.25*X}" r="4"/><text class="lb strong" x="${36+1.5*X}" y="184">${esc(N("겨자씨","mustard seed"))}</text><text class="sm" x="${36+1.5*X}" y="200">${esc(S("mustard seed","1~2 mm · ~1 mg"))}</text>
   </svg>
-  <figcaption>${esc(L("30배로 키운 그림이에요. 겨자씨 1,000알을 모아도 1~2 g, 종이 클립 하나 무게예요.","Drawn 30 times life size. A thousand mustard seeds weigh just 1-2 g, about one paper clip."))}</figcaption>
+  <figcaption>${esc(L("30배 확대 · 겨자씨 1,000알 ≈ 1~2 g (클립 하나)","30× actual size · 1,000 seeds ≈ 1–2 g (one paper clip)"))}</figcaption>
   <svg viewBox="0 0 360 170" aria-hidden="true" class="mt">
     <path d="M0 150 C120 144 240 152 360 146 L360 170 L0 170 Z" style="fill:var(--c2-soft)"/>
     <g class="hgt"><path d="M40 150 V30 M34 30 h12 M34 150 h12"/></g><text class="sm" x="30" y="92" text-anchor="end" transform="rotate(-90 30 92)">2~3 m</text>
     ${mustardTree(150,150,1)}
     <g style="fill:var(--dk)"><circle cx="262" cy="73" r="8"/><path d="M252 86 q10 -5 20 0 l3 34 h-6 l-2 -12 l-2 42 h-5 l-1 -26 l-1 26 h-5 l-2 -42 l-2 12 h-6 Z"/></g><text class="sm" x="284" y="112">1.7 m</text>
   </svg>
-  <figcaption>${esc(L("그런데 몇 달 만에 사람 키보다 큰 나무가 돼요. 1,000배 넘게 자라요.","Yet in a few months it grows taller than a person: over 1,000 times its size."))}</figcaption></figure>`; }
+  <figcaption>${esc(L("몇 달 뒤 2~3 m · 1,000배 넘게 자람","A few months later: 2–3 m, over 1,000×"))}</figcaption></figure>`; }
 function blocks(text){ return String(text||"").trim().split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean); }
 function mdBlock(b){
   const lines=b.split("\n");
