@@ -7,10 +7,10 @@ window.MOKJANG = {
   // 사이트 내용은 구글 문서 네 개와 시트 하나에서 고쳐요. 못 읽거나 비어 있으면 아래 내용이 보여요.
   //   칼럼 문서: https://docs.google.com/document/d/1MX3gg4U6R2ufe1E5ZPflGKLtmcAFjZGkV77xMtPlPYs/edit
   //   찬양 문서: https://docs.google.com/document/d/1Qepdpo6d-4R0PlYrIdlrVnZxpSUVyqKVqjGWvlrnWk4/edit
-  //   설교 문서: https://docs.google.com/document/d/1rYnxf_h1A88x0-JniYpdO_lrYMkrsEBeQbDRsALSen0/edit
+  //   설교 문서: https://docs.google.com/document/d/1l8hX6BU-Ow32YmG0d_Xu-i_pPZRCmbP3e1zZlNaZbV4/edit
   //   광고 문서: https://docs.google.com/document/d/1ZwDMTxl6ugWBCZSPwfaQr5PWrSs7ceN4iseEHtilt2o/edit
   //   목자용 시트: https://docs.google.com/spreadsheets/d/1NRfxkgr7r-qTY9JmCsVMd7cRt4g_5sMOV8aZ9lgM1_w/edit
-  sheets: { main: "1NRfxkgr7r-qTY9JmCsVMd7cRt4g_5sMOV8aZ9lgM1_w", columnDoc: "1MX3gg4U6R2ufe1E5ZPflGKLtmcAFjZGkV77xMtPlPYs", songDoc: "1Qepdpo6d-4R0PlYrIdlrVnZxpSUVyqKVqjGWvlrnWk4", sermonDoc: "1rYnxf_h1A88x0-JniYpdO_lrYMkrsEBeQbDRsALSen0", newsDoc: "1ZwDMTxl6ugWBCZSPwfaQr5PWrSs7ceN4iseEHtilt2o" },
+  sheets: { main: "1NRfxkgr7r-qTY9JmCsVMd7cRt4g_5sMOV8aZ9lgM1_w", columnDoc: "1MX3gg4U6R2ufe1E5ZPflGKLtmcAFjZGkV77xMtPlPYs", songDoc: "1Qepdpo6d-4R0PlYrIdlrVnZxpSUVyqKVqjGWvlrnWk4", sermonDoc: "1l8hX6BU-Ow32YmG0d_Xu-i_pPZRCmbP3e1zZlNaZbV4", newsDoc: "1ZwDMTxl6ugWBCZSPwfaQr5PWrSs7ceN4iseEHtilt2o" },
   name: "웨일즈 목장",
   nameEn: "Wales",                            // 첫 화면의 큰 영어 이름
   church: "오예교회",
@@ -188,61 +188,31 @@ It reminded me of the days before we started Only Jesus Church, when I used to m
     colors: { main: "#465420", second: "#d9a62e", dark: "#2b2010" },   // 겨자 나무 잎 · 겨자 · 겨자씨 (크림색 바탕은 누룩 넣은 반죽)
     art: "mustard",   // 이번 주 그림 (겨자씨와 겨자 나무). 이 파일의 week 주에만 보여요. 비우면 그림 없음
     preacher: "",
-    ko: `## 누가 이 비유를 말씀하시나: 헨리 포드 이야기
-- 한 정비사가 차가 고장 나서 길에서 고치고 있었습니다. 한 노인이 다가와 "도와드릴까요?" 하고 묻자, 정비사는 "제가 정비사인데요" 하며 거절했습니다.
-- 그런데 그 노인은 그 차를 설계한 헨리 포드였습니다. 정비사가 아무리 실력이 좋아도, 차를 만든 사람은 금방 고칩니다. (흔히 전해지는 이야기입니다.)
-- 예수님이 하나님 나라를 무엇에 비길까 물으실 때([누가복음 13:18](https://www.biblegateway.com/passage/?search=Luke+13%3A18&version=RNKSV)), 말씀하시는 분은 하나님 나라를 이 땅에 가져오신 분, 그 나라를 만드시고 다스리시는 주인이십니다.
-- 그분이 하나님 나라를 겨자씨와 누룩에 비유하십니다.
+    ko: `## 비유를 말씀하시는 분
+- 길에서 차를 고치던 정비사에게 한 노인이 도와주겠다고 했는데, 그 노인은 차를 설계한 헨리 포드였다는 이야기가 있습니다. 만든 사람이 가장 잘 압니다.
+- 하나님 나라를 무엇에 비길지 말씀하시는 분은 그 나라를 이 땅에 가져오신 주인, 예수님이십니다([누가복음 13:18-21](https://www.biblegateway.com/passage/?search=Luke+13%3A18-21&version=RNKSV)).
 
-## 배경 1: 너무 작아 보이는 시작
-- 누가복음은 세례 요한의 탄생으로 시작합니다. 요한은 메시아, 하나님의 어린양이 오신다고 외쳤습니다.
-- 예수님이 오시고, 성령께서 예수님을 광야로 이끄시고, 예수님은 사탄의 시험을 이기십니다. 이제 무언가 크게 일어날 것 같은데, 겉으로는 별일이 없어 보입니다.
-- 사실 하늘나라는 이미 이 땅에 쳐들어오기 시작했습니다. 예수님은 병든 사람을 고치시고 "하나님 나라가 왔다"고 전하셨습니다.
-- 하지만 많은 사람이 메시아가 로마를 무너뜨리는 군사적인 승리를 가져오리라 기대했습니다. 세례 요한조차 옥에서 제자들을 보내 "오실 그분이 선생님이십니까?" 하고 물었습니다([누가복음 7:18-23](https://www.biblegateway.com/passage/?search=Luke+7%3A18-23&version=RNKSV), [마태복음 11:2-6](https://www.biblegateway.com/passage/?search=Matthew+11%3A2-6&version=RNKSV)).
-- 예수님은 죄와 죽음에서, 우리 마음 깊은 곳에서부터 우리를 자유롭게 하러 오셨습니다. 그런데 겉으로는 아무것도 바뀌지 않은 것처럼 보였습니다.
-- 우리 마음도 그렇습니다. 빛이신 분이 내 마음에 계시는데도, 여전히 내 안에 어둠이 있는 것처럼 느껴집니다.
+## 너무 작아 보이는 시작
+- 예수님이 오셨지만 사람들이 기대한 로마를 무너뜨리는 승리는 없었습니다. 세례 요한조차 "오실 그분이 선생님이십니까?" 하고 물었습니다([누가복음 7:18-23](https://www.biblegateway.com/passage/?search=Luke+7%3A18-23&version=RNKSV)).
+- [[바리새인]]들은 계속 예수님과 다투었고, 이번에는 [[안식일]]에 병을 고치신 일이 문제가 되었습니다([누가복음 13:10-17](https://www.biblegateway.com/passage/?search=Luke+13%3A10-17&version=RNKSV)).
+- 사람들은 1975년 북베트남 탱크가 [[대통령궁]] 문을 밀고 들어간 날 같은 승리를 기대했습니다. 하지만 하나님 나라는 그렇게 오지 않습니다.
 
-## 배경 2: 바리새인과의 계속되는 논쟁
-- [[바리새인]]들은 손 씻는 의식, 금식 문제로 계속 예수님께 시비를 걸었습니다.
-- 이번 본문 바로 앞에서 예수님은 [[안식일]]에 18년 동안 허리가 굽어 있던 여자를 고치셨고, 회당장은 화를 냈습니다([누가복음 13:10-17](https://www.biblegateway.com/passage/?search=Luke+13%3A10-17&version=RNKSV)).
-- 이에 대해 예수님은 하나님 나라가 독립기념일이나 해방의 날처럼 한순간에 눈에 보이게 오지 않는다고 하십니다.
-- (덧붙이는 예) 1975년 베트남 전쟁이 끝나던 날, 북베트남 탱크가 남베트남 [[대통령궁]]의 문을 밀고 들어갔습니다. 지금 박물관이 된 그 건물에 그 사진이 걸려 있습니다. 베트남 공산당에게는 승리의 날이었습니다.
-- 사람들이 기다린 메시아의 날이 바로 이런 모습이었습니다. 하지만 예수님은 하나님 나라가 겨자씨처럼 온다고 하십니다.
-
-## 겨자씨
-- [[겨자씨]]는 당시 사람들이 밭에 심는 씨 가운데 가장 작은 씨로 알려져 있었습니다. 그런데 자라면 새들이 가지에 깃들 만큼 큰 나무가 됩니다([누가복음 13:18-19](https://www.biblegateway.com/passage/?search=Luke+13%3A18-19&version=RNKSV)).
-- 성경에서 나무는 자주 한 나라와 그 나라의 삶을 나타냅니다. 나라가 생기고, 자라고, 무너지는 모습을 나무로 보여줍니다([[나무와 나라]]).
-- 그래서 예수님이 하나님 나라를 나무에 비유하신 것은 잘 어울립니다. 다니엘서도 세상 나라들이 차례로 일어났다 무너지고, 마지막에 하나님이 세우신 나라가 영원히 선다고 말합니다([[다니엘서의 나라들]]).
+## 겨자씨와 누룩
+- [[겨자씨]]는 가장 작은 씨였지만 새들이 깃드는 나무가 됩니다. 성경에서 나무는 자주 한 나라를 나타냅니다([[나무와 나라]], [[다니엘서의 나라들]]).
+- [[누룩]]은 보통 죄를 가리키지만, 여기서는 보이지 않게 온 반죽에 퍼지는 하나님 나라입니다.
+- 둘 다 거의 보이지 않을 만큼 작지만, 계속 자라고 퍼집니다.
 
 ![겨자씨]
 
-## 누룩
-- 성경에서 [[누룩]]은 보통 죄를 가리킵니다. 예수님도 바리새인들의 누룩, 곧 위선을 조심하라고 하셨습니다([누가복음 12:1](https://www.biblegateway.com/passage/?search=Luke+12%3A1&version=RNKSV)).
-- 하지만 여기서는 하나님 나라를 말합니다. 여자가 누룩을 가루 서 말 속에 넣었더니 온 덩이가 부풀어 올랐습니다([누가복음 13:20-21](https://www.biblegateway.com/passage/?search=Luke+13%3A20-21&version=RNKSV)).
-- 겨자씨와 누룩 둘 다 거의 보이지 않을 만큼 작지만, 계속 자라고 퍼집니다.
+## 이미 자라고 있는 하나님 나라
+- 그 열매는 이미 세상 곳곳에서 보입니다. 모든 대륙으로 퍼진 교회, 약한 사람을 돌본 병원과 고아원, 노예제 폐지와 교육, 그리고 한국의 학교와 병원까지([[세계로 퍼진 교회]], [[약한 사람을 돌본 교회]], [[노예제 폐지와 교육]], [[한국 교회의 열매]]).
+- 우리 안에서도 마찬가지입니다. 우리는 한순간에 바뀌지 않고, 작은 것이 점점 자라고 강해집니다([[성화]]).
+- 오순절, [[1907년 평양 대부흥]], [[애즈베리 부흥]] 같은 눈에 보이는 [[부흥]]도, 그 핵심은 기적보다 회개와 삶의 변화입니다([[조나단 에드워즈]]).
 
-## 이미 보이는 하나님 나라의 열매
-- 하나님 나라는 지금도 자라고 있고, 그 영향은 이미 세상 곳곳에서 보입니다.
-- 기독교는 한 민족이나 나라에 묶이지 않고 모든 대륙으로 퍼졌고, 지금은 아프리카와 중국에서 빠르게 자라고 있습니다([[세계로 퍼진 교회]]).
-- 모든 사람이 하나님의 형상이라는 믿음은 약한 사람을 돌보는 일로 이어졌습니다. 버려진 아기와 고아를 돌보고, 병원을 세우고, 전염병이 돌 때 아픈 사람 곁에 남았습니다([[약한 사람을 돌본 교회]]).
-- 노예 무역 폐지, 학교와 대학교, 시각장애인 교육과 여성 교육도 그 열매입니다([[노예제 폐지와 교육]]).
-- 한국도 그렇습니다. 선교사들이 세운 병원과 학교, 여성 교육이 지금의 한국에 큰 영향을 주었습니다([[한국 교회의 열매]]).
-
-## 우리 안에서도: 조금씩, 그러나 분명히
-- 우리는 슈퍼히어로처럼 한순간에 확 바뀌지 않습니다. 계단을 뛰어오르듯 변하지도 않습니다.
-- [[성화]]도 그렇습니다. 작은 것이 점점 커지고, 작은 것이 점점 강해지고, 결국 드러납니다.
-
-## 부흥
-- 우리는 눈에 보이는 [[부흥]]을 자주 이야기합니다. 베드로의 설교에 3,000명이 회개한 오순절([사도행전 2:37-41](https://www.biblegateway.com/passage/?search=Acts+2%3A37-41&version=RNKSV)), [[1907년 평양 대부흥]], 그리고 최근 미국의 [[애즈베리 부흥]] 같은 일입니다.
-- 부흥은 기적이나 방언보다, 사람들이 실제로 죄를 회개하고, 말씀과 예수님을 더 알고 싶어 하고, 삶이 바뀌는 것입니다. [[조나단 에드워즈]]는 무엇이 참된 부흥인지 어떻게 분별하는지 글로 남겼습니다.
-
-## 결론: 작아도 괜찮습니다
-- 이 말씀은 우리에게 큰 위로가 됩니다. 우리가 변하지 않는 것 같아도, 우리는 변하고 있습니다. 하나님은 이미 우리 안에 놀라운 일, 겨자씨를 심으셨습니다.
-- 우리 교회와 사역이 작아 보여도, 하나님은 우리를 향한 큰 계획을 갖고 계십니다. 하나님이 정하신 일은 반드시 이루십니다.
-- 예수님도 [[구유]]에서 태어나셨습니다.
-- 목사님은 [[레슬리 뉴비긴]]이 전한 이야기로 설교를 마치셨습니다. 인도의 한 마을에서 25가정이 하나님께 돌아왔습니다. 한 사람이 우물을 판 일에서 시작해, 한 가정이 성경을 샀습니다. 그 마을에서는 책을 베란다에 나가 소리 내어 읽었기 때문에 이웃들이 함께 말씀을 듣게 되었고, 결국 온 마을이 예수님께 돌아왔습니다.
-- 작아도 괜찮습니다. 하나님은 평범하고, 작고, 보이지 않는 것 같은 내 삶을 돌보십니다. 그리고 그것이 보이지 않는 게 아니라고, 하나님이 큰일을 하고 계시고 그 나라를 가져오고 계시다고 말씀하십니다.
-- 그래서 하나님은 우리의 평범한 하루 속에서 하나님의 뜻과 나라를 구하라고 우리를 초대하십니다([마태복음 6:33](https://www.biblegateway.com/passage/?search=Matthew+6%3A33&version=RNKSV)).
+## 작아도 괜찮습니다
+- 우리가 변하지 않는 것 같아도 하나님은 이미 우리 안에 겨자씨를 심으셨습니다. 우리 교회와 사역이 작아 보여도, 하나님은 정하신 일을 반드시 이루십니다.
+- 예수님도 [[구유]]에서 태어나셨습니다. [[레슬리 뉴비긴]]이 전한 인도의 한 마을도, 우물 하나와 성경 한 권에서 시작해 온 마을이 예수님께 돌아왔습니다.
+- 하나님은 작고 평범한 내 삶을 돌보시고, 그 안에서 그 나라를 이루고 계십니다. 그러니 오늘 하루 속에서 하나님의 뜻과 나라를 구합시다([마태복음 6:33](https://www.biblegateway.com/passage/?search=Matthew+6%3A33&version=RNKSV)).
 
 ## 더 알아보기
 ### 바리새인
@@ -355,61 +325,31 @@ It reminded me of the days before we started Only Jesus Church, when I used to m
 스코틀랜드 출신 선교사이자 신학자입니다(1909~1998). 약 40년 가까이 인도에서 사역했고, 남인도교회의 마두라이 주교를 지냈습니다.
 
 영국으로 돌아온 뒤에는 서구 사회도 선교지라고 말하며 복음과 문화에 관한 책을 많이 썼습니다. 대표작으로 「다원주의 사회에서의 복음」(The Gospel in a Pluralist Society, 1989)이 있습니다.`,
-    en: `## Who is telling the parable: the Henry Ford story
-- A mechanic's car broke down, and he was fixing it by the road. An old man came over and asked, "Can I help?" The mechanic said no: he was a mechanic.
-- But the old man was Henry Ford, the man who designed the car. However good the mechanic was, the one who made the car could fix it in a moment. (It's a well-known story.)
-- When Jesus asks what the kingdom of God is like and what to compare it to ([Luke 13:18](https://www.biblegateway.com/passage/?search=Luke+13%3A18&version=NIV)), the one speaking is the one who brought the kingdom of God down to us: its maker and its owner.
-- And He compares the kingdom of God to a mustard seed and to yeast.
+    en: `## The one telling the parable
+- There's a story about a mechanic fixing his car by the road. An old man offered to help, and he turned out to be Henry Ford, who designed the car. The maker knows best.
+- The one who tells us what the kingdom of God is like is its owner, Jesus, who brought it to earth ([Luke 13:18-21](https://www.biblegateway.com/passage/?search=Luke+13%3A18-21&version=NIV)).
 
-## Context 1: a start that looked far too small
-- Luke begins with the birth of John the Baptist, who announced that the Messiah, the Lamb of God, was coming.
-- Jesus comes, the Spirit leads Him into the wilderness, and He defeats Satan's temptations. Something big should happen now, but on the surface nothing seems to.
-- In fact heaven's invasion of earth had already begun. Jesus was healing the sick and preaching that the kingdom of God had come.
-- But many expected the Messiah to bring a military victory that would overthrow Rome. Even John the Baptist, in prison, sent his disciples to ask, "Are you the one who is to come?" ([Luke 7:18-23](https://www.biblegateway.com/passage/?search=Luke+7%3A18-23&version=NIV), [Matthew 11:2-6](https://www.biblegateway.com/passage/?search=Matthew+11%3A2-6&version=NIV)).
-- Jesus came to set us free from sin and death, from deep within our hearts. Yet on the outside it looked as if nothing had changed.
-- Our hearts are like that too. Though the Light Himself has made my heart His home, it can feel as if there is still darkness in me.
+## A start that looked far too small
+- Jesus came, but there was no victory over Rome like people expected. Even John the Baptist asked, "Are you the one who is to come?" ([Luke 7:18-23](https://www.biblegateway.com/passage/?search=Luke+7%3A18-23&version=NIV)).
+- The [[Pharisees]] kept fighting Jesus, and this time it was over healing on the [[Sabbath]] ([Luke 13:10-17](https://www.biblegateway.com/passage/?search=Luke+13%3A10-17&version=NIV)).
+- People expected a victory like the day North Vietnamese tanks drove through the gates of the [[Presidential Palace]] in 1975. But the kingdom of God doesn't come like that.
 
-## Context 2: the ongoing fight with the Pharisees
-- The [[Pharisees]] kept picking fights with Jesus: over ritual hand washing, over fasting.
-- Just before these parables, Jesus healed a woman who had been bent over for 18 years, on the [[Sabbath]], and the synagogue leader was angry ([Luke 13:10-17](https://www.biblegateway.com/passage/?search=Luke+13%3A10-17&version=NIV)).
-- In response, Jesus says the kingdom of God does not arrive all at once and in plain sight, like an Independence Day or a day of liberation.
-- (An added example) On the day the Vietnam War ended in 1975, North Vietnamese tanks drove through the gates of the South Vietnamese [[Presidential Palace]]. That building is now a museum, and the photo hangs there. It was a day of triumph for the Vietnamese Communist Party.
-- That is what people expected the Messiah's day to look like. But Jesus says the kingdom of God comes like a mustard seed.
-
-## The mustard seed
-- The [[mustard seed]] was known as the smallest seed people sowed in their fields. Yet it grows into a tree big enough for birds to perch in its branches ([Luke 13:18-19](https://www.biblegateway.com/passage/?search=Luke+13%3A18-19&version=NIV)).
-- In the Bible, a tree often stands for a nation and its life: how a nation is born, how it grows, how it falls ([[Trees and kingdoms]]).
-- So it fits that Jesus compares the kingdom of God to a tree. Daniel, too, says the kingdoms of the world will rise and fall one after another, and in the end the kingdom God sets up will stand forever ([[The kingdoms in Daniel]]).
+## The mustard seed and the yeast
+- The [[mustard seed]] was the smallest seed, yet it becomes a tree where birds nest. In the Bible a tree often stands for a nation ([[Trees and kingdoms]], [[The kingdoms in Daniel]]).
+- [[Yeast]] usually stands for sin, but here it is the kingdom of God spreading unseen through the whole batch.
+- Both are almost invisible, but they keep growing and spreading.
 
 ![mustard seed]
 
-## Yeast
-- In the Bible, [[yeast]] usually stands for sin. Jesus Himself warned about the yeast of the Pharisees, which is hypocrisy ([Luke 12:1](https://www.biblegateway.com/passage/?search=Luke+12%3A1&version=NIV)).
-- But here it stands for the kingdom of God. A woman mixed yeast into three measures of flour, and the whole batch rose ([Luke 13:20-21](https://www.biblegateway.com/passage/?search=Luke+13%3A20-21&version=NIV)).
-- Both the mustard seed and the yeast are almost invisible, but they keep growing and spreading.
+## A kingdom already growing
+- Its fruit can already be seen around the world: a church on every continent, hospitals and orphanages for the weak, the end of slavery, education, and schools and hospitals in Korea ([[A church in every nation]], [[A church that cared for the weak]], [[Abolition and education]], [[Fruit in Korea]]).
+- It's the same in us. We don't change in an instant; small things grow larger and stronger ([[Sanctification]]).
+- Even revivals people can see, like Pentecost, the [[1907 Pyongyang Revival]] and the [[Asbury Revival]], are at heart about repentance and changed lives more than miracles ([[Revival]], [[Jonathan Edwards]]).
 
-## The kingdom's fruit we can already see
-- The kingdom of God is still growing, and its effects can already be seen all over the world.
-- Christianity is not tied to one people or nation. It has spread to every continent, and today it is growing fast in Africa and China ([[A church in every nation]]).
-- The belief that every person bears God's image led to care for the weak: taking in abandoned babies and orphans, building hospitals, and staying with the sick during plagues ([[A church that cared for the weak]]).
-- The end of the slave trade, schools and universities, education for the blind and for women are fruit of it too ([[Abolition and education]]).
-- Korea as well: the hospitals, schools and women's education that missionaries started shaped the Korea we know ([[Fruit in Korea]]).
-
-## In us too: little by little, but surely
-- We don't change in an instant like a superhero. We don't change in sudden steps either.
-- [[Sanctification]] is like that. Small things grow larger, small things grow stronger, and in the end they show.
-
-## Revival
-- We often talk about [[revival]] that people can see: Pentecost, when 3,000 people repented at Peter's sermon ([Acts 2:37-41](https://www.biblegateway.com/passage/?search=Acts+2%3A37-41&version=NIV)), the [[1907 Pyongyang Revival]], and the recent [[Asbury Revival]] in America.
-- Revival is less about miracles or speaking in tongues and more about people truly repenting of their sins, wanting to know the Word and Jesus more, and changed lives. [[Jonathan Edwards]] wrote about how to tell a true revival from a false one.
-
-## Conclusion: it's okay to be small
-- This gives us great comfort. Even when it seems we aren't changing, we are. God has already planted something amazing in us: a mustard seed.
-- Even if our church and our ministry look small, God has great plans for us. When He has decided something, He will bring it to pass.
-- Jesus Himself was born in a [[manger]].
-- The pastor closed with a story told by [[Lesslie Newbigin]]. In a village in India, 25 families came to God. It began with a man who dug a well, and then a family bought a Bible. In that village people read books out loud on their verandas, so the neighbours heard the Word too, and in the end the whole village came to Jesus.
-- It's okay to be small. God cares about my ordinary, small, seemingly invisible life. And He tells us it is not invisible: He is doing great things and bringing His kingdom.
-- So He invites us to seek His will and His kingdom in our humble daily lives ([Matthew 6:33](https://www.biblegateway.com/passage/?search=Matthew+6%3A33&version=NIV)).
+## It's okay to be small
+- Even when it seems we aren't changing, God has already planted a mustard seed in us. Even if our church and ministry look small, God will bring to pass what He has decided.
+- Jesus Himself was born in a [[manger]]. And in the Indian village [[Lesslie Newbigin]] told of, one well and one Bible led to the whole village coming to Jesus.
+- God cares about my small, ordinary life and is bringing His kingdom in it. So let's seek His will and His kingdom in our everyday lives ([Matthew 6:33](https://www.biblegateway.com/passage/?search=Matthew+6%3A33&version=NIV)).
 
 ## Read more
 ### Pharisees
