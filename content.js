@@ -144,10 +144,37 @@ It reminded me of the days before we started Only Jesus Church, when I used to m
   //   - 비워두면 그 번역은 "OO으로 보기" 링크 버튼으로 나옵니다.
   scripture: {
     ref: "누가복음 13:10-21",
-    // bible.com에서 복사. 한 줄에 한 절, 앞에 절 번호. Message처럼 여러 절이 묶이면 "34-35 본문".
-    새번역: ``,
-    NIV: ``,
-    MSG: ``,
+    // bible.com에서 복사 (2026-12-16). 한 줄에 한 절, 앞에 절 번호. Message처럼 여러 절이 묶이면 "34-35 본문".
+    새번역: `10 예수께서 안식일에 회당에서 가르치고 계셨다.
+11 그런데 거기에 열여덟 해 동안이나 병마에 시달리고 있는 여자가 있었는데, 그는 허리가 굽어 있어서, 몸을 조금도 펼 수 없었다.
+12 예수께서는 이 여자를 보시고, 가까이 불러서 말씀하시기를, “여자야, 너는 병에서 풀려났다” 하시고,
+13 그 여자에게 손을 얹으셨다. 그러자 그 여자는 곧 허리를 펴고, 하나님께 영광을 돌렸다.
+14 그런데 회당장은, 예수께서 안식일에 병을 고치신 것에 분개하여 무리에게 말하였다. “일을 해야 할 날이 엿새가 있으니, 엿새 가운데서 어느 날에든지 와서, 고침을 받으시오. 그러나 안식일에는 그렇게 하지 마시오.”
+15 주님께서 그에게 대답하셨다. “너희 위선자들아, 너희는 저마다 안식일에도 소나 나귀를 외양간에서 풀어내어, 끌고 나가서 물을 먹이지 않느냐?
+16 그렇다면, 아브라함의 딸인 이 여자가 열여덟 해 동안이나 사탄에게 매여 있었으니, 안식일에라도 이 매임을 풀어 주어야 하지 않겠느냐?”
+17 예수께서 이 말씀을 하시니, 그를 반대하던 사람들은 모두 부끄러워하였고, 무리는 모두 예수께서 하신 모든 영광스러운 일을 두고 기뻐하였다.
+18 예수께서 말씀하셨다. “하나님 나라는 무엇과 같은가? 그것을 무엇에다가 비길까?
+19 그것은 겨자씨의 다음 경우와 같다. 어떤 사람이 겨자씨를 가져다가 자기 정원에 심었더니, 자라서 나무가 되어, 공중의 새들이 그 가지에 깃들였다.”
+20 예수께서 다시 말씀하셨다. “하나님 나라를 무엇에다가 비길까?
+21 그것은 누룩의 다음 경우와 같다. 어떤 여자가 누룩을 가져다가, 가루 서 말 속에 섞어 넣었더니, 마침내 온통 부풀어올랐다.”`,
+    NIV: `10 On a Sabbath Jesus was teaching in one of the synagogues,
+11 and a woman was there who had been crippled by a spirit for eighteen years. She was bent over and could not straighten up at all.
+12 When Jesus saw her, he called her forward and said to her, “Woman, you are set free from your infirmity.”
+13 Then he put his hands on her, and immediately she straightened up and praised God.
+14 Indignant because Jesus had healed on the Sabbath, the synagogue leader said to the people, “There are six days for work. So come and be healed on those days, not on the Sabbath.”
+15 The Lord answered him, “You hypocrites! Doesn’t each of you on the Sabbath untie your ox or donkey from the stall and lead it out to give it water?
+16 Then should not this woman, a daughter of Abraham, whom Satan has kept bound for eighteen long years, be set free on the Sabbath day from what bound her?”
+17 When he said this, all his opponents were humiliated, but the people were delighted with all the wonderful things he was doing.
+18 Then Jesus asked, “What is the kingdom of God like? What shall I compare it to?
+19 It is like a mustard seed, which a man took and planted in his garden. It grew and became a tree, and the birds perched in its branches.”
+20 Again he asked, “What shall I compare the kingdom of God to?
+21 It is like yeast that a woman took and mixed into about sixty pounds of flour until it worked all through the dough.”`,
+    MSG: `10-13 He was teaching in one of the meeting places on the Sabbath. There was a woman present, so twisted and bent over with arthritis that she couldn’t even look up. She had been afflicted with this for eighteen years. When Jesus saw her, he called her over. “Woman, you’re free!” He laid hands on her and suddenly she was standing straight and tall, giving glory to God.
+14 The meeting-place president, furious because Jesus had healed on the Sabbath, said to the congregation, “Six days have been defined as work days. Come on one of the six if you want to be healed, but not on the seventh, the Sabbath.”
+15-16 But Jesus shot back, “You frauds! Each Sabbath every one of you regularly unties your cow or donkey from its stall, leads it out for water, and thinks nothing of it. So why isn’t it all right for me to untie this daughter of Abraham and lead her from the stall where Satan has had her tied these eighteen years?”
+17 When he put it that way, his critics were left looking quite silly and red-faced. The congregation was delighted and cheered him on.
+18-19 Then he said, “How can I picture God’s kingdom for you? What kind of story can I use? It’s like an acorn that a man plants in his front yard. It grows into a huge oak tree with thick branches, and eagles build nests in it.”
+20-21 He tried again. “How can I picture God’s kingdom? It’s like yeast that a woman works into enough dough for three loaves of bread—and waits while the dough rises.”`,
   },
 
   /* 4. 이번주 설교 요약 --------------------------------------------------- */
