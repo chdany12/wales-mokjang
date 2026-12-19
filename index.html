@@ -811,7 +811,7 @@ function sharing(){   // feeling words: "# half", "## group", then "한국어 | 
     l.startsWith("## ")?`<h4>${label(l.slice(3))}</h4>`:l.startsWith("# ")?`<h3>${label(l.slice(2))}</h3>`:`<ul>${l.split(",").map(word).join("")}</ul>`).join("");
   const c=D.sharing?.caution||{}, para=t=>`<p>${esc(t).replace(/\n/g,"<br>")}</p>`;
   const caution=(c.ko||c.en)?`<div class="feel-note" role="note">${P.lang==="en"?"":para(c.ko||c.en)}${P.lang==="ko"?"":para(c.en||c.ko)}</div>`:"";
-  readPage("나눔",`<h2>${esc(T2("지금 내 마음은 어떤가요?","How am I feeling right now?"))}</h2>${caution}<div class="feel">${body}</div>
+  readPage("나눔",`<h2>${esc(T2("지금 내 감정은 어떤가요?","How am I feeling right now?"))}</h2>${caution}<div class="feel">${body}</div>
     <p class="feel-src">${esc(T2("참고: 『비폭력대화』","Based on the book Nonviolent Communication"))}</p>`); }
 function T2(ko,en){ return P.lang==="en"?en:P.lang==="ko"?ko:ko+" · "+en; }
 function mission(){
