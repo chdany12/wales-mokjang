@@ -475,7 +475,7 @@ After returning to Britain he argued that the West itself was now a mission fiel
       en: `Some words sound like feelings but describe what you think someone did to you.
 Examples: ignored, rejected, manipulated, betrayed, misunderstood`,
     },
-    feelings: `# 내 요구가 충족되었을 때 | When my needs are met
+    feelings: `# 내 욕구가 충족되었을 때 | When my needs are met
 ## 기쁨 | Happy
 행복한 | happy, 기쁜 | glad, 유쾌한 | cheerful, 정말 기쁜 | delighted, 즐거운 | joyful, 흥겨운 | merry, 신난 | gleeful, 들뜬 | jubilant, 날아갈 듯한 | elated, 황홀한 | ecstatic, 가슴 벅찬 | overjoyed, 더없이 행복한 | blissful
 ## 평안 | Calm
