@@ -470,35 +470,59 @@ After returning to Britain he argued that the West itself was now a mission fiel
   /* 4-2. 나눔: 감정 단어 -------------------------------------------------- */
   // "# " = 큰 묶음, "## " = 작은 묶음, 그 아래는 "한국어 | English" 를 쉼표로 이어서 써요
   sharing: {
+    caution: {
+      ko: `느낌처럼 들리지만, 상대가 나에게 무엇을 했다고 생각하는지를 말하는 단어도 있습니다.
+예: 무시당한, 거절당한, 조종당한, 배신당한, 오해받은`,
+      en: `Some words sound like feelings but describe what you think someone did to you.
+Examples: ignored, rejected, manipulated, betrayed, misunderstood`,
+    },
     feelings: `# 마음이 채워졌을 때 | When my needs are met
-## 감사 | Thankful
-감사한 | grateful, 고마운 | thankful, 감동한 | moved, 뭉클한 | touched, 복된 | blessed
-## 기쁨 | Joyful
-기쁜 | glad, 행복한 | happy, 즐거운 | cheerful, 신나는 | excited, 뿌듯한 | proud, 만족스러운 | satisfied
-## 평안 | Peaceful
-평안한 | at peace, 차분한 | calm, 편안한 | comfortable, 홀가분한 | unburdened, 안심되는 | relieved, 여유로운 | unhurried
+## 행복 | Happy
+행복한 | happy, 기쁜 | glad, 명랑한 | cheerful, 아주 기쁜 | delighted, 기쁨에 찬 | joyful, 흥겨운 | merry, 신이 난 | gleeful, 환호하는 | jubilant, 들뜬 | elated, 황홀한 | ecstatic, 기뻐서 어쩔 줄 모르는 | overjoyed, 더없이 행복한 | blissful
+## 평온 | Calm
+차분한 | calm, 평화로운 | peaceful, 고요한 | serene, 잔잔한 | tranquil, 긴장이 풀린 | relaxed, 느긋한 | mellow, 침착한 | composed, 편안한 | comfortable, 근심 없는 | carefree, 조용한 | quiet
+## 만족 | Content
+흡족한 | contented, 만족한 | satisfied, 충만한 | fulfilled, 보람 있는 | gratified, 마음에 드는 | pleased, 안도한 | relieved, 상쾌한 | refreshed
 ## 사랑 | Loving
-따뜻한 | warm, 다정한 | affectionate, 가깝게 느끼는 | close, 애틋한 | tender, 든든한 | reassured
-## 소망 | Hopeful
-희망찬 | hopeful, 기대되는 | expectant, 용기 나는 | encouraged, 자신 있는 | confident, 설레는 | eager
-## 활력 | Alive
-생기 있는 | lively, 힘이 나는 | energized, 상쾌한 | refreshed, 몰입한 | absorbed, 궁금한 | curious, 감탄하는 | amazed
+다정한 | affectionate, 사랑스러운 마음이 드는 | loving, 애틋한 | tender, 따뜻한 | warm, 친근한 | friendly, 신뢰하는 | trusting
+## 감사 | Grateful
+감사한 | grateful, 고마운 | thankful, 고맙게 여기는 | appreciative, 감동한 | moved, 뭉클한 | touched
+## 관심 | Interested
+궁금한 | curious, 관심이 가는 | interested, 매료된 | fascinated, 흥미로운 | intrigued, 몰입한 | absorbed, 푹 빠진 | engrossed, 알고 싶은 | inquisitive, 넋을 잃은 | spellbound
+## 활력 | Energized
+신나는 | excited, 열정적인 | enthusiastic, 열의에 찬 | eager, 활기찬 | energetic, 살아 있음을 느끼는 | alive, 짜릿한 | exhilarated, 가슴 벅찬 | thrilled, 기운이 솟는 | invigorated, 의욕이 넘치는 | zestful, 모험심이 생기는 | adventurous
+## 자신감 | Confident
+자신 있는 | confident, 든든한 | secure, 자랑스러운 | proud, 희망찬 | hopeful, 낙관적인 | optimistic, 용기를 얻은 | encouraged, 영감을 받은 | inspired, 기대하는 | expectant
+## 놀람 | Surprised
+놀란 | surprised, 감탄하는 | amazed, 크게 놀란 | astonished, 눈부셔하는 | dazzled
 
 # 마음이 채워지지 않았을 때 | When my needs are not met
-## 슬픔 | Sad
-슬픈 | sad, 속상한 | upset, 마음 아픈 | heartbroken, 실망한 | disappointed, 낙심한 | discouraged, 절망스러운 | hopeless
-## 외로움 | Lonely
-외로운 | lonely, 쓸쓸한 | forlorn, 허전한 | empty, 그리운 | longing, 서운한 | hurt, 멀게 느끼는 | distant
-## 두려움 | Afraid
-두려운 | afraid, 불안한 | anxious, 걱정되는 | worried, 긴장한 | nervous, 초조한 | restless, 막막한 | overwhelmed
 ## 화 | Angry
-화난 | angry, 짜증 나는 | irritated, 답답한 | frustrated, 억울한 | resentful, 분한 | indignant, 못마땅한 | displeased
-## 지침 | Tired
-피곤한 | tired, 지친 | exhausted, 무기력한 | listless, 버거운 | burdened, 지루한 | bored, 무감각한 | numb
-## 혼란 | Confused
-혼란스러운 | confused, 당황한 | flustered, 망설이는 | hesitant, 마음이 복잡한 | conflicted, 놀란 | startled
+화난 | angry, 성난 | mad, 격분한 | furious, 노발대발하는 | irate, 적대적인 | hostile, 마음에 응어리진 | bitter, 원망스러운 | resentful
+## 짜증 | Annoyed
+짜증 나는 | annoyed, 신경질 나는 | irritated, 답답한 | frustrated, 분통 터지는 | exasperated, 조급한 | impatient, 약 오르는 | aggravated, 거슬리는 | irked, 성가신 | vexed, 언짢은 | cross, 불만스러운 | disgruntled
+## 두려움 | Afraid
+두려운 | afraid, 무서운 | scared, 겁먹은 | frightened, 공포에 질린 | terrified, 공황에 빠진 | panicky, 깜짝 놀라 불안한 | alarmed, 소름 끼치는 | horrified
+## 불안 | Anxious
+불안한 | anxious, 걱정되는 | worried, 긴장한 | nervous, 염려되는 | apprehensive, 마음이 불편한 | uneasy, 날이 선 | edgy, 안절부절못하는 | jittery, 가만있지 못하는 | restless, 마음이 어지러운 | troubled, 괴로운 | distressed
+## 슬픔 | Sad
+슬픈 | sad, 불행한 | unhappy, 침울한 | gloomy, 기가 죽은 | dejected, 우울한 | depressed, 절망적인 | despairing, 비참한 | miserable, 애도하는 | mournful, 비통한 | sorrowful, 풀이 죽은 | downcast
+## 상처와 외로움 | Hurt and lonely
+마음이 상한 | hurt, 외로운 | lonely, 가슴이 찢어지는 | brokenhearted, 쓸쓸한 | forlorn, 몹시 고통스러운 | anguished, 처참한 | wretched
+## 실망 | Let down
+실망한 | disappointed, 낙담한 | discouraged, 의욕을 잃은 | disheartened, 환상이 깨진 | disenchanted, 크게 당황한 | dismayed
 ## 부끄러움 | Ashamed
-부끄러운 | ashamed, 민망한 | embarrassed, 미안한 | sorry, 후회되는 | regretful, 위축된 | insecure`,
+부끄러운 | ashamed, 죄책감이 드는 | guilty, 창피한 | embarrassed, 분하고 민망한 | chagrined, 미안한 | sorry
+## 혼란 | Confused
+혼란스러운 | confused, 어리둥절한 | puzzled, 난처한 | perplexed, 갈피를 못 잡는 | bewildered, 회의적인 | skeptical, 망설이는 | hesitant, 의심스러운 | suspicious
+## 지침 | Tired
+피곤한 | tired, 탈진한 | exhausted, 피로가 쌓인 | fatigued, 지친 | weary, 나른한 | lethargic, 무기력한 | listless, 졸린 | sleepy
+## 단절 | Disconnected
+무감각한 | numb, 거리감이 드는 | detached, 움츠러든 | withdrawn, 냉담한 | aloof, 무관심한 | indifferent, 아무 의욕 없는 | apathetic, 지루한 | bored, 차가운 | cold
+## 벅참 | Overloaded
+감당하기 벅찬 | overwhelmed, 무력한 | helpless, 쫓기는 | harried, 떨리는 | shaky, 불안해 흔들리는 | unnerved, 속상한 | upset
+## 그 밖에 | Other
+질투 나는 | jealous, 역겨운 | disgusted, 거부감이 드는 | repelled, 충격받은 | shocked, 화들짝 놀란 | startled, 아련한 | wistful, 내키지 않는 | reluctant`,
   },
 
   /* 5. 선교 소식 (한 달에 한 번) ------------------------------------------ */
