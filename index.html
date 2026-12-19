@@ -385,7 +385,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 /* ---------- persisted prefs ---------- */
-const P = Object.assign({ enVer: "NIV", lang: "both", fs: 18, sfs: 17, chords: true, cols: false, compact: true, speed: 3, click: false },
+const P = Object.assign({ enVer: "NIV", lang: "both", fs: 18, sfs: 17, chords: true, cols: false, compact: true, spd: 3, click: false },
   JSON.parse(localStorage.getItem("mokjang-prefs") || "{}"));
 const save = () => localStorage.setItem("mokjang-prefs", JSON.stringify(P));
 
@@ -842,7 +842,7 @@ function song(i){
     <div class="grp"><button data-tr="-1" aria-label="반음 내리기">♭</button><span class="v">${n>0?"+"+n:n}</span><button data-tr="1" aria-label="반음 올리기">♯</button></div>
     <div class="grp"><button data-sfs="-1" aria-label="글자 작게 · Smaller text">${fsLabel()}−</button><button data-sfs="1" aria-label="글자 크게 · Larger text">${fsLabel()}+</button></div>
     <div class="grp"><button data-toggle="chords" aria-pressed="${P.chords}">${T("코드","Chords")}</button><button data-toggle="cols" aria-pressed="${P.cols}">${T("2단","2 col")}</button>${useOrder?`<button data-toggle="compact" aria-pressed="${!P.compact}">${T("펼치기","Expand")}</button>`:""}</div>
-    <div class="grp"><button data-scroll aria-pressed="${scrolling}" aria-label="자동 스크롤">${scrolling?"❚❚":"▶"}</button><button data-spd="-1">−</button><span class="v">${P.speed}</span><button data-spd="1">+</button></div>
+    <div class="grp"><button data-scroll aria-pressed="${scrolling}" aria-label="자동 스크롤">${scrolling?"❚❚":"▶"}</button><button data-spd="-1">−</button><span class="v">${P.spd}</span><button data-spd="1">+</button></div>
     ${bpmOf(s)?`<div class="grp"><button data-metro aria-pressed="${!!metro}" aria-label="박자 표시 ${bpmOf(s)} BPM"><span class="beat"></span>♩ ${bpmOf(s)}</button><button data-click aria-pressed="${P.click}" aria-label="박자 소리">${P.click?"🔊":"🔈"}</button></div>`:""}
   </div></div>`;
 }
@@ -854,8 +854,9 @@ function shortName(nm){ const m=nm.match(/^(Intro|Verse|Pre-Chorus|Chorus|Bridge
   if(!m) return nm; const a={intro:"I",verse:"V","pre-chorus":"PC",chorus:"C",bridge:"B",tag:"T",outro:"O",instrumental:"Inst",interlude:"Int",ending:"E"}[m[1].toLowerCase()]; return a+(m[2]||""); }
 
 /* auto-scroll */
+const SPEEDS=[4,8,12,18,24];   // auto-scroll speeds 1-5, pixels a second
 function startScroll(){ scrolling=true; let last=performance.now(), acc=0;
-  const step=t=>{ if(!scrolling) return; const dt=(t-last)/1000; last=t; acc+=dt*(6+P.speed*6); const px=Math.floor(acc); if(px){ window.scrollBy(0,px); acc-=px; }
+  const step=t=>{ if(!scrolling) return; const dt=(t-last)/1000; last=t; acc+=dt*SPEEDS[P.spd-1]; const px=Math.floor(acc); if(px){ window.scrollBy(0,px); acc-=px; }
     if(window.innerHeight+window.scrollY >= document.body.scrollHeight-2){ stopScroll(); return; } scrollRAF=requestAnimationFrame(step); };
   scrollRAF=requestAnimationFrame(step); paintScroll(); }
 function stopScroll(){ scrolling=false; cancelAnimationFrame(scrollRAF); paintScroll(); }
@@ -891,7 +892,7 @@ app.addEventListener("click", e=>{
   else if(d.steward!=null){ openSteward(); }
   else if(d.metro!=null){ metro?stopMetro():startMetro(); }
   else if(d.click!=null){ P.click=!P.click; save(); t.setAttribute("aria-pressed",P.click); t.textContent=P.click?"🔊":"🔈"; if(metro) startMetro(); }
-  else if(d.spd){ P.speed=Math.max(1,Math.min(10,P.speed+ +d.spd)); save(); const v=t.parentElement.querySelector(".v"); v&&(v.textContent=P.speed); }
+  else if(d.spd){ P.spd=Math.max(1,Math.min(SPEEDS.length,P.spd+ +d.spd)); save(); const v=t.parentElement.querySelector(".v"); v&&(v.textContent=P.spd); }
   else if(d.copy){ navigator.clipboard?.writeText(d.copy).then(()=>toast("이메일 복사됨"),()=>toast(d.copy)); }
 });
 function keepScroll(fn){ const y=window.scrollY; fn(); window.scrollTo(0,y); paintWake(); }
