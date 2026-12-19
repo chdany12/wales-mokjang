@@ -471,8 +471,7 @@ After returning to Britain he argued that the West itself was now a mission fiel
   // "# " = 큰 묶음, "## " = 작은 묶음, 그 아래는 "한국어 | English" 를 쉼표로 이어서 써요
   sharing: {
     caution: {
-      ko: `감정처럼 들리지만, 상대가 나에게 무엇을 했다고 생각하는지를 나타내는 말도 있습니다.
-예: 무시당한, 거절당한, 조종당한, 배신당한, 오해받은`,
+      ko: `무시당한, 거절당한, 조종당한, 배신당한, 오해받은 같은 말은 감정처럼 들리지만, 사실은 상대의 행동에 대한 내 해석입니다.`,
       en: `Some words sound like feelings but describe what you think someone did to you.
 Examples: ignored, rejected, manipulated, betrayed, misunderstood`,
     },
