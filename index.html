@@ -322,6 +322,7 @@ function parseSongDoc(text){   // 곡: / 아티스트: / 키: / BPM: / 순서: l
     if(m && (m[1]==="곡"||m[1]==="제목")){ s={title:m[2].trim(),artist:"",key:"",bpm:"",ref:"",order:"",chart:""}; songs.push(s); inChart=false; continue; }
     if(!s) continue;
     if(!inChart && m){ s[meta[m[1].toLowerCase()]||meta[m[1]]]=m[2].trim(); continue; }
+    if(!inChart){ const b=l.trim().match(/^(\d{2,3})\s*bpm$/i); if(b){ s.bpm=b[1]; continue; } }   // "BPM:" then "75 bpm" on the next line
     if(!inChart && /^\s*-{3,}\s*$/.test(l)){ inChart=true; continue; }
     if(inChart || l.trim()){ inChart=true; s.chart+=l+"\n"; }
   }
