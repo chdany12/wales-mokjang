@@ -151,6 +151,12 @@ a{color:var(--acc)}
 .prose h3:first-child{margin-top:0}
 .prose ul{margin:0 0 .9em;padding-left:1.2em}
 .prose li{margin:.25em 0}
+.feel h3{font:700 calc(var(--fs)*1.05)/1.4 var(--read);margin:30px 0 4px;padding-top:14px;border-top:2px solid var(--ink)}
+.feel h4{font:700 calc(var(--fs)*.78)/1.4 var(--ko-sans);color:var(--sub);margin:16px 0 7px}
+.feel ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.feel li{font:400 var(--fs)/1.3 var(--read);background:var(--c2-soft);color:var(--dk);padding:7px 11px;border-radius:6px}
+.feel li .en{font-size:.82em;opacity:.8;margin-left:3px}
+.feel-src{font-size:13px;line-height:1.5;color:var(--sub);margin-top:28px}
 .lang-tag{display:inline-block;font:700 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;border:1.5px solid currentColor;padding:4px 6px 3px;margin-bottom:10px}
 .pair{border-left:4px solid var(--sb,var(--c1));padding-left:14px;margin:0 0 1.1em}
 .pair .en{color:var(--sub);font-size:.92em;margin-top:.3em}
@@ -577,7 +583,8 @@ const SEC={
   word:{...ONE,n:"III",en:"This Week's Word"},
   song:{...TWO,n:"IV",en:"Worship"},
   sermon:{...ONE,n:"V",en:"Sermon Notes"},
-  mission:{...TWO,n:"VI",en:"Mission News"},
+  sharing:{...TWO,n:"VI",en:"Sharing"},
+  mission:{...ONE,n:"VII",en:"Mission News"},
 };
 const curSec=()=>SEC[(location.hash.match(/^#\/(\w+)/)||[])[1]]||null;
 const secVars=c=>c?`--sb:${c.b};--si:${c.i}`:"";
@@ -661,6 +668,7 @@ function home(){
     ["word","이번주 본문 말씀","This Week's Word",refInfo().ko,refInfo().en],
     ["song","이번주 찬양","This Week's Worship",songs||"—",songs||"—"],
     ["sermon","이번주 설교 요약","This Week's Sermon",D.sermon?.title?.ko||"—",D.sermon?.title?.en||"—"],
+    ["sharing","나눔","Sharing","감정 단어","Feeling words"],
     ["mission","이번달 선교지 소식","This Month's Mission News",`${monthLabel(D.mission?.month)} · ${D.mission?.field?.ko||""}`,`${mEn} · ${D.mission?.field?.en||""}`],
   ];
   const items=rows.map(([id,tk,te,sk,se])=>[id, (en?te:tk)+(id==="mission"?badge:""), en?se:sk, both&&se!==sk?se:"", both?te:""]);
@@ -793,6 +801,15 @@ function sermon(){
   readPage("설교 요약", `${weekArt()==="mustard"?growthArt():""}<h2>${esc(pick(s.title))}</h2><div class="meta">${[s.preacher,fmtDate(D.week)].filter(Boolean).map(esc).join(" · ")}</div><div class="card prose">${bilingual(s)}</div>`);
 }
 
+function sharing(){   // feeling words: "# half", "## group", then "한국어 | English" separated by commas
+  const two=t=>{ const [k,e]=t.split("|").map(x=>x.trim()); return {k,e:e||k}; };
+  const label=t=>{ const {k,e}=two(t); return esc(P.lang==="en"?e:P.lang==="ko"?k:`${k} · ${e}`); };
+  const word=t=>{ const {k,e}=two(t); return `<li>${P.lang==="en"?esc(e):P.lang==="ko"?esc(k):`${esc(k)} <span class="en">${esc(e)}</span>`}</li>`; };
+  const body=String(D.sharing?.feelings||"").split("\n").map(l=>l.trim()).filter(Boolean).map(l=>
+    l.startsWith("## ")?`<h4>${label(l.slice(3))}</h4>`:l.startsWith("# ")?`<h3>${label(l.slice(2))}</h3>`:`<ul>${l.split(",").map(word).join("")}</ul>`).join("");
+  readPage("나눔",`<h2>${esc(T2("지금 내 마음은 어떤가요?","How am I feeling right now?"))}</h2><div class="feel">${body}</div>
+    <p class="feel-src">${esc(T2("두 갈래로 나누는 방식은 마셜 로젠버그의 『비폭력대화』를 참고했어요.","The two halves follow Marshall Rosenberg's Nonviolent Communication."))}</p>`); }
+function T2(ko,en){ return P.lang==="en"?en:P.lang==="ko"?ko:ko+" · "+en; }
 function mission(){
   const m=D.mission||{}, o=m.offering||{};
   const giveTxt = P.lang==="en" ? esc(o.en) : P.lang==="ko" ? esc(o.ko) : `${esc(o.ko)}<div class="en" style="color:var(--sub);font-size:.92em;margin-top:4px">${esc(o.en)}</div>`;
@@ -906,7 +923,7 @@ window.__toast=toast;
 function route(){
   stopScroll(); stopMetro(); document.querySelectorAll(".zoom,.pop").forEach(x=>x.remove());
   const [, page, arg] = (location.hash||"").split("/");
-  ({ song:()=>song(arg), word, sermon, pledge, mission, column, "column-ai":columnAI, news }[page] || home)();
+  ({ song:()=>song(arg), word, sermon, sharing, pledge, mission, column, "column-ai":columnAI, news }[page] || home)();
   document.title = D.name || "목장";
   paintWake();
 }

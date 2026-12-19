@@ -467,6 +467,40 @@ A Scottish missionary and theologian (1909-1998). He served in India for nearly 
 After returning to Britain he argued that the West itself was now a mission field, and wrote many books on the gospel and culture. His best-known is The Gospel in a Pluralist Society (1989).`,
   },
 
+  /* 4-2. 나눔: 감정 단어 -------------------------------------------------- */
+  // "# " = 큰 묶음, "## " = 작은 묶음, 그 아래는 "한국어 | English" 를 쉼표로 이어서 써요
+  sharing: {
+    feelings: `# 마음이 채워졌을 때 | When my needs are met
+## 감사 | Thankful
+감사한 | grateful, 고마운 | thankful, 감동한 | moved, 뭉클한 | touched, 복된 | blessed
+## 기쁨 | Joyful
+기쁜 | glad, 행복한 | happy, 즐거운 | cheerful, 신나는 | excited, 뿌듯한 | proud, 만족스러운 | satisfied
+## 평안 | Peaceful
+평안한 | at peace, 차분한 | calm, 편안한 | comfortable, 홀가분한 | unburdened, 안심되는 | relieved, 여유로운 | unhurried
+## 사랑 | Loving
+따뜻한 | warm, 다정한 | affectionate, 가깝게 느끼는 | close, 애틋한 | tender, 든든한 | reassured
+## 소망 | Hopeful
+희망찬 | hopeful, 기대되는 | expectant, 용기 나는 | encouraged, 자신 있는 | confident, 설레는 | eager
+## 활력 | Alive
+생기 있는 | lively, 힘이 나는 | energized, 상쾌한 | refreshed, 몰입한 | absorbed, 궁금한 | curious, 감탄하는 | amazed
+
+# 마음이 채워지지 않았을 때 | When my needs are not met
+## 슬픔 | Sad
+슬픈 | sad, 속상한 | upset, 마음 아픈 | heartbroken, 실망한 | disappointed, 낙심한 | discouraged, 절망스러운 | hopeless
+## 외로움 | Lonely
+외로운 | lonely, 쓸쓸한 | forlorn, 허전한 | empty, 그리운 | longing, 서운한 | hurt, 멀게 느끼는 | distant
+## 두려움 | Afraid
+두려운 | afraid, 불안한 | anxious, 걱정되는 | worried, 긴장한 | nervous, 초조한 | restless, 막막한 | overwhelmed
+## 화 | Angry
+화난 | angry, 짜증 나는 | irritated, 답답한 | frustrated, 억울한 | resentful, 분한 | indignant, 못마땅한 | displeased
+## 지침 | Tired
+피곤한 | tired, 지친 | exhausted, 무기력한 | listless, 버거운 | burdened, 지루한 | bored, 무감각한 | numb
+## 혼란 | Confused
+혼란스러운 | confused, 당황한 | flustered, 망설이는 | hesitant, 마음이 복잡한 | conflicted, 놀란 | startled
+## 부끄러움 | Ashamed
+부끄러운 | ashamed, 민망한 | embarrassed, 미안한 | sorry, 후회되는 | regretful, 위축된 | insecure`,
+  },
+
   /* 5. 선교 소식 (한 달에 한 번) ------------------------------------------ */
   mission: {
     month: "2026-11",        // 이 달이 지나면 홈 화면에서 "지난 소식"으로 표시
