@@ -325,6 +325,18 @@ function parseSongDoc(text){   // 곡: / 아티스트: / 키: / BPM: / 순서: l
     if(!inChart && /^\s*-{3,}\s*$/.test(l)){ inChart=true; continue; }
     if(inChart || l.trim()){ inChart=true; s.chart+=l+"\n"; }
   }
+  if(!songs.length){   // no "곡:" line: each song starts at a line "---"; its first line is the title, then "75 bpm" / "Key C" lines
+    const cuts=lines.map((l,k)=>/^\s*-{3,}\s*$/.test(l)?k:-1).filter(k=>k>=0);
+    cuts.forEach((k,ci)=>{ const end=ci+1<cuts.length?cuts[ci+1]:lines.length; let j=k+1; const x={title:"",artist:"",key:"",bpm:"",ref:"",order:"",chart:""};
+      while(j<end && !lines[j].trim()) j++;
+      const first=(lines[j]||"").trim(); if(j<end && !SECTION_RE.test(first) && !first.split(/\s+/).every(t=>CH_RE.test(t))){ x.title=first; j++; }
+      for(;j<end;j++){ const t=lines[j].trim(); if(!t) continue; let m;
+        if((m=t.match(/^(\d{2,3})\s*bpm$/i)||t.match(/^bpm\s*[:：]?\s*(\d{2,3})$/i))){ x.bpm=m[1]; continue; }
+        if((m=t.match(/^(?:key|키)\s*(?:of\s*)?[:：]?\s*([A-G][#b]?m?)$/i))){ x.key=m[1]; continue; }
+        if((m=t.match(/^(?:by|아티스트)\s*[:：]?\s*(.+)$/i))){ x.artist=m[1].trim(); continue; }
+        break; }
+      x.chart=lines.slice(j,end).join("\n"); if(x.title||x.chart.trim()) songs.push(x); });
+  }
   for(const x of songs) x.chart=x.chart.replace(/\n{3,}/g,"\n\n").replace(/^\n+|\s+$/g,"");
   return songs;
 }
