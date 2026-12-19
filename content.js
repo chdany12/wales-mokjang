@@ -496,7 +496,7 @@ Examples: ignored, rejected, manipulated, betrayed, misunderstood`,
 ## 놀람 | Surprised
 놀란 | surprised, 감탄한 | amazed, 깜짝 놀란 | astonished, 압도된 | dazzled
 
-# 내 요구가 충족되지 않았을 때 | When my needs are not met
+# 내 욕구가 충족되지 않았을 때 | When my needs are not met
 ## 분노 | Angry
 화난 | angry, 열받은 | mad, 화가 치미는 | furious, 분노한 | irate, 적대감이 드는 | hostile, 응어리진 | bitter, 원망스러운 | resentful
 ## 짜증 | Annoyed
