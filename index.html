@@ -193,6 +193,7 @@ a{color:var(--acc)}
 .zoom-in{min-width:100%;width:200%;padding:56px 0 24px}
 .zoom-in img{display:block;width:100%;height:auto;background:#fff}
 .zoom-x{position:fixed;top:max(10px,env(safe-area-inset-top));right:12px;z-index:51;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:18px;cursor:pointer}
+.sec-note{font-weight:600;font-style:italic;letter-spacing:0;text-transform:none;margin-left:8px;opacity:.75}
 .order{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
 .order button{font:700 12px/1 var(--sans);letter-spacing:.04em;padding:6px 9px 5px;background:var(--c2-soft);color:var(--dk)}
 .sheet{font:500 var(--fs,17px)/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;padding-bottom:80px}
@@ -254,7 +255,7 @@ async function translateKo(ko){   // free Google Translate endpoint; long text g
   return out.join("\n\n").replace(/\n{3,}/g,"\n\n").trim();
 }
 /* a Worship Together copy comes out as one line per chord and one per lyric piece; rebuild [C]lyric lines */
-const SECTION_RE=/^(intro|verse|chorus|pre-?chorus|bridge|tag|outro|interlude|instrumental|turnaround|ending|vamp|refrain|coda)\b.{0,20}$/i;
+const SECTION_RE=/^(intro|verse|chorus|pre-?chorus|bridge|tag|outro|interlude|instrumental|turnaround|ending|vamp|refrain|coda)\b.{0,30}$/i;
 const CH_RE=/^\(?[A-G][#b]?(?:maj|min|m|M|dim|aug|sus|add|°|ø|\+)?[0-9]*(?:(?:sus|add|maj|M|b|#|\+|-)?[0-9]+)*(?:\((?:sus|add|maj|no|b|#)?[0-9]+\))?(?:\/[A-G][#b]?)?\)?$/;
 // a Worship Together copy puts each chord on its own line and loses the space at the chord: "Your|presence" and "mom|ent" look alike.
 // Rejoin as one word only when the halves make a word (seen whole elsewhere in the song, or in this list); otherwise put a space back.
@@ -503,7 +504,13 @@ function toInline(lines){
   }
   return out;
 }
-function isHeader(l){ const m=l.trim().match(/^\[([^\]]+)\]$/) || l.trim().match(/^\{([^}]+)\}$/); return m && !isChord(m[1]) ? m[1].trim() : null; }
+function isHeader(l){ const t=l.trim(), m=t.match(/^\[([^\]]+)\]$/) || t.match(/^\{([^}]+)\}$/);
+  if(m) return !isChord(m[1]) ? m[1].trim() : null;
+  return SECTION_RE.test(t) && !isChord(t) ? t.replace(/:$/,"") : null; }   // a plain "Verse 1" / "Chorus 4 (x2)" line
+function splitHeader(h){   // "Chorus 4 (x2)" -> Chorus 4, ×2;  "Verse 4 (bare, then build)" -> Verse 4, note
+  let name=h, reps=1, note=""; const x=name.match(/^(.*?)\s*[(\[]?\s*[x×]\s*(\d+)\s*[)\]]?$/i); if(x&&x[1]){ name=x[1]; reps=+x[2]; }
+  const n=name.match(/^(.*?)\s*\(([^)]*)\)\s*$/); if(n&&n[1]){ name=n[1]; note=n[2].trim(); }
+  return {name:name.trim(), reps, note}; }
 
 const ABBR={I:"Intro",V:"Verse",PC:"Pre-Chorus",P:"Pre-Chorus",C:"Chorus",B:"Bridge",T:"Tag",O:"Outro",E:"Ending",INST:"Instrumental",INT:"Interlude"};
 const norm = s => s.toLowerCase().replace(/[\s\-_.]/g,"");
@@ -513,7 +520,7 @@ function parseChart(text){
   const secs=[]; let cur={name:"",lines:[]};
   for(const raw of String(text||"").replace(/\r/g,"").split("\n")){
     const h=isHeader(raw);
-    if(h){ if(cur.name||cur.lines.some(x=>x.trim())) secs.push(cur); cur={name:h,lines:[]}; }
+    if(h){ if(cur.name||cur.lines.some(x=>x.trim())) secs.push(cur); cur={...splitHeader(h),lines:[]}; }
     else cur.lines.push(raw);
   }
   if(cur.name||cur.lines.some(x=>x.trim())) secs.push(cur);
@@ -801,11 +808,11 @@ function song(i){
   let seq;
   if(useOrder && !P.compact) seq = order.map(nm=>({sec:resolve(nm),label:nm,ghost:false}));
   else if(useOrder){ const seen=new Set(); seq=[]; order.forEach(nm=>{ const sc=resolve(nm); if(seen.has(sc)) return; seen.add(sc); const reps=order.filter(o=>resolve(o)===sc).length; seq.push({sec:sc,label:nm,reps}); }); }
-  else seq = secs.map(sc=>({sec:sc,label:sc.name,ghost:!sc.lines.some(l=>l.trim())}));
+  else seq = secs.map(sc=>({sec:sc,label:sc.name,reps:sc.reps,ghost:!sc.lines.some(l=>l.trim())}));
 
   const secId = sc => "s-"+secs.indexOf(sc);
   const sheet = seq.map(({sec,label,reps,ghost})=>`<div class="sec${ghost?" ghost":""}" id="${secId(sec)}">
-      ${label?`<div class="sec-h">${esc(label)}${reps>1?`<span class="rep">×${reps}</span>`:""}${ghost?`<span class="rep">${T("반복","repeat")}</span>`:""}</div>`:""}
+      ${label?`<div class="sec-h">${esc(label)}${reps>1?`<span class="rep">×${reps}</span>`:""}${ghost?`<span class="rep">${T("반복","repeat")}</span>`:""}${sec.note?`<span class="sec-note">${esc(sec.note)}</span>`:""}</div>`:""}
       ${sec.lines.map(l=>renderLine(l,n,flats,P.chords)).join("")}</div>`).join("");
 
   const chips = useOrder ? `<div class="order">${order.map(nm=>`<button data-jump="${secId(resolve(nm))}">${esc(shortName(nm))}</button>`).join("")}</div>`
